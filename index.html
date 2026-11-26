@@ -1,0 +1,2636 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4efe6">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Français</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --bg:#f4efe6; --card:#fbf9f4; --card2:#efe9dd; --ink:#2a221c; --mute:#8c8173; --line:#e3dacb;
+  --acc:#2f5bd0; --accbg:#e8edfa; --dark:#2a221c; --dark-ink:#f7f3ec;
+  --ok:#4f8a62; --okbg:#e3f0e6; --bad:#c2523a; --badbg:#f8e4de; --warn:#c08a2a;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1b1713; --card:#252019; --card2:#2d271f; --ink:#f3ede3; --mute:#9b9081; --line:#3a3226;
+    --acc:#8fa8ff; --accbg:#27304f; --dark:#f3ede3; --dark-ink:#1b1713;
+    --ok:#7bc08f; --okbg:#1d3024; --bad:#ff8a73; --badbg:#3a211c; --warn:#e0b24f;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.4;min-height:100dvh;
+  padding:max(20px,env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
+}
+body.nonav{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+body.nonav nav{display:none}
+#app{max-width:480px;margin:0 auto}
+.view{animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.view{animation:none!important}.sheet{transition:none!important}}
+
+h1{font-size:34px;font-weight:700;letter-spacing:-.03em;margin:2px 0 0;line-height:1.1}
+h2{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:26px 2px 10px}
+h3{font-size:17px;font-weight:650;margin:0 0 12px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;margin:2px 0 20px;gap:12px}
+.date{font-size:14px;color:var(--mute);margin-bottom:4px}
+.chip{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card);white-space:nowrap}
+.sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:12px}
+.cap{font-size:12px;color:var(--mute);margin-top:12px}
+
+.nums{display:flex;gap:34px;margin:4px 0 18px}
+.num b{display:block;font-size:42px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.num span{font-size:13px;color:var(--mute)}
+.btn{
+  display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:16px;font-weight:600;
+  font-family:inherit;cursor:pointer;margin-top:10px;text-align:center;
+}
+.btn.dark{background:var(--dark);color:var(--dark-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.soft{background:var(--card2);color:var(--ink)}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid var(--line)}
+.btn.small{padding:12px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:active:not(:disabled){transform:scale(.99)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .btn{margin-top:0}
+
+.chips{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}
+.chips span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.sure{background:var(--ok)} .dot.learn{background:var(--warn)} .dot.new{background:var(--line)}
+.total{font-size:14px;color:var(--mute);font-weight:500;margin-left:6px}
+.week{display:flex;gap:8px;align-items:flex-end;margin-top:16px;height:58px}
+.wd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;font-size:11px;color:var(--mute)}
+.wd i{display:block;width:100%;max-width:26px;border-radius:6px;background:var(--line)}
+.wd i.on{background:var(--acc)}
+
+.list{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.row{
+  display:flex;gap:14px;align-items:center;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;transition:border-color .15s;
+}
+.row.on{border-color:var(--ink)}
+.tick{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;color:transparent;transition:all .15s}
+.row.on .tick{background:var(--dark);border-color:var(--dark);color:var(--dark-ink)}
+.info{flex:1;min-width:0}
+.name{font-weight:600}
+.meta{font-size:13px;color:var(--mute);margin-top:2px}
+.sq{display:flex;gap:3px;margin-top:8px}
+.sq i{width:10px;height:10px;border-radius:2.5px;background:var(--line)}
+.sq i.on{background:var(--acc)}
+.tag{font-size:11px;background:var(--accbg);color:var(--acc);border-radius:99px;padding:2px 8px;margin-left:8px;font-weight:600;vertical-align:middle}
+.link{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:6px 2px}
+
+.hdr2{display:flex;align-items:center;justify-content:space-between;margin:2px 0 18px;gap:10px}
+.round{width:44px;height:44px;border-radius:50%;border:0;background:var(--dark);color:var(--dark-ink);font-size:26px;line-height:1;cursor:pointer;flex:none}
+.back{border:0;background:none;font-size:24px;color:var(--mute);cursor:pointer;padding:0 6px 0 0}
+
+.qtop{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.x{border:0;background:none;font-size:26px;color:var(--mute);cursor:pointer;padding:0 4px}
+.prog{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--dark);border-radius:99px;transition:width .3s}
+.cnt{font-size:13px;color:var(--mute);min-width:36px;text-align:right}
+.lab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 20px 20px;margin-bottom:14px}
+.sentence{font-size:27px;line-height:1.35;font-weight:650;letter-spacing:-.015em;margin:0 0 10px}
+.w{border-bottom:1.5px dotted var(--mute);cursor:pointer}
+.w:active{background:var(--accbg)}
+.blank{display:inline-block;min-width:2.6em;border-bottom:3px solid var(--acc);text-align:center;margin:0 2px;color:var(--acc)}
+.blank.ok{border-color:var(--ok);color:var(--ok)}
+.blank.bad{border-color:var(--bad);color:var(--bad)}
+.tr{color:var(--mute);min-height:1.4em;margin:0 0 4px}
+.hint{font-size:12px;color:var(--mute);margin:0}
+.speak{border:0;background:none;color:var(--acc);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 0;margin-top:6px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:19px;font-family:inherit;cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.bigw{font-size:40px;font-weight:700;letter-spacing:-.03em;margin:0 0 6px}
+.ru{font-size:26px;font-weight:700;color:var(--acc);margin:6px 0 4px}
+.exs{font-size:15px;color:var(--mute);margin-top:10px}
+.big{font-size:56px;font-weight:700;letter-spacing:-.03em;margin:26px 0 4px}
+.err{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+
+.inp,textarea{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;margin-bottom:10px}
+textarea{min-height:200px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;resize:vertical}
+.inp:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.msg{margin:8px 0 0;font-size:14px}
+.msg.bad{color:var(--bad)} .msg.ok{color:var(--ok)}
+details{margin:12px 0;color:var(--mute);font-size:14px}
+summary{cursor:pointer}
+pre{background:var(--card2);border-radius:12px;padding:12px;overflow:auto;font-size:12px;color:var(--ink);white-space:pre-wrap}
+.wrow{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px;cursor:pointer}
+.wrow .fr{font-weight:650;font-size:17px}
+.wrow .tt{color:var(--mute);font-size:14px}
+.alts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.alts button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.togl{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 0}
+.togl input{width:22px;height:22px;accent-color:var(--dark)}
+.qrow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.qrow:first-child{border-top:0}
+
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{border:0;background:none;color:var(--mute);font:inherit;font-size:11px;padding:10px 0 9px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav button.on{color:var(--ink);font-weight:600}
+nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.scrim{position:fixed;inset:0;background:rgba(20,15,10,.38);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:480px;background:var(--card);
+  border-radius:26px 26px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+  transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:50;
+  box-shadow:0 -10px 40px rgba(0,0,0,.18);
+}
+.sheet.on{transform:none}
+.sh-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sh-w{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.sh-ru{font-size:20px;font-weight:650;color:var(--acc);margin:8px 0 8px;min-height:1.4em}
+.toast{
+  position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+  background:var(--dark);color:var(--dark-ink);padding:11px 18px;border-radius:99px;font-size:14px;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:60;max-width:90%;text-align:center
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- dark academia ---------- */
+:root{--serif:"Cormorant Garamond","EB Garamond",Georgia,"Times New Roman",serif;--body:"EB Garamond","Cormorant Garamond",Georgia,"Times New Roman",serif}
+body{font-family:var(--body);font-size:18px;line-height:1.38;letter-spacing:.005em}
+h1,h3,.sentence,.bigw,.sh-w,.big,.num b,.ru{font-family:var(--serif)}
+h1{font-size:40px;font-weight:600;letter-spacing:-.01em;line-height:1.02}
+h1 em{display:block;font-style:italic;font-weight:500;color:var(--mute)}
+h2{font-family:var(--body);font-size:14px;letter-spacing:.14em;font-weight:500}
+h3{font-size:23px;font-weight:600}
+.date{font-size:15.5px;font-style:italic}
+.chip{font-size:14px}
+.sub{font-size:16px}
+.cap{font-size:14px}
+.meta{font-size:15px}
+.name{font-size:19.5px;font-weight:600}
+.num b{font-size:52px;font-weight:600;font-variant-numeric:lining-nums;letter-spacing:-.02em}
+.num span{font-size:15px}
+.btn{font-size:18px;letter-spacing:.02em}
+.btn.small{font-size:17px}
+.sentence{font-size:33px;font-weight:600;line-height:1.22;letter-spacing:0}
+.tr{font-style:italic;font-size:19px}
+.hint{font-size:14.5px;font-style:italic}
+.lab{font-size:13px;letter-spacing:.14em}
+.opt{font-size:22px}
+.bigw{font-size:46px;font-weight:600}
+.ru{font-size:30px;font-weight:600}
+.sh-w{font-size:32px;font-weight:600}
+.sh-ru{font-size:23px}
+.speak{font-size:16px}
+.tag{font-size:12px}
+.wd{font-size:12px}
+.wrow .fr{font-family:var(--serif);font-size:22px;font-weight:600}
+.wrow .tt{font-size:15.5px}
+.exs{font-size:16.5px}
+nav button{font-size:12.5px}
+.big{font-size:60px;font-weight:600}
+.cnt{font-size:14px}
+.why{display:none;font-style:italic;background:var(--card2);border-radius:14px;padding:11px 14px;margin:12px 0 4px;font-size:16.5px;line-height:1.35}
+.memo{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:var(--serif);font-size:20px;font-weight:600;cursor:pointer;flex:none;line-height:1}
+.memotxt{white-space:pre-wrap;line-height:1.5;margin-bottom:14px;font-size:17.5px}
+.acc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.acc button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-width:38px;height:42px;font:inherit;font-size:21px;cursor:pointer}
+.inp.type{font-size:23px;text-align:center}
+.goal{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:14px}
+.goal i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+.ficon{flex:none;width:46px;height:46px;border-radius:14px;background:var(--card2);display:grid;place-items:center;color:var(--ink)}
+.ficon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pen{border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer;padding:4px 8px;flex:none}
+.sheet{max-height:82vh;overflow:auto}
+
+/* ---------- прогресс, результаты ---------- */
+.sq i.mid{background:var(--acc);opacity:.4}
+.stack{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line);margin:4px 0 12px}
+.stack i{display:block;height:100%;transition:width .4s}
+.stack .s1{background:var(--ok)}
+.stack .s2{background:var(--warn)}
+.res{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.res:first-child{border-top:0}
+.res b{flex:none;width:22px;text-align:center;color:var(--ok);font-weight:600}
+.res.x b{color:var(--bad)}
+.res .sm{font-size:15px;color:var(--mute);margin-top:2px}
+.res.ok{color:var(--mute)}
+
+/* ---------- слово дня ---------- */
+.wod{perspective:1300px;height:232px;margin-bottom:14px;cursor:pointer}
+.wod-inner{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.wod.flip .wod-inner{transform:rotateY(180deg)}
+.wod-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;border:1px solid var(--line);
+  background:linear-gradient(165deg,var(--card) 0%,var(--card2) 160%);
+  box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px var(--line),0 8px 24px rgba(60,40,20,.07);
+  padding:22px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.wod-back{transform:rotateY(180deg)}
+.wod-kick{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.wod-word{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.wod-tag{font-style:italic;color:var(--mute);font-size:15px;margin-top:4px}
+.wod-ru{font-size:22px;font-style:italic;color:var(--acc);margin-top:10px}
+.wod-hint{position:absolute;bottom:16px;font-size:12.5px;color:var(--mute);font-style:italic;letter-spacing:.04em}
+.wod-sp{position:absolute;top:16px;right:18px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:12px;cursor:pointer}
+.wod-ex{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.2}
+.wod-exru{font-style:italic;color:var(--mute);font-size:16.5px;margin-top:6px}
+.wod-back .btn{margin-top:0}
+
+
+/* ---------- мини-игра la / le ---------- */
+.gender-card{height:270px}
+.gender-card .wod-front{gap:5px}
+.gender-choices{display:flex;gap:12px;width:100%;margin-top:14px}
+.gender-choice{flex:1;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:11px 12px;font:600 25px var(--serif);cursor:pointer;box-shadow:0 3px 10px rgba(60,40,20,.05);transition:transform .15s,border-color .15s}
+.gender-choice:active{transform:scale(.97)}
+.gender-feedback{font-size:15px;font-style:italic;color:var(--mute);margin-top:8px}
+.gender-answer{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1.1}
+.gender-kind{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);margin-top:5px}
+.gender-result{font-size:16px;font-style:italic;margin-top:9px}
+.gender-next{width:100%;margin-top:14px}
+
+/* ---------- заставка: приветствие в центре, затем улетает на место заголовка ---------- */
+#splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:background-color .9s ease}
+#splash.go{background-color:transparent;pointer-events:none}
+.sp-in{display:flex;align-items:center;justify-content:center;padding:24px}
+.sg{font-size:min(56px,12vw);white-space:nowrap;margin:0;opacity:0;transform-origin:0 0;will-change:transform,opacity;transition:opacity .8s ease}
+#splash.show .sg{opacity:1}
+#splash.go .sg{transform:translate(var(--fly-x,0px),var(--fly-y,0px)) scale(var(--fly-scale,1));transition:transform 1.2s cubic-bezier(.65,0,.25,1)}
+#app,nav{transition:opacity .9s ease}
+body.splashing #app,body.splashing nav{opacity:0}
+body.fly .hd0 h1{visibility:hidden}
+
+/* ---------- мини-упражнения ---------- */
+.game-intro{color:var(--mute);font-style:italic;margin:-4px 0 16px}
+.game-tile{width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:13px 15px;font:inherit;font-size:19px;cursor:pointer}
+.game-tile.selected{border-color:var(--acc);background:var(--accbg)}
+.game-tile.done{border-color:var(--ok);background:var(--okbg)}
+.game-words{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.game-words .btn{width:auto;margin:0;padding:11px 14px}
+.pair-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair-cols .game-tile{font-size:17px;min-height:62px;padding:10px}
+.game-feedback{min-height:28px;margin:12px 0;color:var(--mute);font-style:italic}
+.hrow2{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.hd0{margin:2px 0 20px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Базовые помощники
+   ===================================================================== */
+const DAY = 86400000, SESSION_SIZE = 12, WORD_CAP = 4, INTERVALS = [0, 1, 3, 7, 14, 30];
+const $ = s => document.querySelector(s);
+const app = $('#app');
+
+function h(tag, props = {}, ...kids){
+  const e = document.createElement(tag);
+  for(const [k, v] of Object.entries(props)){
+    if(k === 'class') e.className = v;
+    else if(k === 'value' || k === 'checked') e[k] = v;
+    else if(k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if(v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  for(const c of kids.flat()){
+    if(c == null || c === false) continue;
+    e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return e;
+}
+const shuffle = arr => { const a = arr.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const dstr = d => d.toLocaleDateString('sv');
+const today = () => dstr(new Date());
+const nowMs = () => Date.now();
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const alive = o => Object.values(o).filter(x => !x.del);
+const stopSpeak = () => { try{ speechSynthesis.cancel(); }catch(e){} };
+function stable(o){
+  return JSON.stringify(o, (k, v) => (v && typeof v === 'object' && !Array.isArray(v))
+    ? Object.keys(v).sort().reduce((a, x) => (a[x] = v[x], a), {}) : v);
+}
+function icon(path){
+  const s = document.createElement('span');
+  s.innerHTML = '<svg viewBox="0 0 24 24">' + path + '</svg>';
+  return s.firstChild;
+}
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('on'), 2300);
+}
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fr-FR'; u.rate = 0.9;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* =====================================================================
+   Встроенные темы
+   ===================================================================== */
+const AGE = "Возраст по-французски выражается через avoir («иметь N лет»), а не через être: il a quinze ans, j’ai douze ans.";
+const BODY = "Голод, жажда и жара выражаются через avoir: avoir faim / soif / chaud (буквально «иметь голод»).";
+const WHY = {
+  "Elle ___ vingt ans.": AGE, "Mon frère ___ quinze ans.": AGE, "Tu ___ vingt ans ?": AGE,
+  "Il ___ soixante ans.": AGE, "J'___ douze ans.": AGE, "Vous ___ trente ans ?": AGE,
+  "Il ___ faim.": BODY, "Nous ___ soif.": BODY, "Ils ___ chaud.": BODY,
+  "Vous ___ de la chance.": "Avoir de la chance — «везти» (буквально «иметь удачу»).",
+  "Il ___ à la maison.": "Где находится человек — через être: il est à la maison.",
+  "Nous ___ à Paris.": "Где находится человек — через être: nous sommes à Paris.",
+  "Je ne ___ pas fatigué.": "Состояние (устал) — через être: je suis fatigué. В отрицании ne … pas обрамляет глагол.",
+  "Elle n'___ pas de sœur.": "«Иметь сестру» — avoir. После отрицания ne … pas артикль превращается в de: elle n’a pas de sœur.",
+  "Ils ___ deux.": "«Их двое» — être: ils sont deux. Людей в группе считают через être.",
+  "Nous ___ trois dans la voiture.": "«Нас трое» — être: nous sommes trois.",
+  "Vous ___ trente dans la salle ?": "«Вас тридцать человек» — être: vous êtes trente. Людей в группе считают через être.",
+  "Elle ___ la cinquième.": "Порядковое число говорит, какая она по счёту, это être: elle est la cinquième.",
+  "Tu ___ français ?": "Национальность — через être: tu es français.",
+  "Elles ___ contentes.": "Эмоции и состояния — через être: elles sont contentes.",
+  "Je ___ étudiante.": "Роль и профессия — через être: je suis étudiante.",
+  "Vous ___ très gentil.": "Какой человек — через être: vous êtes très gentil.",
+  "On ___ en retard.": "Быть в опоздании — через être: on est en retard (on здесь значит «мы»)."
+};
+const DEFAULT_FOLDERS = [
+  { id: 'f-avoir', name: 'Avoir и être', note: `AVOIR (иметь)
+j’ai · tu as · il/elle/on a
+nous avons · vous avez · ils/elles ont
+
+ÊTRE (быть)
+je suis · tu es · il/elle/on est
+nous sommes · vous êtes · ils/elles sont
+
+Через avoir: возраст (il a quinze ans), голод, жажда, жара (avoir faim, soif, chaud), везение (avoir de la chance).
+Через être: кто ты, какой ты, где ты (je suis fatigué, il est à la maison).` },
+  { id: 'f-nums', name: 'Числительные', note: `0 zéro · 1 un · 2 deux · 3 trois · 4 quatre · 5 cinq
+6 six · 7 sept · 8 huit · 9 neuf · 10 dix
+11 onze · 12 douze · 13 treize · 14 quatorze · 15 quinze · 16 seize
+20 vingt · 30 trente · 40 quarante · 50 cinquante · 60 soixante
+70 soixante-dix · 80 quatre-vingts · 90 quatre-vingt-dix
+100 cent · 1000 mille
+
+Возраст: j’ai vingt ans (avoir, не être).` },
+  { id: 'f-mix', name: 'Смешанное', note: `Возраст и предметы — avoir: j’ai douze ans, nous avons quatre chats.
+Сколько нас, вас, их — être: nous sommes trois, ils sont deux.` },
+  { id: 'f-my', name: 'Мои тесты', note: '', hidden: true }
+];
+const BUILTIN_FOLDER = { 'avoir-etre': 'f-avoir', chiffres: 'f-nums', mix: 'f-mix' };
+const mk = (id, name, rows) => ({
+  id, name, builtin: true,
+  questions: rows.map(r => ({ q: r[0], options: r[1], a: r[2], tr: r[3], why: r[4] || WHY[r[0]] || '' }))
+});
+const BUILTIN = [
+  mk('avoir-etre', 'Avoir и être', [
+    ["J'___ un chat.", ["ai","suis","as","est"], 0, "У меня есть кот."],
+    ["Tu ___ fatigué ?", ["as","es","a","êtes"], 1, "Ты устал?"],
+    ["Elle ___ vingt ans.", ["est","a","as","ont"], 1, "Ей двадцать лет."],
+    ["Nous ___ à Paris.", ["avons","sommes","sont","êtes"], 1, "Мы в Париже."],
+    ["Ils ___ une voiture.", ["sont","ont","avons","ai"], 1, "У них есть машина."],
+    ["Vous ___ très gentil.", ["avez","êtes","sont","es"], 1, "Вы очень добры."],
+    ["Je ___ étudiante.", ["suis","ai","est","sommes"], 0, "Я студентка."],
+    ["Il ___ faim.", ["est","a","as","ont"], 1, "Он голоден."],
+    ["Nous ___ deux frères.", ["sommes","avons","ont","avez"], 1, "У нас два брата."],
+    ["Tu ___ un livre ?", ["es","as","est","a"], 1, "У тебя есть книга?"],
+    ["Elles ___ contentes.", ["ont","sont","êtes","avez"], 1, "Они довольны."],
+    ["Vous ___ de la chance.", ["êtes","avez","ont","sommes"], 1, "Вам везёт."],
+    ["Il ___ à la maison.", ["a","est","ont","es"], 1, "Он дома."],
+    ["Elle n'___ pas de sœur.", ["est","a","es","ont"], 1, "У неё нет сестры."],
+    ["Je ne ___ pas fatigué.", ["ai","suis","est","sommes"], 1, "Я не устал."],
+    ["Ils ___ chaud.", ["sont","ont","avons","est"], 1, "Им жарко."],
+    ["Tu ___ français ?", ["as","es","a","est"], 1, "Ты француз?"],
+    ["On ___ en retard.", ["est","a","ont","avons"], 0, "Мы опаздываем."],
+    ["Mon frère ___ quinze ans.", ["est","a","ont","es"], 1, "Моему брату пятнадцать лет."],
+    ["Nous ___ soif.", ["sommes","avons","ont","avez"], 1, "Мы хотим пить."]
+  ]),
+  mk('chiffres', 'Числительные', [
+    ["J'ai ___ chats.", ["deux","trois","dix","douze"], 0, "У меня два кота."],
+    ["Il y a ___ jours dans une semaine.", ["sept","six","huit","cinq"], 0, "В неделе семь дней."],
+    ["Un mois a environ ___ jours.", ["trente","vingt","quarante","treize"], 0, "В месяце около тридцати дней."],
+    ["Elle a ___ ans.", ["quinze","cinq","cinquante","quatorze"], 0, "Ей пятнадцать лет."],
+    ["Un jour a ___ heures.", ["vingt-quatre","vingt-deux","quatorze","quarante"], 0, "В сутках двадцать четыре часа."],
+    ["Ça fait ___ euros.", ["dix","deux","douze","seize"], 0, "Это десять евро."],
+    ["Une main a ___ doigts.", ["cinq","six","quatre","dix"], 0, "На руке пять пальцев."],
+    ["Il y a ___ mois dans une année.", ["douze","dix","onze","treize"], 0, "В году двенадцать месяцев."],
+    ["J'habite au numéro ___.", ["huit","sept","neuf","dix"], 0, "Я живу в доме номер восемь."],
+    ["Nous sommes ___ dans la classe.", ["vingt","douze","deux","trente"], 0, "Нас в классе двадцать."],
+    ["Un siècle, c'est ___ ans.", ["cent","mille","dix","cinquante"], 0, "Век это сто лет."],
+    ["Il a ___ ans.", ["quarante","quatorze","quatre","quatre-vingts"], 0, "Ему сорок лет."],
+    ["Une heure a ___ minutes.", ["soixante","cinquante","quarante","trente"], 0, "В часе шестьдесят минут."],
+    ["Ce livre coûte ___ euros.", ["treize","trois","trente","seize"], 0, "Эта книга стоит тринадцать евро."],
+    ["Mon chiffre préféré, c'est le ___.", ["sept","six","huit","neuf"], 0, "Моя любимая цифра семь."],
+    ["Elle a ___ euros.", ["quatre-vingts","quarante","soixante","quatorze"], 0, "У неё восемьдесят евро."],
+    ["Il y a ___ lettres dans l'alphabet.", ["vingt-six","seize","soixante","vingt-deux"], 0, "В алфавите двадцать шесть букв."]
+  ]),
+  mk('mix', 'Числа + avoir/être', [
+    ["J'___ douze ans.", ["ai","suis","as","est"], 0, "Мне двенадцать лет."],
+    ["Nous ___ trois dans la voiture.", ["sommes","avons","sont","ont"], 0, "Нас трое в машине."],
+    ["Ils ___ dix euros.", ["ont","sont","avons","êtes"], 0, "У них десять евро."],
+    ["Tu ___ vingt ans ?", ["es","as","est","a"], 1, "Тебе двадцать лет?"],
+    ["Elle ___ la cinquième.", ["a","est","ont","as"], 1, "Она пятая."],
+    ["Nous ___ quatre chats.", ["sommes","avons","êtes","ont"], 1, "У нас четыре кота."],
+    ["Vous ___ trente ans ?", ["êtes","avez","ont","sont"], 1, "Вам тридцать лет?"],
+    ["Vous ___ trente dans la salle ?", ["êtes","avez","ont","sont"], 0, "Вас тридцать человек в зале?"],
+    ["Il ___ soixante ans.", ["est","a","as","ont"], 1, "Ему шестьдесят лет."],
+    ["Ils ___ deux.", ["ont","sont","avons","sommes"], 1, "Их двое."],
+    ["J'___ huit euros.", ["ai","suis","as","est"], 0, "У меня восемь евро."]
+  ])
+];
+
+/* Маленький встроенный глоссарий: точные переводы для слов из тестов (работает без интернета) */
+const GLOSS_RAW = `je=я
+j=я (je перед гласной: j'ai, j'habite)
+tu=ты
+il=он
+elle=она
+on=мы (в разговорной речи) или «люди, все»
+nous=мы / нас
+vous=вы / вас (вежливое «вы» или несколько людей)
+ils=они (м. р. или смешанная группа)
+elles=они (только ж. р.)
+ai=avoir: «я имею», чаще «у меня есть»
+as=avoir: «ты имеешь», «у тебя есть»
+a=avoir: «у него/неё есть»; в возрасте: «ему/ей [лет]»
+avons=avoir: «у нас есть»
+avez=avoir: «у вас есть»; в возрасте: «вам [лет]»
+ont=avoir: «у них есть»
+suis=être: «я [кто/какой/где]»
+es=être: «ты [кто/какой/где]»
+est=être: «он/она [кто/какой/где]»
+sommes=être: «мы [кто/какие/где]»
+êtes=être: «вы [кто/какие/где]»
+sont=être: «они [кто/какие/где]»
+avoir=иметь
+être=быть
+un=один; артикль м. р.
+une=одна; артикль ж. р.
+des=артикль мн. ч. («какие-то»)
+le/la/les=определённый артикль
+l=определённый артикль перед гласной (l'alphabet)
+de=из, от, «о»
+d=de перед гласной
+du=из (de + le); «немного»
+à=в, к, на
+en=в; en retard — «с опозданием»
+et=и
+ne=часть отрицания: ne … pas
+n=ne перед гласной (n'a pas)
+pas=не (в паре с ne)
+oui=да
+non=нет
+mon/ma/mes=мой / моя / мои
+ce/c=этот; c'est — «это есть»
+ça=это
+dans=в (внутри)
+sur=на
+avec=с
+pour=для, чтобы
+y=там; il y a — «есть, имеется»
+zéro=ноль
+deux=два
+trois=три
+quatre=четыре
+cinq=пять
+six=шесть
+sept=семь
+huit=восемь
+neuf=девять
+dix=десять
+onze=одиннадцать
+douze=двенадцать
+treize=тринадцать
+quatorze=четырнадцать
+quinze=пятнадцать
+seize=шестнадцать
+vingt=двадцать
+trente=тридцать
+quarante=сорок
+cinquante=пятьдесят
+soixante=шестьдесят
+cent=сто
+mille=тысяча
+vingt-deux=двадцать два
+vingt-quatre=двадцать четыре
+vingt-six=двадцать шесть
+quatre-vingts=восемьдесят (буквально «четыре двадцатки»)
+cinquième=пятый / пятая
+chat=кот
+chats=коты
+voiture=машина
+livre=книга
+étudiante=студентка
+fatigué=уставший
+faim=голод; avoir faim — «хотеть есть»
+soif=жажда; avoir soif — «хотеть пить»
+chaud=жарко; avoir chaud — «быть жарко»
+content/contente/contentes=довольный / довольная / довольные
+gentil=добрый
+chance=удача; avoir de la chance — «везти»
+retard=опоздание; en retard — «с опозданием»
+maison=дом
+frère=брат
+frères=братья
+sœur=сестра
+an=год
+ans=лет, годы
+jour=день
+jours=дни
+semaine=неделя
+mois=месяц; месяцы
+année=год
+heure=час
+heures=часы
+minutes=минуты
+euros=евро
+doigts=пальцы
+main=рука (кисть)
+classe=класс
+siècle=век
+numéro=номер
+habite=habiter: «живу / живёт»
+coûte=coûter: «стоит»
+environ=около
+fait=faire: «делает»; ça fait — «это будет»
+lettres=буквы
+alphabet=алфавит
+préféré=любимый
+chiffre=цифра
+français=француз; французский
+très=очень
+salle=зал, комната`;
+const GLOSS = {};
+GLOSS_RAW.split('\n').forEach(l => {
+  const i = l.indexOf('='); if(i < 1) return;
+  const v = l.slice(i + 1).trim();
+  l.slice(0, i).split('/').forEach(k => { GLOSS[k.trim().toLowerCase()] = v; });
+});
+
+/* =====================================================================
+   Состояние (хранится в телефоне/на компе и синхронизируется через Firebase)
+   ===================================================================== */
+const KEY = 'fr_state_v2';
+const APP_VERSION = '3.16 · 26.11';
+const MAPS = ['prog', 'words', 'topics', 'days', 'folders', 'tmeta', 'runs', 'known', 'practice', 'pstats', 'wodSeen', 'gstats'];
+const SINGLES = ['sel', 'session', 'settings'];
+const emptyState = () => ({
+  v: 2, prog: {}, words: {}, topics: {}, days: {}, folders: {}, tmeta: {}, runs: {}, known: {}, practice: {}, pstats: {}, wodSeen: {}, gstats: {},
+  sel: { ids: null, t: 0 }, session: { t: 0, data: null },
+  settings: { showTr: false, typing: true, goal: 20, level: 'A1', t: 0 }
+});
+function normalize(o){
+  const e = emptyState();
+  if(!o || typeof o !== 'object') return e;
+  for(const k of MAPS) if(o[k] && typeof o[k] === 'object') e[k] = o[k];
+  for(const k of SINGLES) if(o[k] && typeof o[k] === 'object') e[k] = { ...e[k], ...o[k] };
+  return e;
+}
+function migrate(){
+  const e = emptyState();
+  const g = (k, d) => { try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(x){ return d; } };
+  const t = nowMs();
+  const p = g('fr_progress', {}); for(const k in p) e.prog[k] = { ...p[k], t };
+  g('fr_user_topics', []).forEach(x => { if(x && x.id) e.topics[x.id] = { ...x, t }; });
+  const st = g('fr_stats', null); if(st && st.answered) e.days['0000-00-00'] = { a: st.answered, c: st.correct || 0, t };
+  return e;
+}
+function loadState(){
+  try{ const raw = localStorage.getItem(KEY); if(raw) return normalize(JSON.parse(raw)); }catch(e){}
+  return migrate();
+}
+let S = compactState(loadState());
+const HEAVY_CACHES = ['fr_flelex_v1', 'fr_gender_nouns_v2', 'fr_cache'];
+function persist(){
+  const raw = JSON.stringify(S);
+  try{ localStorage.setItem(KEY, raw); return; }catch(e){}
+  // место закончилось: выбрасываем кэши (их можно скачать заново) и пробуем ещё раз
+  HEAVY_CACHES.forEach(k => { try{ localStorage.removeItem(k); }catch(x){} });
+  try{ localStorage.setItem(KEY, raw); }
+  catch(e){ toast('Память браузера заполнена: прогресс не сохраняется на этом устройстве'); }
+}
+function compactState(st){
+  const t = nowMs(), month = 30 * DAY;
+  for(const m of ['words', 'topics', 'known', 'practice'])
+    for(const k of Object.keys(st[m])) if(st[m][k].del && t - (st[m][k].t || 0) > 4 * month) delete st[m][k];
+  for(const k of Object.keys(st.wodSeen)) if(t - (st.wodSeen[k].t || 0) > 7 * month) delete st.wodSeen[k];
+  return st;
+}
+function save(){ persist(); schedulePush(); }
+
+function mergeMaps(a, b){
+  const o = { ...a };
+  for(const k in b){ if(!o[k] || (b[k].t || 0) > (o[k].t || 0)) o[k] = b[k]; }
+  return o;
+}
+function mergeTopicMaps(a, b){
+  const out = mergeMaps(a || {}, b || {});
+  for(const id of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])){
+    const x = (a || {})[id], y = (b || {})[id];
+    if(!x || !y || x.del || y.del) continue;
+    const newer = (y.t || 0) >= (x.t || 0) ? y : x;
+    const qs = new Map();
+    [...(x.questions || []), ...(y.questions || [])].forEach(q => { if(q && q.q) qs.set(q.q, q); });
+    out[id] = { ...x, ...y, ...newer, id, questions: [...qs.values()], t: Math.max(x.t || 0, y.t || 0) };
+  }
+  return out;
+}
+function mergeState(a, b){
+  const r = emptyState();
+  for(const k of MAPS) r[k] = k === 'topics' ? mergeTopicMaps(a[k], b[k]) : mergeMaps(a[k] || {}, b[k] || {});
+  for(const k of SINGLES) r[k] = ((b[k] && b[k].t) || 0) > ((a[k] && a[k].t) || 0) ? b[k] : a[k];
+  return r;
+}
+
+/* ---------- папки и тесты ---------- */
+const FOLDER_SVG = '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>';
+const pl = (n, a, b, c) => { const m = n % 100; if(m > 10 && m < 20) return c; const k = n % 10; return k === 1 ? a : (k >= 2 && k <= 4 ? b : c); };
+function folders(){
+  const out = [];
+  for(const d of DEFAULT_FOLDERS){
+    const o = S.folders[d.id] || {};
+    if(o.del) continue;
+    out.push({ id: d.id, name: o.name || d.name, note: typeof o.note === 'string' ? o.note : d.note, builtin: true, hidden: !!d.hidden });
+  }
+  for(const f of alive(S.folders)){
+    if(DEFAULT_FOLDERS.some(d => d.id === f.id)) continue;
+    out.push({ id: f.id, name: f.name, note: f.note || '', builtin: false, hidden: false });
+  }
+  return out;
+}
+const folderById = id => folders().find(f => f.id === id);
+function setFolder(id, patch){ const o = S.folders[id] || { id }; S.folders[id] = { ...o, ...patch, id, t: nowMs() }; }
+function deleteTopic(id){
+  const builtin = BUILTIN.some(t => t.id === id);
+  if(builtin){ const old = S.tmeta[id] || { id }; S.tmeta[id] = { ...old, id, del: true, t: nowMs() }; }
+  else if(S.topics[id]) S.topics[id] = { ...S.topics[id], del: true, t: nowMs() };
+}
+function deleteFolder(id){
+  const f = folderById(id); if(!f) return;
+  const old = S.folders[id] || { id }; S.folders[id] = { ...old, id, del: true, t: nowMs() };
+  BUILTIN.filter(t => BUILTIN_FOLDER[t.id] === id).forEach(t => { const m = S.tmeta[t.id] || { id:t.id }; S.tmeta[t.id] = { ...m, id:t.id, del:true, t:nowMs() }; });
+  alive(S.topics).filter(t => t.folder === id).forEach(t => { S.topics[t.id] = { ...t, del:true, t:nowMs() }; });
+}
+function allTopics(){
+  const fids = new Set(folders().map(f => f.id));
+  const b = BUILTIN.filter(t => !(S.tmeta[t.id] || {}).del && fids.has(BUILTIN_FOLDER[t.id])).map(t => ({ ...t, name: (S.tmeta[t.id] || {}).name || t.name, folder: BUILTIN_FOLDER[t.id] }));
+  const u = alive(S.topics).map(t => ({ ...t, folder: fids.has(t.folder) ? t.folder : 'f-my' }));
+  return b.concat(u);
+}
+const testsOf = fid => allTopics().filter(t => t.folder === fid);
+const visibleFolders = () => { const used = new Set(allTopics().map(t => t.folder)); return folders().filter(f => !f.hidden || used.has(f.id)); };
+const selTests = sel => allTopics().filter(t => sel.has(t.folder));
+
+const qkey = (tid, q) => tid + '|' + q.q;
+function qIndex(){
+  const m = new Map();
+  for(const t of allTopics()) for(const q of t.questions) m.set(qkey(t.id, q), { t, q });
+  return m;
+}
+function selIds(){
+  const all = folders().map(f => f.id);
+  if(S.sel.v !== 2 || !S.sel.ids) return new Set(all);
+  return new Set(S.sel.ids.filter(id => all.includes(id)));
+}
+function setSel(set){ S.sel = { ids: [...set], t: nowMs(), v: 2 }; save(); }
+function setSetting(p){ S.settings = { ...S.settings, ...p, t: nowMs() }; save(); }
+function goalSelect(){
+  const s = h('select', { class: 'inp', style: 'width:auto;margin:0;padding:8px 12px', onchange: e => setSetting({ goal: +e.target.value }) },
+    [10, 20, 30, 50].map(n => h('option', { value: String(n) }, String(n))));
+  s.value = String(S.settings.goal || 20); return s;
+}
+function levelSelect(){
+  const levels = ['A1','A2','B1','B2','C1','C2'];
+  const s = h('select', { class:'inp', style:'width:auto;margin:0;padding:8px 12px', onchange:e=>setSetting({ level:e.target.value }) }, levels.map(x=>h('option',{value:x},x)));
+  s.value = levels.includes(S.settings.level) ? S.settings.level : 'A1'; return s;
+}
+function dayCount(d){ const x = S.days[dstr(d)]; return x ? (x.a || 0) : 0; }
+function streak(){
+  const d = new Date(); if(!dayCount(d)) d.setDate(d.getDate() - 1);
+  let n = 0; while(dayCount(d)){ n++; d.setDate(d.getDate() - 1); } return n;
+}
+function totals(){ let a = 0, c = 0; for(const k in S.days){ a += S.days[k].a || 0; c += S.days[k].c || 0; } return { a, c }; }
+function bump(ok){
+  const k = today(); const d = S.days[k] || { a: 0, c: 0 };
+  d.a++; if(ok) d.c++; d.t = nowMs(); S.days[k] = d;
+}
+function gradeEntry(e, ok){
+  e.seen = (e.seen || 0) + 1;
+  if(ok){ e.box = Math.min(5, (e.box || 0) + 1); e.due = nowMs() + INTERVALS[e.box] * DAY; }
+  else { e.box = 0; e.wrong = (e.wrong || 0) + 1; e.due = nowMs(); }
+  e.t = nowMs();
+}
+function deckStats(sel){
+  const t = nowMs(); const r = { due: 0, nw: 0, sure: 0, learn: 0, fresh: 0, total: 0, wn: 0, wsure: 0 };
+  const feed = (e, isW) => {
+    if(isW) r.wn++;
+    if(!e || !e.seen){ r.nw++; if(!isW) r.fresh++; return; }
+    if(e.box >= 3){ if(isW) r.wsure++; else r.sure++; } else if(!isW) r.learn++;
+    if(e.due <= t) r.due++;
+  };
+  for(const tp of selTests(sel)) for(const q of tp.questions) feed(S.prog[qkey(tp.id, q)], false);
+  for(const w of alive(S.words)) feed(w, true);
+  r.total = r.sure + r.learn + r.fresh;
+  return r;
+}
+function troubleCount(){
+  const qi = qIndex(); let n = 0;
+  for(const k in S.prog){ const e = S.prog[k]; if(e.wrong > 0 && e.box < 3 && qi.has(k)) n++; }
+  for(const w of alive(S.words)) if(w.wrong > 0 && w.box < 3) n++;
+  return n;
+}
+function errorsList(tid){
+  const qi = qIndex(); const out = [];
+  for(const [k, e] of Object.entries(S.prog)){
+    if(!(e.wrong > 0 && e.box < 3) || !qi.has(k)) continue;
+    const r = qi.get(k); if(tid && r.t.id !== tid) continue;
+    out.push({ key: k, t: r.t, q: r.q, e });
+  }
+  out.sort((a, b) => (b.e.wrong || 0) - (a.e.wrong || 0));
+  return out;
+}
+function topicStats(t){
+  let sure = 0, learn = 0, seen = 0, wrong = 0;
+  for(const q of t.questions){
+    const e = S.prog[qkey(t.id, q)];
+    if(e && e.seen){ if(e.box >= 3) sure++; else learn++; seen += e.seen; wrong += e.wrong || 0; }
+  }
+  const total = t.questions.length; const run = S.runs[t.id] || null;
+  const answered = t.questions.filter(q => { const e = S.prog[qkey(t.id, q)]; return !!(e && e.seen > 0); }).length;
+  const completed = total > 0 && answered === total;
+  return { sure, learn, fresh: total - sure - learn, total, seen, wrong, answered, completed,
+    acc: seen ? Math.round((seen - wrong) / seen * 100) : null, runs: run ? run.n : 0, run };
+}
+function folderStats(fid){
+  let sure = 0, learn = 0, total = 0, seen = 0, wrong = 0, tests = 0, passed = 0;
+  for(const t of testsOf(fid)){
+    const s2 = topicStats(t); sure += s2.sure; learn += s2.learn; total += s2.total; seen += s2.seen; wrong += s2.wrong;
+    tests++; if(s2.completed) passed++;
+  }
+  return { sure, learn, fresh: total - sure - learn, total, seen, wrong, tests, passed,
+    acc: seen ? Math.round((seen - wrong) / seen * 100) : null };
+}
+function squares(sure, learn, total){
+  const n = 10; const a = total ? Math.round(sure / total * n) : 0;
+  let b = total ? Math.round((sure + learn) / total * n) : 0;
+  if(b < a) b = a;
+  if(learn > 0 && b === a && a < n) b = a + 1;
+  return h('div', { class: 'sq' }, Array.from({ length: n }, (_, i) => h('i', { class: i < a ? 'on' : (i < b ? 'mid' : '') })));
+}
+const pc = (n, tot) => tot ? Math.round(n / tot * 100) : 0;
+
+/* =====================================================================
+   Перевод слов: свой глоссарий -> твой словарь -> бесплатные переводчики
+   ===================================================================== */
+const clean = w => w.toLowerCase().replace(/['’]$/, '').trim();
+const cacheGet = w => { try{ return JSON.parse(localStorage.getItem('fr_cache') || '{}')[w]; }catch(e){ return null; } };
+const cacheSet = (w, v) => {
+  try{
+    const c = JSON.parse(localStorage.getItem('fr_cache') || '{}');
+    const keys = Object.keys(c); if(keys.length > 1500) keys.slice(0, 500).forEach(k => delete c[k]);
+    c[w] = v; localStorage.setItem('fr_cache', JSON.stringify(c));
+  }catch(e){}
+};
+async function fetchJson(url, ms = 6500){
+  const c = new AbortController(); const tm = setTimeout(() => c.abort(), ms);
+  try{ const r = await fetch(url, { signal: c.signal }); if(!r.ok) throw new Error('http ' + r.status); return await r.json(); }
+  finally{ clearTimeout(tm); }
+}
+async function viaGoogle(w){
+  const d = await fetchJson('https://translate.googleapis.com/translate_a/single?client=gtx&sl=fr&tl=ru&dt=t&dt=bd&q=' + encodeURIComponent(w));
+  const main = (d[0] || []).map(x => x[0]).join('').trim();
+  if(!main || main.toLowerCase() === w) return null;
+  const alts = [];
+  (d[1] || []).forEach(p => (p[1] || []).slice(0, 3).forEach(a => { if(a && a.toLowerCase() !== main.toLowerCase() && !alts.includes(a)) alts.push(a); }));
+  return { ru: main, alts: alts.slice(0, 5) };
+}
+async function viaMyMemory(w){
+  const d = await fetchJson('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(w) + '&langpair=fr|ru');
+  const main = ((d.responseData || {}).translatedText || '').trim();
+  if(!main || main.toLowerCase() === w || /MYMEMORY|INVALID/i.test(main)) return null;
+  const alts = [];
+  (d.matches || []).forEach(m => {
+    const t = (m.translation || '').trim();
+    if(t && t.length < 30 && t.toLowerCase() !== main.toLowerCase() && !alts.includes(t)) alts.push(t);
+  });
+  return { ru: main, alts: alts.slice(0, 4) };
+}
+async function lookup(raw){
+  const w = clean(raw); if(!w) return null;
+  const mine = alive(S.words).find(x => x.fr.toLowerCase() === w && x.ru);
+  if(mine) return { ru: mine.ru, alts: [], src: 'mine' };
+  if(GLOSS[w]) return { ru: GLOSS[w], alts: [], src: 'gloss' };
+  const c = cacheGet(w); if(c) return c;
+  let res = null;
+  try{ res = await viaGoogle(w); }catch(e){}
+  if(!res){ try{ res = await viaMyMemory(w); }catch(e){} }
+  if(res){
+    res.ru = res.ru.charAt(0).toLowerCase() + res.ru.slice(1);
+    cacheSet(w, res); return res;
+  }
+  return null;
+}
+
+/* ---------- нижняя шторка с переводом ---------- */
+const sheet = $('#sheet'), scrim = $('#scrim');
+function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); }
+scrim.addEventListener('click', closeSheet);
+async function openSheet(word, example){
+  const w = clean(word);
+  const ru = h('div', { class: 'sh-ru' }, 'Ищу перевод…');
+  const alts = h('div', { class: 'alts' });
+  const found = () => alive(S.words).find(x => x.fr.toLowerCase() === w);
+  let res = null;
+  const saveBtn = h('button', { class: 'btn dark small' }, 'В словарь');
+  const refreshBtn = () => { const f = found(); saveBtn.textContent = f ? 'В словаре ✓' : 'В словарь'; saveBtn.disabled = !!f; };
+  saveBtn.addEventListener('click', () => {
+    addWord({ fr: w, ru: res ? res.ru : '', ex: example || '' });
+    toast('Добавлено в словарь'); refreshBtn();
+  });
+  refreshBtn();
+  sheet.replaceChildren(
+    h('div', { class: 'sh-top' },
+      h('div', { class: 'sh-w' }, w),
+      h('button', { class: 'speak', onclick: () => speak(w) }, '▶ Послушать')),
+    ru, alts, saveBtn,
+    h('button', { class: 'btn ghost small', onclick: closeSheet }, 'Закрыть')
+  );
+  sheet.classList.add('on'); scrim.classList.add('on');
+  res = await lookup(w);
+  if(res){
+    ru.textContent = res.ru;
+    (res.alts || []).forEach(a => alts.append(h('button', { onclick: () => { ru.textContent = a; res = { ...res, ru: a }; } }, a)));
+  }else{
+    ru.textContent = 'Перевод не нашёлся (нет интернета?). Можно сохранить слово и вписать перевод позже.';
+    ru.style.fontSize = '15px';
+  }
+}
+function wordNodes(text, exFn){
+  const out = []; const re = /[\p{L}]+(?:-[\p{L}]+)*['’]?/gu; let last = 0, m;
+  while((m = re.exec(text))){
+    if(m.index > last) out.push(text.slice(last, m.index));
+    const tok = m[0];
+    out.push(h('span', { class: 'w', onclick: () => openSheet(tok, exFn()) }, tok));
+    last = m.index + tok.length;
+  }
+  if(last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+/* =====================================================================
+   Словарь: данные
+   ===================================================================== */
+function addWord({ fr, ru, note, ex }){
+  const w = (fr || '').trim(); if(!w) return null;
+  const dup = alive(S.words).find(x => x.fr.toLowerCase() === w.toLowerCase());
+  if(dup){
+    if(ru && !dup.ru) dup.ru = ru;
+    if(note) dup.note = note;
+    if(ex && !dup.ex) dup.ex = ex;
+    dup.t = nowMs(); save(); return dup;
+  }
+  const id = uid('w');
+  S.words[id] = { id, fr: w, ru: ru || '', note: note || '', ex: ex || '', box: 0, due: 0, seen: 0, wrong: 0, c: nowMs(), t: nowMs() };
+  save(); return S.words[id];
+}
+
+/* =====================================================================
+   Навигация
+   ===================================================================== */
+let route = { name: 'home', arg: null };
+const SCREENS = {};
+const TABS = [
+  ['home', 'Главная', '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'],
+  ['tests', 'Тесты', '<path d="M5 6h14M5 12h14M5 18h9"/>'],
+  ['words', 'Словарь', '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>'],
+  ['practice', 'Практика', '<path d="M4 7h16M4 12h16M4 17h16"/><path d="M8 4v6M16 14v6"/>'],
+  ['more', 'Ещё', '<circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>']
+];
+const TAB_OF = { home: 'home', tests: 'tests', mistakes: 'tests', folder: 'tests', topic: 'tests', addtest: 'tests', prompt: 'tests', words: 'words', word: 'words', practice: 'practice', order: 'practice', pairs: 'practice', practicePrompt: 'practice', practiceImport: 'practice', more: 'more', quiz: 'home' };
+const NONAV = ['quiz', 'word', 'addtest', 'prompt', 'topic', 'order', 'pairs', 'practicePrompt', 'practiceImport'];
+const nav = h('nav', {}, h('div', {}, TABS.map(([name, label, path]) =>
+  h('button', { 'data-tab': name, onclick: () => { closeSheet(); go(name); } }, icon(path), label))));
+document.body.append(nav);
+function go(name, arg){
+  route = { name, arg };
+  try{ history.pushState({ name, arg: arg === undefined ? null : arg }, ''); }catch(e){}
+  render();
+}
+let skipPop = false;
+window.addEventListener('popstate', e => {
+  if(skipPop){ skipPop = false; return; }
+  if(sheet.classList.contains('on')){ closeSheet(); skipPop = true; history.forward(); return; }   // «Назад» сначала закрывает шторку
+  const st = e.state;
+  if(!st || st.root){ history.back(); return; }                                                    // «Назад» с главной: выход из приложения
+  stopSpeak();
+  route = SCREENS[st.name] ? { name: st.name, arg: st.arg } : { name: 'home', arg: null };
+  render();
+});
+function render(){
+  document.body.classList.toggle('nonav', NONAV.includes(route.name));
+  let node;
+  try{ node = SCREENS[route.name](route.arg); }
+  catch(e){
+    console.error(e);
+    node = h('div', {}, h('h1', {}, 'Что-то сломалось'), h('p', { class: 'sub' }, String((e && e.message) || e)),
+      h('button', { class: 'btn dark', onclick: () => go('home') }, 'На главную'));
+  }
+  node.classList.add('view'); app.replaceChildren(node); window.scrollTo(0, 0);
+  nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === TAB_OF[route.name]));
+}
+function onRemote(){ if(route.name === 'home' || route.name === 'tests') render(); }
+
+/* =====================================================================
+   Главная
+   ===================================================================== */
+function weekStrip(){
+  const days = [];
+  for(let i = 6; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); days.push({ d, n: dayCount(d) }); }
+  const max = Math.max(10, ...days.map(x => x.n));
+  return h('div', { class: 'week' }, days.map(x => h('div', { class: 'wd' },
+    h('i', { class: x.n ? 'on' : '', style: 'height:' + Math.max(5, Math.round(x.n / max * 34)) + 'px' }),
+    h('span', {}, x.d.toLocaleDateString('ru-RU', { weekday: 'short' }).slice(0, 2)))));
+}
+const WORDS_RAW = `bonjour|interj.|здравствуйте, добрый день|Bonjour, madame !|Здравствуйте, мадам!
+merci|interj.|спасибо|Merci pour tout.|Спасибо за всё.
+s’il vous plaît|выражение|пожалуйста (просьба)|Un café, s’il vous plaît.|Кофе, пожалуйста.
+au revoir|interj.|до свидания|Au revoir et à demain !|До свидания и до завтра!
+pardon|interj.|простите, извините|Pardon, où est la gare ?|Простите, где вокзал?
+la maison|ж. р.|дом|Ma maison est petite.|Мой дом маленький.
+le chat|м. р.|кот|Le chat dort sur le canapé.|Кот спит на диване.
+le chien|м. р.|собака|Le chien court dans le jardin.|Собака бегает в саду.
+l’eau|ж. р.|вода|Je bois de l’eau.|Я пью воду.
+le pain|м. р.|хлеб|Le pain est encore chaud.|Хлеб ещё тёплый.
+le café|м. р.|кофе|Je prends un café le matin.|По утрам я пью кофе.
+le lait|м. р.|молоко|Elle boit du lait.|Она пьёт молоко.
+la pomme|ж. р.|яблоко|Cette pomme est rouge.|Это яблоко красное.
+le fromage|м. р.|сыр|J’aime beaucoup le fromage.|Я очень люблю сыр.
+le livre|м. р.|книга|Ce livre est très intéressant.|Эта книга очень интересная.
+la table|ж. р.|стол|Le livre est sur la table.|Книга лежит на столе.
+la fenêtre|ж. р.|окно|Ouvre la fenêtre, s’il te plaît.|Открой окно, пожалуйста.
+la porte|ж. р.|дверь|Ferme la porte.|Закрой дверь.
+la rue|ж. р.|улица|J’habite dans cette rue.|Я живу на этой улице.
+la ville|ж. р.|город|Paris est une grande ville.|Париж — большой город.
+l’ami|м. р.|друг (подруга: l’amie)|Marie est mon amie.|Мари — моя подруга.
+la famille|ж. р.|семья|Ma famille est grande.|У меня большая семья.
+le jour|м. р.|день|Quel jour sommes-nous ?|Какой сегодня день?
+la nuit|ж. р.|ночь|La nuit est calme.|Ночь тихая.
+le matin|м. р.|утро|Le matin, je lis un peu.|Утром я немного читаю.
+le soir|м. р.|вечер|Le soir, nous mangeons ensemble.|Вечером мы едим вместе.
+aujourd’hui|нареч.|сегодня|Aujourd’hui, il fait beau.|Сегодня хорошая погода.
+demain|нареч.|завтра|À demain !|До завтра!
+hier|нареч.|вчера|Hier, c’était dimanche.|Вчера было воскресенье.
+beau|прил.|красивый (ж. р.: belle)|Elle est très belle.|Она очень красивая.
+grand|прил.|большой, высокий|Mon frère est grand.|Мой брат высокий.
+petit|прил.|маленький|J’ai un petit chat.|У меня маленький кот.
+bon|прил.|хороший, вкусный (ж. р.: bonne)|Ce gâteau est très bon.|Этот торт очень вкусный.
+nouveau|прил.|новый (ж. р.: nouvelle)|J’ai un nouveau téléphone.|У меня новый телефон.
+chaud|прил.|горячий, тёплый|Le thé est chaud.|Чай горячий.
+froid|прил.|холодный|L’eau est froide.|Вода холодная.
+heureux|прил.|счастливый (ж. р.: heureuse)|Je suis heureuse.|Я счастлива.
+manger|глагол|есть, кушать|Nous allons manger.|Мы идём есть.
+boire|глагол|пить|Tu veux boire quelque chose ?|Хочешь что-нибудь выпить?
+parler|глагол|говорить|Je parle un peu français.|Я немного говорю по-французски.
+aimer|глагол|любить, нравиться|J’aime la musique.|Я люблю музыку.
+aller|глагол|идти, ехать|Je vais au marché.|Я иду на рынок.
+venir|глагол|приходить|Tu viens ce soir ?|Ты придёшь сегодня вечером?
+voir|глагол|видеть|Je vois la mer.|Я вижу море.
+faire|глагол|делать|Qu’est-ce que tu fais ?|Что ты делаешь?
+vouloir|глагол|хотеть|Je veux un thé.|Я хочу чай.
+pouvoir|глагол|мочь|Je peux t’aider.|Я могу тебе помочь.
+savoir|глагол|знать (что-то наверняка)|Je sais la réponse.|Я знаю ответ.
+dormir|глагол|спать|Le bébé dort.|Малыш спит.
+lire|глагол|читать|Elle lit un roman.|Она читает роман.
+écrire|глагол|писать|J’écris une lettre.|Я пишу письмо.
+regarder|глагол|смотреть|Je regarde un film.|Я смотрю фильм.
+écouter|глагол|слушать|J’écoute de la musique.|Я слушаю музыку.
+acheter|глагол|покупать|Je veux acheter du pain.|Я хочу купить хлеб.
+travailler|глагол|работать|Il travaille beaucoup.|Он много работает.
+habiter|глагол|жить, проживать|J’habite à Paris.|Я живу в Париже.
+la mer|ж. р.|море|La mer est bleue.|Море синее.
+le soleil|м. р.|солнце|Le soleil brille.|Солнце светит.
+la pluie|ж. р.|дождь|J’aime la pluie.|Я люблю дождь.
+la neige|ж. р.|снег|La neige est blanche.|Снег белый.
+l’arbre|м. р.|дерево|Cet arbre est très vieux.|Это дерево очень старое.
+la fleur|ж. р.|цветок|Elle aime les fleurs.|Она любит цветы.
+le ciel|м. р.|небо|Le ciel est gris aujourd’hui.|Сегодня небо серое.
+la lune|ж. р.|луна|La lune est belle ce soir.|Луна красивая сегодня вечером.
+la couleur|ж. р.|цвет|Quelle est ta couleur préférée ?|Какой твой любимый цвет?
+rouge|прил.|красный|La rose est rouge.|Роза красная.
+bleu|прил.|синий, голубой|Elle porte une robe bleue.|На ней синее платье.
+vert|прил.|зелёный|Le thé vert est très bon.|Зелёный чай очень вкусный.
+blanc|прил.|белый (ж. р.: blanche)|Un chat blanc.|Белый кот.
+noir|прил.|чёрный|J’aime le café noir.|Я люблю чёрный кофе.
+la musique|ж. р.|музыка|La musique est trop forte.|Музыка слишком громкая.
+la peinture|ж. р.|живопись, краска|J’aime la peinture.|Я люблю живопись.
+le dessin|м. р.|рисунок|Ce dessin est magnifique.|Этот рисунок великолепен.
+le temps|м. р.|время; погода|Je n’ai pas le temps.|У меня нет времени.
+la semaine|ж. р.|неделя|Une semaine a sept jours.|В неделе семь дней.
+l’heure|ж. р.|час, время|Quelle heure est-il ?|Который час?
+la voiture|ж. р.|машина|Ma voiture est bleue.|Моя машина синяя.
+le train|м. р.|поезд|Le train part à huit heures.|Поезд отправляется в восемь часов.
+la gare|ж. р.|вокзал|La gare est près d’ici.|Вокзал недалеко отсюда.
+l’argent|м. р.|деньги|Je n’ai pas d’argent.|У меня нет денег.
+le travail|м. р.|работа|J’aime mon travail.|Я люблю свою работу.
+l’école|ж. р.|школа|Les enfants vont à l’école.|Дети идут в школу.
+la langue|ж. р.|язык|J’apprends une nouvelle langue.|Я учу новый язык.
+le mot|м. р.|слово|Quel est ce mot ?|Что это за слово?
+la question|ж. р.|вопрос|J’ai une question.|У меня есть вопрос.
+la réponse|ж. р.|ответ|La réponse est simple.|Ответ простой.
+la clé|ж. р.|ключ|Où est ma clé ?|Где мой ключ?
+le sac|м. р.|сумка|Mon sac est lourd.|Моя сумка тяжёлая.
+le téléphone|м. р.|телефон|Mon téléphone est sur la table.|Мой телефон лежит на столе.
+toujours|нареч.|всегда|Il est toujours en retard.|Он всегда опаздывает.
+souvent|нареч.|часто|Je lis souvent le soir.|Я часто читаю по вечерам.
+jamais|нареч.|никогда|Je ne mange jamais de viande.|Я никогда не ем мясо.
+beaucoup|нареч.|много, очень|J’aime beaucoup ce film.|Мне очень нравится этот фильм.
+peu|нареч.|мало|Il y a peu de monde.|Народу мало.
+ici|нареч.|здесь|Je suis ici.|Я здесь.
+là-bas|нареч.|там, вдали|Le café est là-bas.|Кафе вон там.
+avec|предлог|с|Je viens avec toi.|Я приду с тобой.
+sans|предлог|без|Un café sans sucre.|Кофе без сахара.
+pour|предлог|для, чтобы|C’est pour toi.|Это для тебя.
+parce que|союз|потому что|Je reste ici parce qu’il pleut.|Я остаюсь здесь, потому что идёт дождь.
+comment|нареч.|как|Comment tu t’appelles ?|Как тебя зовут?
+pourquoi|нареч.|почему|Pourquoi tu pleures ?|Почему ты плачешь?
+où|нареч.|где, куда|Où est la poste ?|Где почта?
+quand|нареч.|когда|Quand est-ce que tu viens ?|Когда ты придёшь?
+le bonheur|м. р.|счастье|Le bonheur, c’est simple.|Счастье — это просто.
+la joie|ж. р.|радость|Quelle joie de te voir !|Какая радость тебя видеть!
+le rêve|м. р.|мечта; сон|C’est un beau rêve.|Это прекрасная мечта.
+le cœur|м. р.|сердце|Elle a bon cœur.|У неё доброе сердце.
+la lumière|ж. р.|свет|Allume la lumière.|Включи свет.
+l’histoire|ж. р.|история; рассказ|J’aime les histoires.|Я люблю истории.`;
+const WORDS = WORDS_RAW.split('\n').map(l => { const p = l.split('|'); return { fr: p[0], tag: p[1], ru: p[2], ex: p[3], exru: p[4] }; });
+
+function gcd(a, b){ return b ? gcd(b, a % b) : a; }
+const FLELEX_URL = 'https://huggingface.co/datasets/FrancophonIA/FLELex/raw/main/FLELex_TreeTagger_Beacco.txt';
+let flelexPromise = null;
+function parseFleLex(text){
+  const lines = String(text || '').split(/\r?\n/); if(lines.length < 100) throw new Error('Словарь пришёл неполным.');
+  const head = lines[0].split('\t').map(x => x.trim().toLowerCase());
+  const ix = { word: head.indexOf('word'), tag: head.indexOf('tag'), a1: head.indexOf('freq_a1'), a2: head.indexOf('freq_a2'), level: head.indexOf('level'), freqs: ['freq_a1','freq_a2','freq_b1','freq_b2','freq_c1','freq_c2'].map(k => head.indexOf(k)).filter(i => i >= 0) };
+  if(ix.word < 0 || ix.tag < 0 || ix.a1 < 0 || ix.a2 < 0) throw new Error('Неизвестный формат словаря.');
+  const byWord = new Map();
+  for(const line of lines.slice(1)){
+    if(!line.trim()) continue;
+    const p = line.split('\t'), fr = (p[ix.word] || '').trim().toLowerCase();
+    if(!fr || !/^[\p{L}]+(?:[-'’][\p{L}]+)*$/u.test(fr) || fr.length < 2 || fr.length > 24) continue;
+    const a1 = Number(p[ix.a1]) || 0, a2 = Number(p[ix.a2]) || 0;
+    if(!ix.freqs.some(i => (Number(p[i]) || 0) > 0)) continue;
+    const tag = ({ NOM:'сущ.', VER:'глагол', ADJ:'прил.', ADV:'нареч.', PRE:'предлог', INT:'междометие', DET:'определитель', PRO:'местоимение' })[p[ix.tag]] || 'слово';
+    const item = { fr, tag, a1, a2, level: p[ix.level] || (a1 > 0 ? 'A1' : 'A2') };
+    const prev = byWord.get(fr); if(!prev || (a1 + a2) > (prev.a1 + prev.a2)) byWord.set(fr, item);
+  }
+  const out = [...byWord.values()];
+  if(out.length < 1000) throw new Error('Словарь загружен не полностью.');
+  return out;
+}
+async function loadFleLex(){
+  if(flelexPromise) return flelexPromise;
+  flelexPromise = (async () => {
+    try{
+      const raw = localStorage.getItem('fr_flelex_v1');
+      if(raw){ const c = JSON.parse(raw); if(c && c.v === 1 && Array.isArray(c.words) && c.words.length > 1000) return c.words; }
+    }catch(e){}
+    const res = await fetch(FLELEX_URL, { cache: 'force-cache' });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const words = parseFleLex(await res.text());
+    try{ localStorage.setItem('fr_flelex_v1', JSON.stringify({ v: 1, at: nowMs(), words })); }catch(e){}
+    return words;
+  })().catch(e => { flelexPromise = null; throw e; });
+  return flelexPromise;
+}
+function legacyWordOfDay(){
+  const d = today();
+  const inDict = new Set(alive(S.words).map(w => w.fr.toLowerCase()));
+  let pool = WORDS.filter(w => !inDict.has(w.fr.toLowerCase()));
+  if(!pool.length) pool = WORDS;
+  const [y, m, dd] = d.split('-').map(Number), dn = Math.round(Date.UTC(y, m - 1, dd) / DAY);
+  let step = 37; while(gcd(step, pool.length) !== 1) step++;
+  return pool[(dn * step) % pool.length];
+}
+function dailyCandidate(pool){
+  const d = today(), dn = Math.floor(Date.parse(d + 'T00:00:00Z') / DAY);
+  const dict = new Set(alive(S.words).map(w => w.fr.toLowerCase()));
+  const usable = pool.filter(w => !dict.has(w.fr.toLowerCase()));
+  const unseen = usable.filter(w => {
+    const k = S.known[w.fr]; const seen = S.wodSeen[w.fr];
+    return !(k && !k.del && k.d !== d) && (!seen || !seen.d || (dn - Math.floor(Date.parse(seen.d + 'T00:00:00Z') / DAY)) >= 120);
+  });
+  const candidates = unseen.length ? unseen : usable.length ? usable.slice().sort((a,b) => (S.wodSeen[a.fr]?.t || 0) - (S.wodSeen[b.fr]?.t || 0)) : pool.slice().sort((a,b) => (S.wodSeen[a.fr]?.t || 0) - (S.wodSeen[b.fr]?.t || 0));
+  return candidates.length ? candidates[dn % candidates.length] : null;
+}
+const DAILY_WORD_KEY = 'fr_daily_word_v1';
+function readDailyWordCache(){
+  try{
+    const cached = JSON.parse(localStorage.getItem(DAILY_WORD_KEY) || 'null');
+    if(cached && cached.date === today() && cached.word && typeof cached.word.fr === 'string') return cached.word;
+  }catch(e){}
+  return null;
+}
+function writeDailyWordCache(word){
+  if(!word) return;
+  try{ localStorage.setItem(DAILY_WORD_KEY, JSON.stringify({ date: today(), word })); }catch(e){}
+}
+async function getDailyWord(){
+  // Слово фиксируется на календарные сутки и не меняется при перезагрузке.
+  const cached = readDailyWordCache();
+  if(cached) return cached;
+  try{
+    const lex = await loadFleLex();
+    const levels = ['A1','A2','B1','B2','C1','C2']; const current = S.settings.level || 'A1'; const li = Math.max(0, levels.indexOf(current));
+    const allowed = new Set(levels.slice(li, Math.min(levels.length, li + 2)));
+    const pool = lex.filter(w => allowed.has(w.level));
+    const start = dailyCandidate(pool);
+    if(start){
+      const idx = pool.indexOf(start);
+      for(let n = 0; n < Math.min(18, pool.length); n++){
+        const x = pool[(idx + n) % pool.length];
+        if(S.words && alive(S.words).some(w => w.fr.toLowerCase() === x.fr)) continue;
+        let tr = null; try{ tr = await lookup(x.fr); }catch(e){}
+        if(!tr || !tr.ru) continue;
+        S.wodSeen[x.fr] = { id: x.fr, d: today(), t: nowMs() }; save();
+        const already = readDailyWordCache(); if(already) return already;   // слово на сегодня уже зафиксировано
+        const word = { fr: x.fr, tag: x.tag, ru: tr.ru, ex: '', exru: '', source: 'FLELex' };
+        writeDailyWordCache(word);
+        return word;
+      }
+    }
+  }catch(e){ console.warn('FLELex unavailable', e); }
+  const local = legacyWordOfDay();
+  const word = local ? { ...local, source: 'offline' } : null;
+  writeDailyWordCache(word);
+  return word;
+}
+function wodCardFor(w){
+  if(!w) return h('div', { class: 'card' }, h('h3', {}, 'Слова дня'), h('p', { class: 'sub' }, 'Не удалось загрузить слово. Проверь подключение к интернету и обнови страницу.'));
+  const inDict = () => alive(S.words).some(x => x.fr.toLowerCase() === w.fr.toLowerCase());
+  const isKnown = () => { const k = S.known[w.fr]; return !!(k && !k.del); };
+  const addBtn = h('button', { class: 'btn dark small' }, '');
+  const knowBtn = h('button', { class: 'btn soft small' }, '');
+  const paint = () => { addBtn.textContent = inDict() ? 'В словаре ✓' : 'В словарь'; addBtn.disabled = inDict(); knowBtn.textContent = isKnown() ? 'Знаю ✓' : 'Знаю это слово'; };
+  addBtn.addEventListener('click', e => { e.stopPropagation(); addWord({ fr: w.fr, ru: w.ru, note: w.tag, ex: w.ex || '' }); toast('Добавлено в словарь'); paint(); });
+  knowBtn.addEventListener('click', e => { e.stopPropagation(); const was = isKnown(); S.known[w.fr] = { id: w.fr, d: today(), t: nowMs(), del: was }; save(); toast(was ? 'Слово вернётся в подборку' : 'Слово отмечено как знакомое'); paint(); });
+  paint();
+  const fs = w.fr.length > 17 ? 30 : (w.fr.length > 12 ? 36 : 46);
+  const spk = h('button', { class: 'wod-sp', title: 'Послушать', onclick: e => { e.stopPropagation(); speak(w.fr); } }, '▶');
+  const front = h('div', { class: 'wod-face wod-front' }, h('div', { class: 'wod-kick' }, 'слово дня'), h('div', { class: 'wod-word', style: 'font-size:' + fs + 'px' }, w.fr), h('div', { class: 'wod-tag' }, w.tag || 'французское слово'), h('div', { class: 'wod-ru' }, w.ru || 'Перевод уточняется'), h('div', { class: 'wod-hint' }, 'нажми, чтобы перевернуть'), spk);
+  const backContent = w.ex ? [h('div', { class: 'wod-ex' }, wordNodes(w.ex, () => w.ex)), h('div', { class: 'wod-exru' }, w.exru || '')] : [h('div', { class: 'wod-ex' }, w.fr), h('div', { class: 'wod-exru' }, w.ru || '')];
+  const back = h('div', { class: 'wod-face wod-back' }, ...backContent, h('div', { class: 'grid2', style: 'width:100%;margin-top:14px' }, knowBtn, addBtn));
+  const card = h('div', { class: 'wod' }, h('div', { class: 'wod-inner' }, front, back));
+  card.addEventListener('click', () => card.classList.toggle('flip'));
+  return card;
+}
+function wodCard(){
+  const holder = h('div', {});
+  const cached = readDailyWordCache();
+  if(cached){ holder.append(wodCardFor(cached)); return holder; }
+  holder.append(h('div', { class: 'card' }, h('p', { class: 'sub', style: 'margin:0' }, 'Подбираю слово дня…')));
+  const limit = new Promise(r => setTimeout(() => r(null), 9000));
+  Promise.race([getDailyWord().catch(() => null), limit]).then(w => {
+    if(!w){ w = legacyWordOfDay(); writeDailyWordCache(w); }
+    if(holder.isConnected) holder.replaceChildren(wodCardFor(w));
+  });
+  return holder;
+}
+
+
+/* =====================================================================
+   Мини-игра рода: личный словарь без повторов, затем частотная лексика A1
+   ===================================================================== */
+const GENDER_GAME_KEY = 'fr_gender_game_v2';
+const GENDER_RECENT_KEY = 'fr_gender_recent_v1';
+const GENDER_DATASET_KEY = 'fr_gender_nouns_v2';
+const GENDER_DATASET_URL = 'https://raw.githubusercontent.com/hbenbel/French-Dictionary/master/dictionary/noun.csv';
+let genderDatasetPromise = null;
+function readGenderGame(){ try{ return JSON.parse(localStorage.getItem(GENDER_GAME_KEY) || 'null'); }catch(e){ return null; } }
+function writeGenderGame(v){ try{ localStorage.setItem(GENDER_GAME_KEY, JSON.stringify(v)); }catch(e){} }
+function readGenderRecent(){ try{ return JSON.parse(localStorage.getItem(GENDER_RECENT_KEY) || '[]'); }catch(e){ return []; } }
+function pushGenderRecent(word){
+  const r = readGenderRecent().filter(x => x !== word); r.push(word);
+  try{ localStorage.setItem(GENDER_RECENT_KEY, JSON.stringify(r.slice(-30))); }catch(e){}
+}
+// «le chat» -> «chat», «l’ami» -> «ami»; слова вроде «lampe» остаются нетронутыми
+function normalizeGenderWord(s){ return String(s || '').toLocaleLowerCase('fr').replace(/^(?:(?:le|la)\s+|l['’]\s*)/, '').trim(); }
+function parseNounGenderCsv(text){
+  const out = Object.create(null), ambiguous = new Set();
+  const lines = String(text || '').split(/\r?\n/);
+  if(lines.length < 10000) throw new Error('Внешний словарь рода загружен не полностью.');
+  for(let n = 1; n < lines.length; n++){
+    const line = lines[n]; if(!line) continue;
+    let form = '', rest = '';
+    if(line[0] === '"'){
+      let i = 1;
+      for(; i < line.length; i++){
+        if(line[i] === '"'){ if(line[i + 1] === '"'){ form += '"'; i++; } else { i++; break; } }
+        else form += line[i];
+      }
+      if(line[i] === ',') rest = line.slice(i + 1); else continue;
+    }else{ const i = line.indexOf(','); if(i < 0) continue; form = line.slice(0, i); rest = line.slice(i + 1); }
+    const key = normalizeGenderWord(form); if(!key || key.length < 2) continue;
+    const tags = rest.toLowerCase();
+    if(tags.includes('plural')) continue;
+    const m = tags.includes('masculine'), f = tags.includes('feminine');
+    if(m && f){ ambiguous.add(key); delete out[key]; continue; }
+    if(m || f){
+      const g = m ? 'm' : 'f';
+      if(out[key] && out[key] !== g){ ambiguous.add(key); delete out[key]; }
+      else if(!ambiguous.has(key)) out[key] = g;
+    }
+  }
+  if(Object.keys(out).length < 1000) throw new Error('Внешний словарь рода не содержит достаточно данных.');
+  return out;
+}
+async function loadFrenchNounGenders(){
+  if(genderDatasetPromise) return genderDatasetPromise;
+  genderDatasetPromise = (async () => {
+    try{ localStorage.removeItem('fr_gender_nouns_v1'); }catch(e){}   // старый кэш с испорченными ключами
+    try{
+      const cached = localStorage.getItem(GENDER_DATASET_KEY);
+      if(cached){ const parsed = JSON.parse(cached); if(parsed && Object.keys(parsed).length > 1000) return parsed; }
+    }catch(e){}
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
+    try{
+      const res = await fetch(GENDER_DATASET_URL, { signal: controller.signal });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const map = parseNounGenderCsv(await res.text());
+      try{ localStorage.setItem(GENDER_DATASET_KEY, JSON.stringify(map)); }catch(e){}
+      return map;
+    }finally{ clearTimeout(timer); }
+  })().catch(e => { genderDatasetPromise = null; throw e; });
+  return genderDatasetPromise;
+}
+// Род слова из личного словаря: артикль в записи, пометка, список A1 или внешний справочник (только для существительных)
+function genderFromDictionary(w, extMap, beginner){
+  const raw = String(w.fr || '').trim();
+  const bare = normalizeGenderWord(raw);
+  if(!bare) return null;
+  const prefix = raw.match(/^(le|la)\s+/i);
+  let gender = prefix ? (prefix[1].toLowerCase() === 'le' ? 'm' : 'f') : (w.gender === 'm' || w.gender === 'f' ? w.gender : null);
+  const note = String(w.note || '').toLowerCase();
+  if(!gender && /мужск|masculin|м\. ?р/.test(note)) gender = 'm';
+  if(!gender && /женск|féminin|feminin|ж\. ?р/.test(note)) gender = 'f';
+  if(!gender && !bare.includes(' ')){
+    const b = beginner && beginner.get(bare);
+    if(b) gender = b.g;
+    else if(extMap && /сущ/.test(note)) gender = extMap[bare] || null;   // глаголы и прилагательные не трогаем
+  }
+  if(!gender) return null;
+  return { word: bare, gender, ru: w.ru || 'Перевод пока не указан', tag: 'слово из твоего словаря', source: 'dictionary', stage: 'quiz', dictId: w.id };
+}
+function genderWasDeleted(word){
+  const key = normalizeGenderWord(word);
+  const aliveMatch = alive(S.words).some(w => normalizeGenderWord(w.fr) === key);
+  return !aliveMatch && Object.values(S.words || {}).some(w => w.del && normalizeGenderWord(w.fr) === key);
+}
+
+// Частотная базовая лексика для начинающего: повседневные существительные A1.
+// Используется после слов личного словаря, когда в нём пока мало подходящих слов.
+const GENDER_BEGINNER_WORDS = [
+ ['maison','f','дом'],['chambre','f','комната'],['cuisine','f','кухня'],['porte','f','дверь'],['fenêtre','f','окно'],['table','f','стол'],['chaise','f','стул'],['lampe','f','лампа'],['voiture','f','машина'],['rue','f','улица'],
+ ['ville','f','город'],['école','f','школа'],['université','f','университет'],['famille','f','семья'],['mère','f','мама'],['sœur','f','сестра'],['fille','f','девочка; дочь'],['amie','f','подруга'],['femme','f','женщина'],['personne','f','человек'],
+ ['eau','f','вода'],['nourriture','f','еда'],['pomme','f','яблоко'],['banane','f','банан'],['orange','f','апельсин'],['poire','f','груша'],['tomate','f','помидор'],['salade','f','салат'],['soupe','f','суп'],['viande','f','мясо'],
+ ['baguette','f','багет'],['tasse','f','чашка'],['assiette','f','тарелка'],['bouteille','f','бутылка'],['fourchette','f','вилка'],['cuillère','f','ложка'],['main','f','рука'],['tête','f','голова'],['bouche','f','рот'],['jambe','f','нога'],
+ ['journée','f','день'],['semaine','f','неделя'],['année','f','год'],['heure','f','час'],['minute','f','минута'],['matinée','f','утро'],['soirée','f','вечер'],['nuit','f','ночь'],['musique','f','музыка'],['photo','f','фотография'],
+ ['livre','m','книга'],['stylo','m','ручка'],['crayon','m','карандаш'],['cahier','m','тетрадь'],['sac','m','сумка; рюкзак'],['téléphone','m','телефон'],['ordinateur','m','компьютер'],['lit','m','кровать'],['canapé','m','диван'],['miroir','m','зеркало'],
+ ['père','m','папа'],['frère','m','брат'],['fils','m','сын'],['ami','m','друг'],['homme','m','мужчина'],['garçon','m','мальчик'],['enfant','m','ребёнок'],['chat','m','кот'],['chien','m','собака'],['oiseau','m','птица'],
+ ['pain','m','хлеб'],['fromage','m','сыр'],['lait','m','молоко'],['café','m','кофе'],['thé','m','чай'],['sucre','m','сахар'],['riz','m','рис'],['poisson','m','рыба'],['œuf','m','яйцо'],['gâteau','m','пирог; торт'],
+ ['magasin','m','магазин'],['restaurant','m','ресторан'],['cinéma','m','кинотеатр'],['parc','m','парк'],['jardin','m','сад'],['travail','m','работа'],['bureau','m','офис; письменный стол'],['train','m','поезд'],['bus','m','автобус'],['métro','m','метро'],
+ ['jour','m','день'],['soir','m','вечер'],['week-end','m','выходные'],['mois','m','месяц'],['temps','m','время; погода'],['nom','m','имя; фамилия'],['mot','m','слово'],['prix','m','цена'],['problème','m','проблема'],['exemple','m','пример']
+];
+let genderMap = null, genderMapStarted = false;
+function warmGenderMap(){          // внешний справочник грузится в фоне и не задерживает игру
+  if(genderMapStarted) return; genderMapStarted = true;
+  loadFrenchNounGenders().then(m => { genderMap = m; }).catch(() => {});
+}
+function genderPool(){
+  const beginner = new Map(GENDER_BEGINNER_WORDS.map(([w, g, ru]) => [normalizeGenderWord(w), { g, ru }]));
+  const pool = new Map();
+  for(const w of alive(S.words)){
+    const c = genderFromDictionary(w, genderMap, beginner);
+    if(c && !pool.has(c.word)) pool.set(c.word, c);
+  }
+  for(const [word, b] of beginner){
+    if(pool.has(word) || genderWasDeleted(word)) continue;
+    pool.set(word, { word, gender: b.g, ru: b.ru, tag: 'частотное слово A1', source: 'external', stage: 'quiz' });
+  }
+  return pool;
+}
+// 0 — пора повторить, 1 — новое из словаря, 2 — новое базовое, 3 — повторять ещё рано
+function pickGenderWord(pool){
+  const t = nowMs();
+  const items = [...pool.values()];
+  const n = Math.min(12, items.length - 1);
+  const recent = n > 0 ? readGenderRecent().slice(-n) : [];
+  let cand = items.filter(c => !recent.includes(c.word));
+  if(!cand.length) cand = items;
+  const scored = cand.map(c => {
+    const st = S.gstats[c.word];
+    const rank = (!st || !st.seen) ? (c.source === 'dictionary' ? 1 : 2) : (st.due <= t ? 0 : 3);
+    return { c, rank, due: st ? (st.due || 0) : 0, x: Math.random() };
+  });
+  scored.sort((a, b) => a.rank - b.rank || (a.rank === 3 ? a.due - b.due : a.x - b.x));
+  // чтобы повторы не вытесняли новое: примерно каждое третье слово берём новое, даже если есть что повторить
+  const fresh = scored.filter(x => x.rank === 1 || x.rank === 2);
+  if(scored[0].rank === 0 && fresh.length && Math.random() < 0.35) return fresh[0].c;
+  return scored[0].c;
+}
+function getGenderQuestion(next){
+  warmGenderMap();
+  const pool = genderPool();
+  const saved = readGenderGame();
+  if(!next && saved && saved.word && pool.has(saved.word)) return saved;
+  if(!pool.size) throw new Error('Пока нет слов для игры: добавь существительные в словарь.');
+  const q = { ...pickGenderWord(pool), date: today(), answered: false };
+  pushGenderRecent(q.word); writeGenderGame(q);
+  return q;
+}
+function genderArticle(word, gender){
+  // h во французском бывает «немое» (l’homme, l’heure) и «придыхательное» (le haricot): немое перечислено списком
+  const mutedH = /^h(?:omme|eure|ôtel|otel|ôpital|opital|istoire|iver|abitude|abitant|umour|ôte|uile|ymne)/i;
+  return (/^[aeiouyàâäéèêëîïôöùûüÿœæ]/i.test(word) || mutedH.test(word)) ? 'l’' + word : (gender === 'm' ? 'le ' : 'la ') + word;
+}
+function genderCard(){
+  const holder = h('div', {});
+  const show = next => {
+    try{ holder.replaceChildren(renderQuestion(getGenderQuestion(next))); }
+    catch(e){ holder.replaceChildren(h('div', { class: 'card' }, h('h3', {}, 'La или le?'), h('p', { class: 'sub' }, e.message || 'Не удалось подобрать слово.'))); }
+  };
+  function renderQuestion(q){
+    const card = h('div', { class: 'wod gender-card' });
+    const front = h('div', { class: 'wod-face wod-front' }), back = h('div', { class: 'wod-face wod-back' });
+    card.append(h('div', { class: 'wod-inner' }, front, back));
+    front.append(
+      h('div', { class: 'wod-kick' }, 'мини-игра · род существительных'),
+      h('div', { class: 'wod-word', style: 'font-size:' + (q.word.length > 17 ? 34 : 42) + 'px' }, q.word),
+      h('div', { class: 'wod-tag' }, q.source === 'dictionary' ? 'из твоего словаря' : 'частотная лексика A1'),
+      h('div', { class: 'gender-choices' },
+        h('button', { class: 'gender-choice', onclick: e => { e.stopPropagation(); answer('f'); } }, 'la'),
+        h('button', { class: 'gender-choice', onclick: e => { e.stopPropagation(); answer('m'); } }, 'le')),
+      h('div', { class: 'gender-feedback' }, 'Выбери правильный артикль.'));
+    function saveToDictionary(){
+      const added = addWord({ fr: genderArticle(q.word, q.gender), ru: q.ru, note: q.gender === 'm' ? 'существительное, мужской род' : 'существительное, женский род' });
+      if(added){ added.gender = q.gender; added.t = nowMs(); save(); }
+    }
+    function reveal(choice){
+      const ok = choice === q.gender;
+      back.replaceChildren(
+        h('div', { class: 'wod-kick' }, ok ? 'Верно' : 'Неверно'),
+        h('div', { class: 'gender-answer' }, genderArticle(q.word, q.gender)),
+        h('div', { class: 'gender-kind' }, q.gender === 'm' ? 'мужской род · le' : 'женский род · la'),
+        h('div', { class: 'gender-result' }, q.ru || 'Перевод пока не указан'),
+        h('div', { class: 'gender-feedback' }, ok ? 'Правильно.' : (q.source === 'dictionary' ? 'Слово вернётся к тебе позже.' : 'Слово добавлено в словарь вместе с артиклем.')));
+      if(ok && q.source !== 'dictionary'){
+        back.append(h('button', { class: 'btn ghost gender-next', onclick: e => {
+          e.stopPropagation(); saveToDictionary();
+          back.querySelector('.gender-feedback').textContent = 'Добавлено в личный словарь.';
+          e.currentTarget.remove();
+        } }, 'Добавить в словарь'));
+      }
+      back.append(h('button', { class: 'btn dark gender-next', onclick: e => { e.stopPropagation(); show(true); } }, 'Следующее слово  →'));
+      card.classList.add('flip');
+    }
+    function answer(choice){
+      if(q.answered) return;
+      const ok = choice === q.gender;
+      q.answered = true; q.choice = choice; q.correct = ok; writeGenderGame(q);
+      const e = S.gstats[q.word] || (S.gstats[q.word] = { id: q.word, box: 0, due: 0, seen: 0, wrong: 0 });
+      gradeEntry(e, ok);
+      if(!ok && q.source !== 'dictionary') saveToDictionary(); else save();
+      reveal(choice);
+    }
+    if(q.answered) reveal(q.choice);
+    return card;
+  }
+  show(false);
+  return holder;
+}
+
+const HELP_TEXT = `Каждый вопрос теста это отдельная карточка. У неё три состояния:
+
+• Ещё не начато: вопрос тебе пока не попадался.
+• Учу: ты его уже видела, но он ещё не закрепился.
+• Уверенно: ты ответила на него правильно три раза подряд, в разных занятиях. Любая ошибка обнуляет счёт, и вопрос возвращается в «Учу».
+
+Чем лучше ты знаешь вопрос, тем реже он возвращается: через день, три дня, неделю, две недели, месяц. «К повторению» это карточки, которым пришло время.
+
+Слова из словаря считаются так же, но отдельно от вопросов.
+
+Тест считается пройденным, когда ты ответила на все его вопросы за одно прохождение. Результат и ошибки видны внутри теста.`;
+function openHelp(){
+  sheet.replaceChildren(
+    h('div', { class: 'sh-top' }, h('div', { class: 'sh-w', style: 'font-size:26px' }, 'Как считается прогресс')),
+    h('div', { class: 'memotxt', style: 'margin-top:10px' }, HELP_TEXT),
+    h('button', { class: 'btn ghost small', onclick: closeSheet }, 'Закрыть'));
+  sheet.classList.add('on'); scrim.classList.add('on');
+}
+
+function greeting(){
+  const hr = new Date().getHours();
+  if(hr >= 5 && hr < 12) return { fr: 'Bonjour', ru: 'доброе утро', tail: '' };
+  if(hr >= 12 && hr < 18) return { fr: 'Bon après-midi', ru: 'добрый день', tail: '' };
+  if(hr >= 18 && hr < 23) return { fr: 'Bonsoir', ru: 'добрый вечер', tail: '' };
+  return { fr: 'Encore debout', ru: 'ещё не спишь', tail: ' ?' };
+}
+SCREENS.home = function(){
+  const sel = selIds(); const ds = deckStats(sel); const sess = S.session.data;
+  const sn = streak(); const tl = totals();
+  const resume = sess && sess.i < sess.items.length;
+  const trouble = troubleCount(); const wcount = alive(S.words).length;
+  const gr = greeting(); const goal = S.settings.goal || 20; const todayN = dayCount(new Date());
+
+  const list = h('div', { class: 'list' });
+  const startBtn = h('button', { class: 'btn dark', onclick: () => startSession('mix') }, 'Начать занятие  →');
+  const syncSel = () => { startBtn.disabled = sel.size === 0 && wcount === 0; setSel(sel); };
+  for(const f of visibleFolders()){
+    const st = folderStats(f.id);
+    const row = h('div', { class: 'row' + (sel.has(f.id) ? ' on' : '') },
+      h('span', { class: 'tick' }, '✓'),
+      h('div', { class: 'info' },
+        h('div', { class: 'name' }, f.name),
+        h('div', { class: 'meta' }, st.total ? 'уверенно ' + st.sure + ' из ' + st.total + (st.learn ? ' · учу ' + st.learn : '') : 'пока пусто'),
+        squares(st.sure, st.learn, st.total)));
+    row.addEventListener('click', () => {
+      if(sel.has(f.id)) sel.delete(f.id); else sel.add(f.id);
+      row.classList.toggle('on', sel.has(f.id)); syncSel();
+    });
+    list.append(row);
+  }
+  startBtn.disabled = sel.size === 0 && wcount === 0;
+
+  return h('div', {},
+    h('div', { class: 'hd0' },
+      h('div', { class: 'hrow2' },
+        h('div', { class: 'date' }, cap(new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' })) + ' · ' + gr.ru),
+        h('span', { class: 'chip' }, 'серия: ' + sn + ' дн.')),
+      h('h1', { style: 'cursor:pointer', onclick: () => speak(gr.fr + ", p'tit loup") }, gr.fr + ',', h('em', {}, 'p’tit loup' + gr.tail))),
+    wodCard(),
+    genderCard(),
+    resume ? h('div', { class: 'card' },
+      h('h3', {}, 'Незаконченное занятие'),
+      h('div', { class: 'sub' }, 'Пройдено ' + sess.done + ' из ' + sess.total + '. Можно продолжить с любого устройства.'),
+      h('button', { class: 'btn dark', onclick: () => go('quiz') }, 'Продолжить  →'),
+      h('button', { class: 'btn ghost small', onclick: () => { S.session = { t: nowMs(), data: null }; save(); render(); } }, 'Сбросить')) : null,
+    h('div', { class: 'card' },
+      h('h3', {}, 'Занятие на сегодня'),
+      h('div', { class: 'nums' },
+        h('div', { class: 'num' }, h('b', {}, ds.due), h('span', {}, 'к повторению')),
+        h('div', { class: 'num' }, h('b', {}, ds.nw), h('span', {}, 'новых'))),
+      startBtn,
+      h('div', { class: 'goal' }, h('i', { style: 'width:' + Math.min(100, Math.round(todayN / goal * 100)) + '%' })),
+      h('div', { class: 'cap' }, 'Цель на сегодня: ' + todayN + ' из ' + goal + (todayN >= goal ? ' ✓' : ''))),
+    h('div', { class: 'grid2' },
+      h('button', { class: 'btn soft small', disabled: trouble === 0, onclick: () => go('mistakes') }, 'Ошибки' + (trouble ? ' (' + trouble + ')' : '')),
+      h('button', { class: 'btn soft small', disabled: wcount === 0, onclick: () => startSession('words') }, 'Слова' + (wcount ? ' (' + wcount + ')' : ''))),
+    h('h2', {}, 'Прогресс'),
+    h('div', { class: 'card' },
+      h('div', { class: 'sub', style: 'margin:0 0 10px' }, 'Вопросы из выбранных тем: ' + ds.total),
+      h('div', { class: 'stack' },
+        h('i', { class: 's1', style: 'width:' + pc(ds.sure, ds.total) + '%' }),
+        h('i', { class: 's2', style: 'width:' + pc(ds.learn, ds.total) + '%' })),
+      h('div', { class: 'chips' },
+        h('span', {}, h('i', { class: 'dot sure' }), 'уверенно ' + ds.sure),
+        h('span', {}, h('i', { class: 'dot learn' }), 'учу ' + ds.learn),
+        h('span', {}, h('i', { class: 'dot new' }), 'ещё не начато ' + ds.fresh)),
+      weekStrip(),
+      h('div', { class: 'cap' }, 'Словарь: ' + ds.wn + ' ' + pl(ds.wn, 'слово', 'слова', 'слов') + (ds.wn ? ' · уверенно ' + ds.wsure : '')),
+      h('div', { class: 'cap', style: 'margin-top:4px' }, 'Всего ответов: ' + tl.a + (tl.a ? ' · точность ' + Math.round(tl.c / tl.a * 100) + '%' : '')),
+      h('button', { class: 'link', style: 'padding:10px 0 0', onclick: openHelp }, 'Как это считается')),
+    h('h2', {}, 'Что прогоняем'),
+    list,
+    h('button', { class: 'link', onclick: () => go('tests') }, 'Все темы и тесты  →')
+  );
+};
+
+
+/* =====================================================================
+   Занятие
+   ===================================================================== */
+function startSession(mode, arg){
+  const t = nowMs(); const sel = selIds(); const pool = [];
+  const add = (k, e, extra) => pool.push({ k, ...extra, pr: (!e || !e.seen) ? 1 : (e.due <= t ? 0 : 2), box: e ? (e.box || 0) : 0, r: Math.random() });
+  if(mode === 'mix' || mode === 'topic' || mode === 'folder' || mode === 'errors'){
+    for(const tp of allTopics()){
+      if(mode === 'mix' && !sel.has(tp.folder)) continue;
+      if(mode === 'folder' && tp.folder !== arg) continue;
+      if(mode === 'folder' && topicStats(tp).completed) continue;
+      if(mode === 'topic' && tp.id !== arg) continue;
+      if(mode === 'errors' && arg && tp.id !== arg) continue;
+      for(const q of tp.questions){
+        const key = qkey(tp.id, q); const e = S.prog[key];
+        if(mode === 'errors' && !(e && e.wrong > 0 && e.box < 3)) continue;
+        add('q', e, { tid: tp.id, key });
+      }
+    }
+  }
+  if(mode === 'mix' || mode === 'words' || mode === 'errors'){
+    for(const w of alive(S.words)){
+      if(mode === 'errors' && (arg || !(w.wrong > 0 && w.box < 3))) continue;
+      add('w', w, { wid: w.id });
+    }
+  }
+  pool.sort((a, b) => a.pr - b.pr || a.box - b.box || a.r - b.r);
+  const picked = []; let wc = 0;
+  const limit = mode === 'topic' ? Infinity : mode === 'folder' ? 30 : mode === 'errors' ? 20 : SESSION_SIZE;
+  for(const x of pool){
+    if(picked.length >= limit) break;
+    if(x.k === 'w' && mode === 'mix'){ if(wc >= WORD_CAP) continue; wc++; }
+    picked.push(x);
+  }
+  if(!picked.length){ toast('Пока нечего прогонять'); return; }
+  const items = shuffle(picked).map(x => x.k === 'q' ? { k: 'q', tid: x.tid, key: x.key, first: true } : { k: 'w', wid: x.wid, first: true });
+  S.session = { t: nowMs(), data: { mode, arg: arg || null, items, i: 0, total: items.length, done: 0, correct: 0, mistakes: [], res: {}, started: nowMs() } };
+  save(); go('quiz');
+}
+function resolveItem(item, qi){
+  if(item.k === 'q') return qi.get(item.key) || null;
+  const w = S.words[item.wid]; return (w && !w.del) ? w : null;
+}
+function commit(){ S.session.t = nowMs(); save(); }
+function quizHeader(s, fid){
+  const f = fid ? folderById(fid) : null;
+  return h('div', { class: 'qtop' },
+    h('button', { class: 'x', onclick: () => { closeSheet(); stopSpeak(); go('home'); } }, '×'),
+    h('div', { class: 'prog' }, h('i', { style: 'width:' + Math.round(s.done / s.total * 100) + '%' })),
+    h('span', { class: 'cnt' }, Math.min(s.done + 1, s.total) + '/' + s.total),
+    (f && f.note) ? h('button', { class: 'memo', title: 'Памятка', onclick: () => openMemo(fid) }, '?') : null);
+}
+function openMemo(fid){
+  const f = folderById(fid); if(!f) return;
+  sheet.replaceChildren(
+    h('div', { class: 'sh-top' }, h('div', { class: 'sh-w', style: 'font-size:24px' }, 'Памятка · ' + f.name)),
+    h('div', { class: 'memotxt', style: 'margin-top:10px' }, f.note || 'Памятки пока нет.'),
+    h('button', { class: 'btn ghost small', onclick: closeSheet }, 'Закрыть'));
+  sheet.classList.add('on'); scrim.classList.add('on');
+}
+function requeue(s, item){
+  const rq = (item.rq || 0) + 1;
+  if(rq <= 2) s.items.splice(Math.min(s.i + 4, s.items.length), 0, { ...item, first: false, rq });
+}
+function noteMistake(s, item){
+  const id = item.k === 'q' ? item.key : item.wid;
+  if(!s.mistakes.some(m => (m.k === 'q' ? m.key : m.wid) === id)){
+    s.mistakes.push(item.k === 'q' ? { k: 'q', tid: item.tid, key: item.key } : { k: 'w', wid: item.wid });
+  }
+}
+SCREENS.quiz = function(){
+  const s = S.session.data;
+  if(!s) return SCREENS.home();
+  const qi = qIndex();
+  while(s.i < s.items.length && !resolveItem(s.items[s.i], qi)) s.i++;
+  if(s.i >= s.items.length) return summary(s, qi);
+  const item = s.items[s.i]; const r = resolveItem(item, qi);
+  return item.k === 'q' ? quizQ(s, item, r) : quizW(s, item, r);
+};
+function quizQ(s, item, r){
+  const { t, q } = r; const correct = q.options[q.a]; let answered = false;
+  const e0 = S.prog[item.key];
+  const typed = !!(S.settings.typing && e0 && e0.box >= 3);
+  const ex = () => answered ? q.q.replace('___', correct) : q.q;
+  const parts = q.q.split('___');
+  const blank = h('span', { class: 'blank' }, '   ');
+  const sentence = h('p', { class: 'sentence' }, [...wordNodes(parts[0], ex), blank, ...wordNodes(parts.slice(1).join('___'), ex)]);
+  const tr = h('p', { class: 'tr' }, S.settings.showTr ? (q.tr || '') : '');
+  const why = h('p', { class: 'why' }, '');
+  const given = h('p', { class: 'hint', style: 'display:none' }, '');
+  const speakBtn = h('button', { class: 'speak', style: 'visibility:hidden', onclick: () => speak(q.q.replace('___', correct)) }, '▶ Послушать');
+  const nextBtn = h('button', { class: 'btn dark', style: 'display:none', onclick: () => { s.i++; commit(); render(); } }, 'Дальше  →');
+  const area = h('div', { class: 'opts' });
+
+  function reveal(ok, g){
+    if(answered) return; answered = true;
+    blank.textContent = correct; blank.classList.add(ok ? 'ok' : 'bad', 'w');
+    blank.addEventListener('click', () => openSheet(correct, ex()));
+    tr.textContent = q.tr || '';
+    if(q.why){ why.textContent = q.why; why.style.display = 'block'; }
+    if(!ok && typed && g){ given.textContent = 'Ты написала: ' + g; given.style.display = 'block'; }
+    speakBtn.style.visibility = 'visible'; speak(q.q.replace('___', correct));
+    if(item.first){
+      const e = S.prog[item.key] || (S.prog[item.key] = { box: 0, due: 0, seen: 0, wrong: 0 });
+      gradeEntry(e, ok); if(!ok && g) e.lastWrong = g;
+      (s.res = s.res || {})[item.key] = { ok, given: g || '' };
+      bump(ok); s.done++; if(ok) s.correct++; else noteMistake(s, item);
+      item.first = false;
+    }
+    if(!ok) requeue(s, item);
+    nextBtn.style.display = 'block'; commit();
+  }
+
+  if(!typed){
+    const btns = [];
+    shuffle(q.options.map((text, i) => ({ text, ok: i === q.a }))).forEach(o => {
+      const b = h('button', { class: 'opt', onclick: () => {
+        btns.forEach(x => { x.b.disabled = true; if(x.o.ok) x.b.classList.add('ok'); });
+        if(!o.ok){ b.classList.add('bad'); b.style.animation = 'shake .3s'; try{ navigator.vibrate && navigator.vibrate(30); }catch(e){} }
+        reveal(o.ok, o.text);
+      } }, o.text);
+      btns.push({ b, o }); area.append(b);
+    });
+  }else{
+    const inp = h('input', { class: 'inp type', placeholder: 'впиши пропущенное слово', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done' });
+    const accBox = h('div', { class: 'acc' }, ['é', 'è', 'ê', 'à', 'â', 'ç', 'î', 'ï', 'ô', 'ù', 'û', 'œ'].map(ch => h('button', { type: 'button', onclick: () => {
+      const a = inp.selectionStart == null ? inp.value.length : inp.selectionStart;
+      const b = inp.selectionEnd == null ? a : inp.selectionEnd;
+      inp.value = inp.value.slice(0, a) + ch + inp.value.slice(b); inp.focus();
+      try{ inp.setSelectionRange(a + 1, a + 1); }catch(e){}
+    } }, ch)));
+    const norm = x => x.toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, ' ').trim();
+    const strip = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe');
+    const lock = () => { inp.disabled = true; accBox.style.display = 'none'; chk.style.display = 'none'; skip.style.display = 'none'; };
+    const check = () => {
+      if(answered) return; const g = inp.value.trim(); if(!g) return;
+      const ok = norm(g) === norm(correct); const near = !ok && strip(norm(g)) === strip(norm(correct));
+      lock(); if(near) toast('Почти! Не хватает акцента'); reveal(ok, g);
+    };
+    const chk = h('button', { class: 'btn dark', onclick: check }, 'Проверить');
+    const skip = h('button', { class: 'btn ghost small', onclick: () => { if(answered) return; lock(); reveal(false, ''); } }, 'Не помню');
+    inp.addEventListener('keydown', e => { if(e.key === 'Enter') check(); });
+    area.append(h('p', { class: 'hint', style: 'margin:0 0 8px' }, 'Это слово ты уже выучила: впиши его сама'), inp, accBox, chk, skip);
+    setTimeout(() => { try{ inp.focus(); }catch(e){} }, 60);
+  }
+  return h('div', {},
+    quizHeader(s, t.folder),
+    h('div', { class: 'qcard' },
+      h('div', { class: 'lab' }, t.name),
+      sentence, tr, why, given,
+      h('p', { class: 'hint' }, 'Нажми на любое слово, чтобы увидеть перевод'),
+      speakBtn),
+    area, nextBtn);
+}
+function quizW(s, item, w){
+  const rev = !!w.ru && (w.seen || 0) % 2 === 1;
+  const reveal = h('div', { style: 'display:none' },
+    rev ? h('div', { class: 'bigw' }, w.fr) : h('div', { class: 'ru' }, w.ru || 'перевода пока нет, впиши его в словаре'),
+    rev ? h('button', { class: 'speak', onclick: () => speak(w.fr) }, '▶ Послушать') : null,
+    w.note ? h('div', { class: 'exs' }, w.note) : null,
+    w.ex ? h('div', { class: 'exs' }, w.ex) : null);
+  const ans = h('div', { class: 'grid2', style: 'display:none' },
+    h('button', { class: 'btn soft', onclick: () => done(false) }, 'Не помню'),
+    h('button', { class: 'btn dark', onclick: () => done(true) }, 'Помню'));
+  const showBtn = h('button', { class: 'btn dark', onclick: () => { reveal.style.display = 'block'; showBtn.style.display = 'none'; ans.style.display = 'grid'; speak(w.fr); } }, 'Показать перевод');
+  function done(ok){
+    if(item.first){
+      gradeEntry(w, ok); bump(ok); s.done++; if(ok) s.correct++; else noteMistake(s, item);
+      item.first = false;
+    }
+    if(!ok) requeue(s, item);
+    s.i++; commit(); render();
+  }
+  return h('div', {},
+    quizHeader(s, null),
+    h('div', { class: 'qcard' },
+      h('div', { class: 'lab' }, rev ? 'Слово из словаря · вспомни по-французски' : 'Слово из словаря'),
+      rev ? h('div', { class: 'ru', style: 'font-size:40px' }, w.ru) : h('div', { class: 'bigw' }, w.fr),
+      rev ? null : h('button', { class: 'speak', onclick: () => speak(w.fr) }, '▶ Послушать'),
+      reveal),
+    showBtn, ans);
+}
+function recordRuns(s, qi){
+  if(s.recorded || (s.mode !== 'topic' && s.mode !== 'folder')) return;
+  s.recorded = true;
+  const by = {};
+  for(const [key, r] of Object.entries(s.res || {})){
+    const info = qi.get(key); if(!info) continue;
+    (by[info.t.id] = by[info.t.id] || []).push({ key, ok: r.ok, given: r.given || '' });
+  }
+  const tops = allTopics();
+  for(const tid of Object.keys(by)){
+    const t = tops.find(x => x.id === tid); if(!t) continue;
+    const arr = by[tid]; if(arr.length < t.questions.length) continue;
+    const score = arr.filter(x => x.ok).length; const total = t.questions.length;
+    const prev = S.runs[tid] || { n: 0, best: 0 };
+    S.runs[tid] = { id: tid, n: (prev.n || 0) + 1, best: Math.max(prev.best || 0, Math.round(score / total * 100)),
+      last: { t: nowMs(), score, total, miss: arr.filter(x => !x.ok).map(x => ({ key: x.key, given: x.given })) }, t: nowMs() };
+  }
+  S.session.t = nowMs(); save();
+}
+function summary(s, qi){
+  recordRuns(s, qi);
+  const pct = s.total ? Math.round(s.correct / s.total * 100) : 0;
+  const leave = fn => () => { S.session = { t: nowMs(), data: null }; save(); fn(); };
+  return h('div', {},
+    h('div', { class: 'hd' }, h('h1', {}, 'Готово')),
+    h('div', { class: 'big' }, s.correct + ' / ' + s.total),
+    h('p', { class: 'sub' }, 'с первого раза верно: ' + pct + '%'),
+    s.mistakes.length ? h('h2', {}, 'Над чем поработать') : null,
+    s.mistakes.map(m => {
+      if(m.k === 'q'){
+        const r = qi.get(m.key); if(!r) return null;
+        const ans = r.q.options[r.q.a];
+        return h('div', { class: 'err' },
+          h('span', {}, r.q.q.replace('___', ans)),
+          h('span', { class: 'meta' }, r.q.tr || ''),
+          r.q.why ? h('span', { class: 'meta', style: 'font-style:italic' }, r.q.why) : null,
+          h('button', { class: 'link', style: 'align-self:flex-start;padding:2px 0', onclick: e => {
+            addWord({ fr: ans, ru: GLOSS[clean(ans)] || '', ex: r.q.q.replace('___', ans) });
+            e.target.textContent = 'В словаре ✓'; e.target.disabled = true;
+          } }, '+ слово «' + ans + '» в словарь'));
+      }
+      const w = S.words[m.wid]; if(!w) return null;
+      return h('div', { class: 'err' }, h('span', {}, w.fr), h('span', { class: 'meta' }, w.ru || ''));
+    }),
+    h('button', { class: 'btn dark', onclick: leave(() => startSession(s.mode, s.arg)) }, 'Ещё занятие'),
+    h('button', { class: 'btn ghost', onclick: leave(() => go('home')) }, 'Домой'));
+}
+
+/* =====================================================================
+   Тесты
+   ===================================================================== */
+function renameInline(box, current, onSave){
+  const inp = h('input', { class: 'inp', value: current, style: 'margin:0;font-size:21px' });
+  const submit = () => { const v = inp.value.trim(); if(!v){ toast('Название не может быть пустым'); return; } onSave(v); };
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter') submit(); });
+  box.replaceChildren(inp, h('button', { class: 'btn dark small', style: 'margin:8px 0 0', onclick: submit }, 'Сохранить'));
+  inp.focus(); inp.select();
+}
+SCREENS.tests = function(){
+  const list = h('div', { class: 'list' });
+  visibleFolders().forEach(f => {
+    const st = folderStats(f.id);
+    list.append(h('div', { class: 'row', onclick: () => go('folder', f.id) },
+      h('span', { class: 'ficon' }, icon(FOLDER_SVG)),
+      h('div', { class: 'info' },
+        h('div', { class: 'name' }, f.name, f.builtin ? null : h('span', { class: 'tag' }, 'моя')),
+        h('div', { class: 'meta' }, st.tests + ' ' + pl(st.tests, 'тест', 'теста', 'тестов') + ' · пройдено ' + st.passed),
+        squares(st.sure, st.learn, st.total)),
+      h('button', { class: 'btn danger small', style: 'width:auto;margin:0;padding:7px 9px;flex:0 0 auto', title: 'Удалить папку', onclick: e => { e.stopPropagation(); if(!confirm('Удалить папку «' + f.name + '» вместе со всеми тестами?')) return; deleteFolder(f.id); save(); render(); } }, 'Удалить')));
+  });
+  const nameInp = h('input', { class: 'inp', placeholder: 'Название темы, например «Артикли»', style: 'margin-bottom:8px' });
+  const create = () => {
+    const v = nameInp.value.trim(); if(!v){ toast('Впиши название'); return; }
+    const id = uid('f'); S.folders[id] = { id, name: v, note: '', t: nowMs() };
+    const sel = selIds(); sel.add(id); setSel(sel); go('folder', id);
+  };
+  nameInp.addEventListener('keydown', e => { if(e.key === 'Enter') create(); });
+  const creator = h('div', { class: 'card', style: 'display:none' }, h('h3', {}, 'Новая папка'), nameInp,
+    h('button', { class: 'btn dark small', onclick: create }, 'Создать'));
+  const ec = troubleCount();
+  return h('div', {},
+    h('div', { class: 'hdr2' }, h('h1', {}, 'Тесты'),
+      h('button', { class: 'round', title: 'Новая папка', onclick: () => { creator.style.display = creator.style.display === 'none' ? 'block' : 'none'; if(creator.style.display === 'block') nameInp.focus(); } }, '+')),
+    creator,
+    list,
+    h('div', { class: 'card', style: 'margin-top:14px' },
+      h('h3', {}, 'Работа над ошибками'),
+      h('div', { class: 'sub' }, ec ? 'Вопросов и слов, в которых ты ошибалась и которые ещё не закрепились: ' + ec + '.' : 'Пока ошибок нет, всё идёт хорошо.'),
+      h('button', { class: 'btn dark small', onclick: () => go('mistakes') }, ec ? 'Открыть ошибки' : 'Посмотреть')),
+    h('div', { class: 'card' },
+      h('h3', {}, 'Нужен новый тест?'),
+      h('div', { class: 'sub' }, 'Скопируй готовый запрос для ИИ: в нём твои ошибки и слова из словаря. Ответ ИИ вставишь внутри папки.'),
+      h('button', { class: 'btn soft small', onclick: () => go('prompt') }, 'Запрос по моим ошибкам')));
+};
+SCREENS.mistakes = function(){
+  const errs = errorsList(null); const wr = alive(S.words).filter(w => w.wrong > 0 && w.box < 3);
+  const n = errs.length + wr.length;
+  return h('div', {},
+    h('div', { class: 'hdr2' }, h('button', { class: 'back', onclick: () => go('tests') }, '←'), h('h1', { style: 'flex:1' }, 'Ошибки')),
+    h('div', { class: 'card' },
+      h('div', { class: 'sub', style: 'margin:0' }, n
+        ? 'Здесь всё, в чём ты ошибалась и что ещё не закрепилось. Ошибка уходит из списка, когда ты отвечаешь на этот вопрос правильно три раза подряд.'
+        : 'Пока ошибок нет. Когда они появятся, здесь можно будет прогнать их отдельным занятием.'),
+      h('button', { class: 'btn dark', disabled: n === 0, onclick: () => startSession('errors') }, 'Отработать ошибки  →')),
+    errs.length ? h('h2', {}, 'Вопросы') : null,
+    errs.length ? h('div', { class: 'card' }, errs.map(x => h('div', { class: 'res x' }, h('b', {}, '✗'), h('div', {},
+      h('div', {}, x.q.q.replace('___', x.q.options[x.q.a])),
+      h('div', { class: 'sm' }, x.q.tr || ''),
+      h('div', { class: 'sm' }, (x.e.lastWrong ? 'Ты выбрала: ' + x.e.lastWrong + ' · ' : '') + 'ошибок: ' + x.e.wrong + ' · ' + x.t.name),
+      x.q.why ? h('div', { class: 'sm', style: 'font-style:italic' }, x.q.why) : null)))) : null,
+    wr.length ? h('h2', {}, 'Слова') : null,
+    wr.length ? h('div', { class: 'card' }, wr.map(w => h('div', { class: 'res x' }, h('b', {}, '✗'), h('div', {},
+      h('div', {}, w.fr), h('div', { class: 'sm' }, (w.ru || 'без перевода') + ' · ошибок: ' + w.wrong))))) : null);
+};
+SCREENS.folder = function(fid){
+  const f = folderById(fid); if(!f) return SCREENS.tests();
+  const tests = testsOf(fid); const st = folderStats(fid);
+  const titleBox = h('div', { style: 'flex:1;min-width:0' }, h('h1', { style: 'font-size:30px' }, f.name));
+  const pen = h('button', { class: 'pen', title: 'Переименовать', onclick: () => renameInline(titleBox, f.name, v => { setFolder(fid, { name: v }); save(); render(); }) }, '✎');
+
+  const noteView = h('div', { class: 'memotxt' }, f.note || 'Памятки пока нет. Добавь свою: правила, таблицу спряжений, что угодно.');
+  const noteCard = h('div', { class: 'card' });
+  const drawNote = () => noteCard.replaceChildren(h('h3', {}, 'Памятка'), noteView, h('button', { class: 'btn soft small', onclick: () => {
+    const ta = h('textarea', { style: 'min-height:170px;font-family:inherit;font-size:17px' }); ta.value = f.note || '';
+    noteCard.replaceChildren(h('h3', {}, 'Памятка'), ta,
+      h('button', { class: 'btn dark small', onclick: () => { setFolder(fid, { note: ta.value }); save(); render(); } }, 'Сохранить'),
+      h('button', { class: 'btn ghost small', onclick: () => drawNote() }, 'Отмена'));
+  } }, f.note ? 'Править' : 'Добавить памятку'));
+  drawNote();
+
+  const list = h('div', { class: 'list' });
+  tests.forEach(t => {
+    const s2 = topicStats(t); const run = s2.run;
+    const meta = s2.total + ' ' + pl(s2.total, 'вопрос', 'вопроса', 'вопросов') +
+      (s2.completed ? ' · ✓ Пройден' : (s2.answered ? ' · отвечено ' + s2.answered + '/' + s2.total : ' · не начат')) +
+      (run ? ' · попыток: ' + run.n + ' · последний результат ' + pc(run.last.score, run.last.total) + '%' : '');
+    list.append(h('div', { class: 'row', onclick: () => go('topic', t.id) },
+      h('div', { class: 'info' }, h('div', { class: 'name' }, t.name, s2.completed ? h('span', { class: 'tag' }, 'пройден') : null), h('div', { class: 'meta' }, meta), squares(s2.sure, s2.learn, s2.total)),
+      h('button', { class: 'btn danger small', style: 'width:auto;margin:0;padding:8px 11px;flex:0 0 auto', title: 'Удалить тест', onclick: e => { e.stopPropagation(); if(!confirm('Удалить тест «' + t.name + '»?')) return; deleteTopic(t.id); save(); render(); } }, 'Удалить')));
+  });
+  if(!tests.length) list.append(h('p', { class: 'sub' }, 'Тестов пока нет. Нажми «Добавить тест» и вставь ответ ИИ.'));
+
+  return h('div', {},
+    h('div', { class: 'hdr2' }, h('button', { class: 'back', onclick: () => go('tests') }, '←'), titleBox, pen),
+    h('div', { class: 'card' },
+      h('div', { class: 'meta' }, tests.length + ' ' + pl(tests.length, 'тест', 'теста', 'тестов') + ' · пройдено ' + st.passed + (st.acc != null ? ' · точность ' + st.acc + '%' : '')),
+      squares(st.sure, st.learn, st.total),
+      h('div', { class: 'cap' }, 'Вопросов: уверенно ' + st.sure + ' · учу ' + st.learn + ' · ещё не начато ' + st.fresh),
+      h('button', { class: 'btn dark', disabled: st.total === 0 || st.passed === st.tests, onclick: () => startSession('folder', fid) }, st.passed === st.tests && st.tests ? 'Все тесты пройдены' : 'Прогнать непройденные тесты  →')),
+    noteCard,
+    h('h2', {}, 'Тесты'),
+    list,
+    h('button', { class: 'btn soft', onclick: () => go('addtest', { folder: fid }) }, '+ Добавить тест'),
+    h('button', { class: 'btn ghost small', onclick: () => go('prompt', { folder: fid }) }, 'Запрос для ИИ по этой теме'),
+    h('button', { class: 'btn danger', onclick: () => {
+      if(!confirm('Удалить папку «' + f.name + '» вместе со всеми тестами?')) return;
+      deleteFolder(fid); save(); go('tests');
+    } }, 'Удалить папку'));
+};
+SCREENS.topic = function(id){
+  const t = allTopics().find(x => x.id === id); if(!t) return SCREENS.tests();
+  const st = topicStats(t); const run = st.run; const errs = errorsList(t.id);
+  const titleBox = h('div', { style: 'flex:1;min-width:0' }, h('h1', { style: 'font-size:28px' }, t.name));
+  const pen = h('button', { class: 'pen', title: 'Переименовать', onclick: () => renameInline(titleBox, t.name, v => {
+    if(t.builtin) S.tmeta[t.id] = { id: t.id, name: v, t: nowMs() };
+    else{ S.topics[t.id].name = v; S.topics[t.id].t = nowMs(); }
+    save(); render();
+  }) }, '✎');
+  const head = h('div', { class: 'card' },
+    h('div', { class: 'meta' }, st.total + ' ' + pl(st.total, 'вопрос', 'вопроса', 'вопросов') + (st.completed ? ' · ✓ тест пройден' : ' · отвечено ' + st.answered + '/' + st.total)),
+    squares(st.sure, st.learn, st.total),
+    h('div', { class: 'cap' }, 'Уверенно ' + st.sure + ' · учу ' + st.learn + ' · ещё не начато ' + st.fresh),
+    st.completed ? h('p', { class: 'sub', style: 'margin:8px 0 0' }, 'Этот тест уже пройден. Повторять его целиком не нужно — для закрепления используй работу над ошибками.') : h('button', { class: 'btn dark', onclick: () => startSession('topic', t.id) }, 'Пройти тест  →'),
+    errs.length ? h('button', { class: 'btn soft small', onclick: () => startSession('errors', t.id) }, 'Работа над ошибками (' + errs.length + ')') : null);
+  let body;
+  if(run){
+    const last = run.last; const miss = new Map(last.miss.map(m => [m.key, m]));
+    const when = new Date(last.t).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+    const rows = t.questions.map(q => {
+      const key = qkey(t.id, q); const m = miss.get(key); const full = q.q.replace('___', q.options[q.a]);
+      if(!m) return h('div', { class: 'res ok' }, h('b', {}, '✓'), h('div', {}, full));
+      return h('div', { class: 'res x' }, h('b', {}, '✗'), h('div', {},
+        h('div', {}, full), h('div', { class: 'sm' }, q.tr || ''),
+        m.given ? h('div', { class: 'sm' }, 'Ты выбрала: ' + m.given) : null,
+        q.why ? h('div', { class: 'sm', style: 'font-style:italic' }, q.why) : null));
+    });
+    body = [h('h2', {}, 'Последнее прохождение'),
+      h('div', { class: 'card' },
+        h('div', { class: 'meta', style: 'margin-bottom:6px' }, when + ' · верно ' + last.score + ' из ' + last.total + ' (' + pc(last.score, last.total) + '%) · лучший результат ' + run.best + '%'),
+        last.miss.length ? null : h('p', { class: 'sub', style: 'margin:0 0 6px' }, 'Без единой ошибки.'),
+        rows)];
+  }else{
+    const started = st.answered;
+    body = [h('p', { class: 'sub', style: 'margin-top:14px' }, st.completed
+      ? 'Тест пройден. Точность по всем ответам: ' + (st.acc == null ? '—' : st.acc + '%') + '. Ошибки можно отдельно закрепить кнопкой выше.'
+      : started
+        ? 'Ты ответила на ' + started + ' из ' + st.total + ' вопросов. Продолжи тест, чтобы завершить его.'
+        : 'Ты ещё не проходила этот тест. Результат появится здесь после прохождения.')];
+  }
+  return h('div', {},
+    h('div', { class: 'hdr2' }, h('button', { class: 'back', onclick: () => go('folder', t.folder) }, '←'), titleBox, pen),
+    head, body,
+    h('button', { class: 'btn danger', onclick: () => {
+      if(confirm('Удалить тест «' + t.name + '»?')){ deleteTopic(t.id); save(); go('folder', t.folder); }
+    } }, 'Удалить тест'));
+};
+
+const EXAMPLE = `{
+  "name": "Тест",
+  "note": "Un — м. р., une — ж. р., des — мн. ч. (необязательно)",
+  "questions": [
+    { "q": "J'ai ___ chat.", "options": ["un","une","des","le"], "a": 0, "tr": "У меня есть кот.", "why": "Chat — мужского рода, поэтому un." },
+    { "q": "Elle a ___ sœur.", "options": ["un","une","du","les"], "a": 1, "tr": "У неё есть сестра.", "why": "Sœur — женского рода, поэтому une." }
+  ]
+}`;
+function extractJsonBlock(input){
+  let text = String(input || '').replace(/^\uFEFF/, '').trim();
+  text = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+  try{ return JSON.parse(text); }catch(first){
+    const starts = [];
+    for(let i = 0; i < text.length; i++) if(text[i] === '{' || text[i] === '[') starts.push(i);
+    for(const start of starts){
+      const stack = []; let quoted = false, escaped = false;
+      for(let i = start; i < text.length; i++){
+        const ch = text[i];
+        if(quoted){
+          if(escaped) escaped = false;
+          else if(ch === '\\') escaped = true;
+          else if(ch === '"') quoted = false;
+          continue;
+        }
+        if(ch === '"'){ quoted = true; continue; }
+        if(ch === '{' || ch === '[') stack.push(ch);
+        else if(ch === '}' || ch === ']'){
+          const open = stack.pop();
+          if((ch === '}' && open !== '{') || (ch === ']' && open !== '[')) break;
+          if(!stack.length){
+            try{ return JSON.parse(text.slice(start, i + 1)); }catch(e){ break; }
+          }
+        }
+      }
+    }
+    throw first;
+  }
+}
+function parseTopics(text){
+  let data = extractJsonBlock(text);
+  const firstArray = (obj, keys) => {
+    for(const k of keys) if(obj && Array.isArray(obj[k])) return obj[k];
+    return null;
+  };
+  const unwrap = obj => {
+    if(Array.isArray(obj)) return obj;
+    if(!obj || typeof obj !== 'object') return obj;
+    const direct = firstArray(obj, ['questions','items','tasks','exercises']);
+    if(direct) return [{
+      name: obj.name || obj.title || obj.testName || obj.test_name || obj.topic || 'Тест',
+      note: obj.note || obj.description || '', questions: direct
+    }];
+    for(const k of ['tests','test','data','result','quiz','output']){
+      if(obj[k] && (Array.isArray(obj[k]) || typeof obj[k] === 'object')){
+        const nested = unwrap(obj[k]);
+        if(Array.isArray(nested) && nested.length) return nested;
+      }
+    }
+    // Some models return a named object where each property contains one test.
+    const values = Object.values(obj).filter(v => v && typeof v === 'object');
+    for(const v of values){
+      const nested = unwrap(v);
+      if(Array.isArray(nested) && nested.length && nested.some(x => x && Array.isArray(x.questions))) return nested;
+    }
+    return obj;
+  };
+  data = unwrap(data);
+  if(!Array.isArray(data)) data = [data];
+  return data.map((raw, ti) => {
+    let t = raw;
+    if(t && typeof t === 'object'){
+      const qs = firstArray(t, ['questions','items','tasks','exercises']);
+      t = { ...t, name: t.name || t.title || t.testName || t.test_name || t.topic || ('Тест ' + (ti + 1)), questions: qs || t.questions };
+    }
+    if(!t || typeof t.name !== 'string' || !Array.isArray(t.questions)){
+      const keys = t && typeof t === 'object' ? Object.keys(t).join(', ') : typeof t;
+      throw new Error('Тест ' + (ti + 1) + ': не удалось распознать структуру ответа. Получены поля: ' + (keys || 'нет полей') + '. Нужен JSON-объект с массивом questions (или items) и названием name (или title).');
+    }
+    if(!t.questions.length) throw new Error('Тест «' + t.name + '»: список вопросов пуст.');
+    const qs = t.questions.map((x, i) => {
+      const n = i + 1;
+      if(!x || typeof x.q !== 'string' || !x.q.includes('___')) throw new Error('Вопрос ' + n + ': в тексте нужен пропуск ___ (три подчёркивания).');
+      if(!Array.isArray(x.options) || x.options.length < 2) throw new Error('Вопрос ' + n + ': нужен список options (лучше 4 варианта).');
+      const options = x.options.map(String);
+      let a = x.a;
+      if(typeof a === 'string') a = options.indexOf(a);
+      if(!Number.isInteger(a) || a < 0 || a >= options.length) throw new Error('Вопрос ' + n + ': поле a должно быть номером верного варианта (с нуля) или точным текстом ответа.');
+      return { q: x.q.trim(), options, a, tr: x.tr ? String(x.tr) : '', why: x.why ? String(x.why) : '' };
+    });
+    return { name: t.name.trim(), note: t.note ? String(t.note) : (t.description ? String(t.description) : ''), questions: qs };
+  });
+}
+SCREENS.addtest = function(arg){
+  arg = arg || {};
+  const target = h('select', { class: 'inp' }, folders().map(f => h('option', { value: f.id }, f.name)));
+  target.value = arg.folder || 'f-my';
+  const ta = h('textarea', { placeholder: 'Вставь сюда блок, который тебе дал ИИ' });
+  const msg = h('p', { class: 'msg' }, '');
+  const add = () => {
+    msg.className = 'msg'; msg.textContent = '';
+    try{
+      const parsed = parseTopics(ta.value.trim()); const fid = target.value; let added = 0; const sel = selIds();
+      for(const t of parsed){
+        const ex = alive(S.topics).find(u => u.name.toLowerCase() === t.name.toLowerCase() && (u.folder || 'f-my') === fid);
+        if(ex){
+          const have = new Set(ex.questions.map(q => q.q));
+          t.questions.forEach(q => { if(!have.has(q.q)){ ex.questions.push(q); added++; } });
+          ex.t = nowMs();
+        }else{
+          const id = uid('u'); S.topics[id] = { id, name: t.name, folder: fid, questions: t.questions, t: nowMs() };
+          added += t.questions.length;
+        }
+        if(t.note){ const f = folderById(fid); if(f && !f.note) setFolder(fid, { note: t.note }); }
+      }
+      sel.add(fid); setSel(sel); save();
+      msg.className = 'msg ok'; msg.textContent = 'Добавлено вопросов: ' + added;
+      setTimeout(() => go('folder', fid), 700);
+    }catch(e){
+      msg.className = 'msg bad';
+      msg.textContent = e instanceof SyntaxError
+        ? 'Не получилось разобрать JSON. Удали пояснения вокруг ответа или проверь, что блок скопирован целиком. Подробность: ' + e.message
+        : e.message;
+    }
+  };
+  return h('div', {},
+    h('div', { class: 'hdr2' }, h('button', { class: 'back', onclick: () => go(arg.folder ? 'folder' : 'tests', arg.folder) }, '←'), h('h1', { style: 'font-size:28px;flex:1' }, 'Новый тест')),
+    h('p', { class: 'sub' }, 'Попроси ИИ сделать тест и вставь его ответ сюда. Если тест с таким названием уже лежит в этой папке, новые вопросы добавятся к нему.'),
+    h('p', { class: 'sub', style: 'margin-bottom:4px' }, 'В какую папку:'), target,
+    ta, msg,
+    h('details', {}, h('summary', {}, 'Как выглядит блок'), h('pre', {}, EXAMPLE)),
+    h('button', { class: 'btn dark', onclick: add }, 'Добавить'),
+    h('button', { class: 'btn ghost', onclick: () => go('prompt', { folder: arg.folder }) }, 'Получить запрос для ИИ'));
+};
+
+function buildPrompt(opt){
+  const qi = qIndex(); const L = []; const f = opt.fid ? folderById(opt.fid) : null;
+  L.push('Сделай новый тест по французскому для моего приложения. Мой текущий уровень ' + (S.settings.level || 'A1') + ', родной язык русский.');
+  if(f) L.push('Тема теста: «' + f.name + '».');
+  if(opt.err){
+    const errs = [];
+    for(const [key, e] of Object.entries(S.prog)){
+      if(!(e.wrong > 0 && e.box < 3 && qi.has(key))) continue;
+      const r = qi.get(key); if(f && r.t.folder !== f.id) continue;
+      errs.push({ e, q: r.q });
+    }
+    errs.sort((a, b) => b.e.wrong - a.e.wrong);
+    if(errs.length){
+      L.push('', 'Предложения, в которых я ошибаюсь:');
+      errs.slice(0, 15).forEach(x => L.push('- «' + x.q.q + '» — верно: ' + x.q.options[x.q.a] + (x.e.lastWrong ? '; я выбрала: ' + x.e.lastWrong : '') + ' (ошибок: ' + x.e.wrong + ')'));
+    }
+  }
+  if(opt.words){
+    const ws = alive(S.words).filter(w => (w.box || 0) < 3).sort((a, b) => (b.wrong || 0) - (a.wrong || 0)).slice(0, 20);
+    if(ws.length){ L.push('', 'Слова из моего словаря, которые мне нужно закрепить:'); ws.forEach(w => L.push('- ' + w.fr + (w.ru ? ' — ' + w.ru : ''))); }
+  }
+  L.push('', 'Что нужно: 20 новых вопросов с пропуском по указанной теме. Если ниже приведены мои ошибки и слова, используй их для дополнительного закрепления. Не повторяй мои предложения дословно: придумай новые формулировки и контексты. В поле name всегда укажи ровно «Тест», независимо от темы.');
+  L.push('', 'ФОРМАТ ОТВЕТА — ОБЯЗАТЕЛЕН. Верни один JSON-объект ровно с тремя полями верхнего уровня: name (строка), note (строка или пустая строка), questions (массив объектов). Не добавляй обёртки tests/data/result, не возвращай массив тестов, не переименовывай поля и не добавляй текст до или после JSON. Каждый вопрос содержит q, options, a, tr, why. Пример точной структуры:', EXAMPLE);
+  L.push('', 'КРИТИЧЕСКОЕ ПРАВИЛО ДЛЯ ЧИСЛИТЕЛЬНЫХ (НЕ НАРУШАТЬ): ученица не должна угадывать неизвестное число. Если пропуск проверяет КАКОЕ ИМЕННО число (например, количество детей, евро, возраст, время, дата, цена), обязательно помести ПЕРЕД вариантами ответа в самом поле q явную русскую подсказку в скобках с точным числом: «Elle avait ___ enfants. (У неё было ТРОЕ детей.)». Не прячь эту подсказку только в tr или why: tr показывается после ответа и не помогает выбрать. Поле tr тоже должно содержать полный перевод с тем же точным числом. Варианты должны включать ровно одно французское числительное, соответствующее русской подсказке; остальные три — другие числа. Если нельзя дать точную подсказку до ответа, НЕ создавай такой вопрос. Для числительных проверяется только перевод числа, а не случайное знание факта.');
+  L.push('', 'ПЕРЕД ОТПРАВКОЙ ПРОВЕРЬ КАЖДЫЙ ВОПРОС: для каждого числительного русская подсказка с точным числом находится прямо в q до ответа; если её нет — перепиши или удали вопрос. Правила: ровно 4 варианта ответа; в q ровно один пропуск ___ (три подчёркивания); a — номер верного варианта, считая с нуля; верный вариант только один; tr — перевод всего предложения на русский, и он должен быть однозначным (если по-русски неясно, «ты» это или «вы», мужской или женский род, уточни в скобках); why — одно-два предложения по-русски: правило, почему верен именно этот вариант; note — короткая памятка по теме или пустая строка; французский безупречный, уровень A1. Верни только валидный JSON, который можно сразу разобрать через JSON.parse.');
+  return L.join('\n');
+}
+SCREENS.prompt = function(arg){
+  arg = arg || {};
+  const opt = { err: true, words: true, fid: arg.folder || null };
+  const ta = h('textarea', { readonly: true, style: 'min-height:320px' });
+  const regen = () => { ta.value = buildPrompt(opt); };
+  const chk = (label, key) => h('label', { class: 'togl' }, h('span', {}, label),
+    h('input', { type: 'checkbox', checked: true, onchange: e => { opt[key] = e.target.checked; regen(); } }));
+  regen();
+  return h('div', {},
+    h('div', { class: 'hdr2' }, h('button', { class: 'back', onclick: () => go(arg.folder ? 'folder' : 'tests', arg.folder) }, '←'), h('h1', { style: 'font-size:28px;flex:1' }, 'Запрос для ИИ')),
+    h('p', { class: 'sub' }, 'Скопируй текст, отправь его мне или любому ИИ, а ответ вставь через «Добавить тест» внутри папки.'),
+    h('div', { class: 'card' }, chk('Мои ошибки', 'err'), chk('Слова из словаря', 'words')),
+    ta,
+    h('button', { class: 'btn dark', onclick: async () => {
+      try{ await navigator.clipboard.writeText(ta.value); toast('Скопировано'); }
+      catch(e){ ta.select(); try{ document.execCommand('copy'); toast('Скопировано'); }catch(x){ toast('Выдели текст и скопируй вручную'); } }
+    } }, 'Скопировать'),
+    h('button', { class: 'btn ghost', onclick: () => go('addtest', { folder: arg.folder }) }, 'Уже есть ответ ИИ: вставить'));
+};
+
+/* =====================================================================
+   Практика: общий банк контента + пополнение через ИИ
+   ===================================================================== */
+function sentencePool(){
+  const seen = new Set();
+  const out = [];
+  for(const t of allTopics()) for(let i = 0; i < (t.questions || []).length; i++){
+    const q = t.questions[i];
+    if(typeof q.q !== 'string' || !q.q.includes('___') || !q.options || !q.options[q.a]) continue;
+    const sentence = q.q.replace('___', q.options[q.a]).replace(/\s+/g, ' ').trim();
+    const key = sentence.toLowerCase(); if(seen.has(key)) continue; seen.add(key);
+    const id = 's:' + key;
+    out.push({ id, sentence, tokens: sentence.split(' '), tr: q.tr || '', topic: t.name });
+  }
+  for(const x of alive(S.practice).filter(x => x.kind === 'sentence')){
+    const key = x.fr.toLowerCase(); if(seen.has(key)) continue; seen.add(key);
+    out.push({ id: 'p:' + x.id, sentence: x.fr, tokens: x.fr.split(' '), tr: x.ru || '', topic: x.topic || 'Практика' });
+  }
+  return out.filter(x => x.tokens.length >= 3);
+}
+function practicePick(pool, idFn){
+  if(!pool.length) return null;
+  const ranked = pool.map(item => ({ item, st: S.pstats[idFn(item)] || {} })).sort((a,b) => {
+    const af = a.st.seen ? 1 : 0, bf = b.st.seen ? 1 : 0;
+    if(af !== bf) return af - bf;
+    return (a.st.last || 0) - (b.st.last || 0);
+  });
+  const first = ranked[0].st;
+  const group = ranked.filter(x => (x.st.seen || 0) === (first.seen || 0) && (x.st.last || 0) <= (first.last || 0) + 86400000).slice(0, Math.min(5, ranked.length));
+  return (group[Math.floor(Math.random() * group.length)] || ranked[0]).item;
+}
+function recordPractice(id, ok, countDay=true){
+  const x = S.pstats[id] || { id, seen: 0, wrong: 0, correct: 0 };
+  x.seen = (x.seen || 0) + 1; if(ok) x.correct = (x.correct || 0) + 1; else x.wrong = (x.wrong || 0) + 1;
+  x.last = nowMs(); x.t = x.last; S.pstats[id] = x; if(countDay) bump(ok); save();
+}
+function practiceLabel(k){
+  if(k.startsWith('s:')) return k.slice(2);
+  if(k.startsWith('p:')){ const p = S.practice[k.slice(2)]; return p && !p.del ? p.fr : null; }
+  if(k.startsWith('match:')){ const w = pairPool().find(x => 'match:' + x.id === k); return w ? w.fr + ' — ' + w.ru : null; }
+  return null;
+}
+function buildPracticePrompt(){
+  // Снимок всей актуальной базы на момент формирования запроса; без искусственных лимитов.
+  const words = alive(S.words).filter(w => w.fr).slice();
+  const sentences = sentencePool();
+  const pairSource = [...words.filter(x => x.ru), ...alive(S.practice).filter(x => x.kind === 'pair'), ...WORDS];
+  const pairMap = new Map();
+  for(const x of pairSource){
+    if(!x || !x.fr || !x.ru) continue;
+    const key = String(x.fr).trim().toLocaleLowerCase() + '|' + String(x.ru).trim().toLocaleLowerCase();
+    if(!pairMap.has(key)) pairMap.set(key, String(x.fr).trim() + ' — ' + String(x.ru).trim());
+  }
+  const existingPairs = [...pairMap.values()];
+  const lexical = new Set();
+  const addTokens = value => String(value || '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-zà-ÿœæ'-]+/gi)?.forEach(w => { if(w.length > 1) lexical.add(w); });
+  sentences.forEach(x => addTokens(x.sentence));
+  existingPairs.forEach(x => addTokens(x.split(' — ')[0]));
+  words.forEach(x => addTokens(x.fr));
+  // Добавляем лексику из формулировок и вариантов всех тестов: эти слова тоже уже встречались.
+  for(const t of allTopics()) for(const q of (t.questions || [])){
+    addTokens(q.q); (q.options || []).forEach(addTokens);
+  }
+  const errors = Object.entries(S.pstats).filter(([,x]) => x.wrong > 0).sort((a,b) => b[1].wrong - a[1].wrong)
+    .map(([k,x]) => ({ label: practiceLabel(k), n: x.wrong })).filter(x => x.label);
+  const qi = qIndex();
+  const testErrors = Object.entries(S.prog).filter(([k,v]) => v.wrong > 0 && qi.has(k)).sort((a,b) => b[1].wrong - a[1].wrong).map(([k,v]) => { const q = qi.get(k).q; return '- ' + q.q + ' → ' + q.options[q.a] + ' (ошибок: ' + v.wrong + ')'; });
+  const L = [
+    'Создай новую порцию учебного материала по французскому для моего приложения. Мой текущий уровень ' + (S.settings.level || 'A1') + ', родной язык русский.',
+    'Нужны материалы для двух игровых режимов: составление французских предложений из перемешанных слов и пары «французское слово — русский перевод».',
+    'Сгенерируй 12 естественных, грамматически правильных коротких предложений уровня ' + (S.settings.level || 'A1') + ' и 12 полезных слов того же уровня с точными русскими переводами.',
+    'Предложения должны быть разнообразными, не шаблонными, с разными лицами, временами в пределах уровня, отрицаниями и вопросами. Для каждого дай точный перевод на русский.',
+    'КРИТИЧЕСКОЕ ПРАВИЛО НОВИЗНЫ: не повторяй ни одного предложения, словосочетания или словарной пары из списков ниже. Не делай поверхностную замену одного слова или перестановку уже существующего предложения. Старайся выбирать лексику, которой ещё нет в моей базе. Слова из списка уже встречавшихся используй только если без них невозможно построить естественную фразу (служебные слова).',
+    '', 'Слова из моего личного словаря для закрепления:', ...(words.length ? words.map(w => '- ' + w.fr + (w.ru ? ' — ' + w.ru : '')) : ['- Пока нет слов в личном словаре.']),
+    '', 'ВСЯ уже использованная лексика (не предлагать как новые словарные пары):', ...(lexical.size ? [...lexical].sort().map(x => '- ' + x) : ['- Пока нет']),
+    '', 'Все предложения, которые уже есть в приложении (не повторять):', ...(sentences.length ? sentences.map(x => '- ' + x.sentence) : ['- Нет']),
+    '', 'Все пары, которые уже есть в приложении (не повторять):', ...(existingPairs.length ? existingPairs.map(x => '- ' + x) : ['- Нет']),
+    '', 'Ошибки в предыдущей практике:', ...(errors.length ? errors.map(x => '- ' + x.label + ': ошибок ' + x.n) : ['- Пока нет']),
+    '', 'Ошибки в тестах, которые тоже нужно закрепить:', ...(testErrors.length ? testErrors : ['- Пока нет']),
+    '', 'Ответь ТОЛЬКО валидным JSON, без Markdown и пояснений, по такой структуре:',
+    '{', '  "sentences": [', '    { "fr": "Je vais au marché.", "ru": "Я иду на рынок.", "topic": "Présent" }', '  ],', '  "pairs": [', '    { "fr": "la boulangerie", "ru": "булочная", "tag": "ж. р." }', '  ]', '}',
+    '', 'Требования: французский должен быть естественным и без ошибок; переводы точными; в sentences от 3 до 12 слов; пары должны содержать базовую словарную форму и краткий перевод; верни ровно 12 предложений и 12 пар; не добавляй пояснения вне JSON.'
+  ];
+  return L.join('\n');
+}
+function parsePracticePayload(input){
+  const data = extractJsonBlock(input);
+  if(!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Нужен JSON-объект с массивами sentences и/или pairs.');
+  const sentences = Array.isArray(data.sentences) ? data.sentences.map((x,i) => {
+    if(!x || typeof x.fr !== 'string' || typeof x.ru !== 'string' || x.fr.trim().split(/\s+/).length < 3) throw new Error('Предложение ' + (i+1) + ': нужны fr и ru, а во французском должно быть не менее трёх слов.');
+    return { kind:'sentence', fr:x.fr.trim(), ru:x.ru.trim(), topic:String(x.topic || 'Практика').trim() };
+  }) : [];
+  const pairs = Array.isArray(data.pairs) ? data.pairs.map((x,i) => {
+    if(!x || typeof x.fr !== 'string' || typeof x.ru !== 'string' || !x.fr.trim() || !x.ru.trim()) throw new Error('Пара ' + (i+1) + ': нужны непустые поля fr и ru.');
+    return { kind:'pair', fr:x.fr.trim(), ru:x.ru.trim(), tag:String(x.tag || '').trim() };
+  }) : [];
+  if(!sentences.length && !pairs.length) throw new Error('В JSON не нашла ни одного предложения или пары.');
+  return sentences.concat(pairs);
+}
+function sentenceProgress(pool){
+  const stats = pool.map(x => S.pstats[x.id] || {});
+  const practiced = stats.filter(x => (x.seen || 0) > 0).length;
+  const mastered = stats.filter(x => (x.correct || 0) >= 3 && (x.correct || 0) > (x.wrong || 0)).length;
+  const attempts = stats.reduce((n,x) => n + (x.seen || 0), 0);
+  const correct = stats.reduce((n,x) => n + (x.correct || 0), 0);
+  const wrong = stats.reduce((n,x) => n + (x.wrong || 0), 0);
+  const accuracy = attempts ? Math.round(correct / attempts * 100) : 0;
+  return { practiced, mastered, attempts, correct, wrong, accuracy, total:pool.length };
+}
+function pairPool(){
+  const dict=alive(S.words).filter(w=>w.fr&&w.ru).map(w=>({fr:w.fr,ru:w.ru,id:'word:'+w.id}));
+  const generated=alive(S.practice).filter(w=>w.kind==='pair').map(w=>({fr:w.fr,ru:w.ru,id:'pair:'+w.id}));
+  const fallback=WORDS.map((w,i)=>({fr:w.fr,ru:w.ru,id:'builtin:'+i}));
+  return [...dict,...generated,...fallback].filter((w,i,a)=>w.fr&&w.ru&&a.findIndex(x=>x.fr.toLocaleLowerCase()===w.fr.toLocaleLowerCase())===i);
+}
+function pairProgress(pool){
+  const stats=pool.map(w=>S.pstats['match:'+w.id]||{});
+  return { total:pool.length, practiced:stats.filter(x=>(x.correct||0)>0).length,
+    attempts:stats.reduce((n,x)=>n+(x.seen||0),0), correct:stats.reduce((n,x)=>n+(x.correct||0),0),
+    wrong:stats.reduce((n,x)=>n+(x.wrong||0),0) };
+}
+function practiceBankSummary(sentences, pairs){
+  const vocabMap=new Map();
+  [...alive(S.words).filter(w=>w.fr), ...alive(S.practice).filter(w=>w.kind==='pair'), ...WORDS].forEach(w=>{
+    if(w && w.fr){ const k=String(w.fr).trim().toLocaleLowerCase(); if(!vocabMap.has(k)) vocabMap.set(k,w); }
+  });
+  const pairStats=pairProgress(pairs);
+  const sentenceStats=sentenceProgress(sentences);
+  const total=sentences.length+pairs.length;
+  const done=sentenceStats.practiced+pairStats.practiced;
+  const pct=total?Math.round(done/total*100):0;
+  return h('div',{class:'card',style:'margin-top:14px'},
+    h('h3',{},'Состояние банка'),
+    h('div',{class:'grid2',style:'margin:8px 0 10px'},
+      h('div',{},h('div',{style:'font-size:25px;font-weight:700'},String(vocabMap.size)),h('div',{class:'sub'},'уникальных слов')),
+      h('div',{},h('div',{style:'font-size:25px;font-weight:700'},String(total)),h('div',{class:'sub'},'упражнений всего'))),
+    h('div',{class:'sub'},sentences.length+' предложений · '+pairs.length+' пар'),
+    h('div',{style:'height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:10px 0 6px'},h('div',{style:'height:100%;width:'+pct+'%;background:var(--acc);border-radius:99px'})),
+    h('div',{class:'meta'},'Проработано '+done+' из '+total+' · осталось '+Math.max(0,total-done)),
+    h('div',{class:'sub',style:'margin-top:5px'},'Предложения: '+sentenceStats.practiced+'/'+sentences.length+' · пары: '+pairStats.practiced+'/'+pairs.length));
+}
+SCREENS.practice = function(){
+  const sentences = sentencePool(), pairs = pairPool();
+  return h('div', {},
+    h('div', { class: 'hd' }, h('h1', {}, 'Практика')),
+    h('p', { class: 'game-intro' }, 'Упражнения используют тесты, личный словарь и отдельную библиотеку материалов.'),
+    (() => { const st = sentenceProgress(sentences); const pct = st.total ? Math.round(st.practiced / st.total * 100) : 0; return h('div', { class: 'card' }, h('h3', {}, 'Собери предложение'), h('div', { class:'grid2', style:'margin:8px 0 12px' }, h('div', {}, h('div',{style:'font-size:27px;font-weight:700'},st.practiced+' / '+st.total), h('div',{class:'sub'},'предложений пройдено')), h('div', {}, h('div',{style:'font-size:27px;font-weight:700'},String(st.mastered)), h('div',{class:'sub'},'освоено'))), h('div',{style:'height:8px;background:var(--card2);border-radius:99px;overflow:hidden'},h('div',{style:'height:100%;width:'+pct+'%;background:var(--acc);border-radius:99px'})), h('p',{class:'sub',style:'margin:8px 0 4px'},st.attempts+' попыток · '+st.accuracy+'% правильных · '+st.wrong+' ошибок'), h('button', { class: 'btn dark', onclick: () => go('order') }, 'Начать упражнение  →')); })(),
+    (() => { const ps=pairProgress(pairs); const pct=ps.total?Math.round(ps.practiced/ps.total*100):0; return h('div', { class: 'card' }, h('h3', {}, 'Пары'), h('div',{style:'font-size:25px;font-weight:700;margin:6px 0'},ps.practiced+' / '+ps.total), h('div',{class:'sub'},'пар проработано хотя бы раз'), h('div',{style:'height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:10px 0'},h('div',{style:'height:100%;width:'+pct+'%;background:var(--acc);border-radius:99px'})), h('p', { class: 'sub' }, ps.attempts+' попыток · '+ps.correct+' совпадений · '+ps.wrong+' ошибок'), h('button', { class: 'btn dark', onclick: () => go('pairs') }, 'Начать игру  →')); })(),
+    h('div', { class: 'card' }, h('h3', {}, 'Пополнить практику'), h('p', { class: 'sub' }, 'ИИ создаст новые предложения и пары с учётом твоего словаря и уже имеющегося контента.'), h('button', { class: 'btn dark', onclick: () => go('practicePrompt') }, 'Сформировать запрос для ИИ'), h('button', { class: 'btn ghost', onclick: () => go('practiceImport') }, 'Вставить ответ ИИ')),
+    practiceBankSummary(sentences,pairs));
+};
+SCREENS.practicePrompt = function(){
+  const ta = h('textarea', { readonly: true, style: 'min-height:390px' });
+  const stamp = h('p',{class:'sub'},'');
+  const regen = () => { ta.value = buildPracticePrompt(); const p=sentencePool(); const pairs=[...alive(S.words).filter(x=>x.fr&&x.ru),...alive(S.practice).filter(x=>x.kind==='pair'),...WORDS]; stamp.textContent='Снимок базы: '+p.length+' предложений · '+pairs.length+' пар/слов · сформировано сейчас.'; };
+  regen();
+  return h('div', {}, h('div', { class:'hdr2' }, h('button', { class:'back', onclick:() => go('practice') }, '←'), h('h1', {style:'font-size:27px;flex:1'}, 'Запрос для ИИ')),
+    h('p', {class:'sub'}, 'Запрос собирает актуальную базу приложения при каждом открытии. Если ты добавила материалы, нажми «Обновить запрос» перед копированием.'), stamp, ta,
+    h('button', {class:'btn soft', onclick:regen}, 'Обновить запрос из текущей базы'),
+    h('button', {class:'btn dark', onclick:async()=>{ try{ await navigator.clipboard.writeText(ta.value); toast('Скопировано'); }catch(e){ ta.select(); try{ document.execCommand('copy'); toast('Скопировано'); }catch(x){ toast('Выдели и скопируй вручную'); } } }}, 'Скопировать запрос'));
+};
+SCREENS.practiceImport = function(){
+  const ta = h('textarea', { placeholder:'Вставь JSON с массивами sentences и pairs', style:'min-height:320px' });
+  const msg = h('p', {class:'msg'}, '');
+  return h('div', {}, h('div', {class:'hdr2'}, h('button',{class:'back',onclick:()=>go('practice')},'←'),h('h1',{style:'font-size:27px;flex:1'},'Импорт практики')),
+    h('p',{class:'sub'},'Можно вставить ответ целиком, даже если ИИ добавил Markdown-ограждение. Дубликаты не добавляются.'), ta, msg,
+    h('button',{class:'btn dark',onclick:()=>{
+      try{
+        const items = parsePracticePayload(ta.value); let added=0, skipped=0;
+        const existingSentenceSet = new Set(sentencePool().map(y => y.sentence.toLocaleLowerCase()));
+        const existingPairSet = new Set([...alive(S.words).filter(y=>y.fr&&y.ru), ...alive(S.practice).filter(y=>y.kind==='pair'), ...WORDS].map(y=>y.fr.toLocaleLowerCase()+'|'+y.ru.toLocaleLowerCase()));
+        for(const x of items){
+          const key = x.kind === 'sentence' ? x.fr.toLocaleLowerCase() : x.fr.toLocaleLowerCase()+'|'+x.ru.toLocaleLowerCase();
+          const duplicate = x.kind === 'sentence' ? existingSentenceSet.has(key) : existingPairSet.has(key);
+          if(duplicate){ skipped++; continue; }
+          const id = uid('pr'); S.practice[id] = { id, ...x, c:nowMs(), t:nowMs() }; added++;
+          if(x.kind === 'sentence') existingSentenceSet.add(key); else existingPairSet.add(key);
+        }
+        save(); msg.className='msg ok'; msg.textContent='Добавлено: '+added+'. Пропущено дубликатов: '+skipped+'.';
+      }catch(e){ msg.className='msg bad'; msg.textContent=e.message; }
+    }},'Проверить и добавить'));
+};
+SCREENS.order = function(){
+  const pool = sentencePool();
+  if(!pool.length) return h('div', {}, h('div', { class:'hdr2' }, h('button',{class:'back',onclick:()=>go('practice')},'←'), h('h1',{},'Собери предложение')), h('p',{class:'sub'},'Пока нет подходящих предложений. Пополни практику через ИИ или добавь тесты с предложениями.'));
+  let current=null, chosen=[], checked=false, round=0;
+  const root=h('div',{});
+  const draw=()=>{
+    current=practicePick(pool,x=>x.id) || pool[0];
+    let shuffled=shuffle(current.tokens.map((word,id)=>({word,id})));
+    if(shuffled.every((x,i)=>x.id===i)) shuffled=shuffled.slice(1).concat(shuffled[0]);
+    chosen=[]; checked=false; root.replaceChildren();
+    const head=h('div',{class:'hdr2'},h('button',{class:'back',onclick:()=>go('practice')},'←'),h('h1',{style:'font-size:28px;flex:1'},'Собери предложение'));
+    const pst=sentenceProgress(pool); const progress=h('p',{class:'sub'},'Раунд '+(round+1)+' · '+current.topic+' · освоено '+pst.mastered+'/'+pool.length);
+    const answer=h('div',{class:'game-words',style:'min-height:62px;padding:10px;border:1px dashed var(--line);border-radius:16px'});
+    const bank=h('div',{class:'game-words'}); const feedback=h('p',{class:'game-feedback'},'Нажимай на слова в нужном порядке.');
+    const check=h('button',{class:'btn dark',disabled:true},'Проверить'); const next=h('button',{class:'btn soft',style:'display:none'},'Следующее предложение  →');
+    const update=()=>{
+      answer.replaceChildren(...chosen.map(item=>h('button',{class:'btn soft small',onclick:()=>{if(checked)return;chosen=chosen.filter(x=>x.id!==item.id);update();}},item.word)));
+      bank.replaceChildren(...shuffled.filter(x=>!chosen.some(y=>y.id===x.id)).map(item=>h('button',{class:'btn ghost small',onclick:()=>{if(checked)return;chosen.push(item);update();}},item.word)));
+      check.disabled=chosen.length!==current.tokens.length;
+    };
+    check.addEventListener('click',()=>{
+      if(checked)return; checked=true; const answerText=chosen.map(x=>x.word).join(' '); const ok=answerText===current.sentence;
+      recordPractice(current.id,ok);
+      feedback.textContent=ok?'Верно! '+(current.tr||''):'Почти. Правильный порядок: '+current.sentence+(current.tr?' · '+current.tr:'');
+      feedback.style.color=ok?'var(--ok)':'var(--bad)'; check.style.display='none'; next.style.display='block'; bank.replaceChildren();
+    });
+    next.addEventListener('click',()=>{round++;draw();});
+    root.append(head,progress,h('div',{class:'card'},h('div',{class:'lab'},'Собери фразу'),answer,bank,feedback,check,next)); update();
+  };
+  draw(); return root;
+};
+SCREENS.pairs = function(){
+  const root=h('div',{});
+  const draw=()=>{
+    const all=pairPool();
+    const ranked=all.map(w=>({w,st:S.pstats['match:'+w.id]||{}})).sort((a,b)=>(a.st.seen||0)-(b.st.seen||0)||(a.st.last||0)-(b.st.last||0));
+    const chosen=shuffle(ranked.slice(0,Math.min(5,ranked.length)).map(x=>x.w));
+    if(chosen.length<2){ root.replaceChildren(h('div',{class:'hdr2'},h('button',{class:'back',onclick:()=>go('practice')},'←'),h('h1',{},'Пары')),h('p',{class:'sub'},'Добавь слова в личный словарь или пополни базу через ИИ.')); return; }
+    const left=shuffle(chosen),right=shuffle(chosen),matched=new Set(); let selectedFr=null,selectedRu=null,turns=0;
+    root.replaceChildren();
+    const head=h('div',{class:'hdr2'},h('button',{class:'back',onclick:()=>go('practice')},'←'),h('h1',{style:'font-size:28px;flex:1'},'Пары'));
+    const feedback=h('p',{class:'game-feedback'},'Выбери слово слева и его перевод справа.'); const counter=h('p',{class:'sub'},'Найдено: 0 из '+chosen.length);
+    const lcol=h('div',{style:'display:flex;flex-direction:column;gap:10px'}),rcol=h('div',{style:'display:flex;flex-direction:column;gap:10px'});
+    const paint=()=>{
+      lcol.replaceChildren(...left.map(w=>h('button',{class:'game-tile'+(matched.has(w.id)?' done':'')+(selectedFr===w.id?' selected':''),disabled:matched.has(w.id),onclick:()=>{speak(w.fr);selectedFr=w.id;resolve();}},w.fr)));
+      rcol.replaceChildren(...right.map(w=>h('button',{class:'game-tile'+(matched.has(w.id)?' done':'')+(selectedRu===w.id?' selected':''),disabled:matched.has(w.id),onclick:()=>{selectedRu=w.id;resolve();}},w.ru)));
+      counter.textContent='Найдено: '+matched.size+' из '+chosen.length;
+    };
+    const resolve=()=>{
+      paint(); if(!selectedFr||!selectedRu)return; turns++;
+      if(selectedFr===selectedRu){ matched.add(selectedFr); feedback.textContent='Совпало!'; feedback.style.color='var(--ok)'; recordPractice('match:'+selectedFr,true); }
+      else{
+        feedback.textContent='Не совпало. Французское слово добавлено в словарь.'; feedback.style.color='var(--bad)';
+        const missed = chosen.find(w=>w.id===selectedFr);
+        if(missed && !alive(S.words).some(x=>x.fr.toLocaleLowerCase()===missed.fr.toLocaleLowerCase())) addWord({fr:missed.fr,ru:missed.ru});
+        recordPractice('match:'+selectedFr,false,true); recordPractice('match:'+selectedRu,false,false);
+      }
+      selectedFr=null;selectedRu=null;
+      if(matched.size===chosen.length){ feedback.textContent='Все пары найдены. Попыток: '+turns+'.'; root.append(h('button',{class:'btn dark',onclick:draw},'Ещё раунд  →')); }
+      paint();
+    };
+    root.append(head,h('p',{class:'game-intro'},'Соедини каждое французское слово с его переводом.'),counter,h('div',{class:'pair-cols'},lcol,rcol),feedback); paint();
+  };
+  draw(); return root;
+};
+
+/* =====================================================================
+   Словарь
+   ===================================================================== */
+SCREENS.words = function(){
+  const ws = alive(S.words).sort((a, b) => (b.t || 0) - (a.t || 0));
+  const list = h('div', { class: 'list' });
+  const draw = q => {
+    list.replaceChildren();
+    const f = ws.filter(w => !q || (w.fr + ' ' + w.ru).toLowerCase().includes(q.toLowerCase()));
+    if(!f.length) list.append(h('p', { class: 'sub' }, ws.length ? 'Ничего не найдено.' : 'Пока пусто. Нажми на любое слово в тесте и выбери «В словарь» или добавь слово плюсом.'));
+    f.forEach(w => {
+      const cls = !w.seen ? 'new' : (w.box >= 3 ? 'sure' : 'learn');
+      list.append(h('div', { class: 'wrow', onclick: () => go('word', { id: w.id }) },
+        h('i', { class: 'dot ' + cls, style: 'flex:none' }),
+        h('div', { class: 'info' }, h('div', { class: 'fr' }, w.fr), h('div', { class: 'tt' }, w.ru || 'без перевода'))));
+    });
+  };
+  draw('');
+  return h('div', {},
+    h('div', { class: 'hdr2' }, h('h1', {}, 'Словарь'), h('button', { class: 'round', title: 'Добавить слово', onclick: () => go('word', {}) }, '+')),
+    ws.length ? h('input', { class: 'inp', placeholder: 'Поиск', oninput: e => draw(e.target.value) }) : null,
+    ws.length ? h('button', { class: 'btn dark small', style: 'margin:0 0 14px', onclick: () => startSession('words') }, 'Прогнать слова  →') : null,
+    list);
+};
+SCREENS.word = function(arg){
+  arg = arg || {};
+  const ex = arg.id ? S.words[arg.id] : null; const pre = arg.prefill || {};
+  const fr = h('input', { class: 'inp', placeholder: 'Слово по-французски', value: ex ? ex.fr : (pre.fr || ''), autocapitalize: 'off', autocomplete: 'off' });
+  const ru = h('input', { class: 'inp', placeholder: 'Перевод', value: ex ? ex.ru : (pre.ru || '') });
+  const note = h('input', { class: 'inp', placeholder: 'Заметка или пример (необязательно)', value: ex ? (ex.note || '') : (pre.note || '') });
+  const alts = h('div', { class: 'alts' });
+  const findBtn = h('button', { class: 'btn soft small', style: 'margin-top:0;margin-bottom:12px', onclick: async () => {
+    if(!fr.value.trim()){ toast('Сначала впиши слово'); return; }
+    findBtn.textContent = 'Ищу…'; findBtn.disabled = true; alts.replaceChildren();
+    const r = await lookup(fr.value);
+    findBtn.textContent = 'Найти перевод'; findBtn.disabled = false;
+    if(r){
+      ru.value = r.ru;
+      (r.alts || []).forEach(a => alts.append(h('button', { onclick: () => { ru.value = a; } }, a)));
+    }else toast('Не нашла перевод. Впиши вручную.');
+  } }, 'Найти перевод');
+  const saveBtn = h('button', { class: 'btn dark', onclick: () => {
+    const f = fr.value.trim(); if(!f){ toast('Впиши слово'); return; }
+    if(ex){ ex.fr = f; ex.ru = ru.value.trim(); ex.note = note.value.trim(); ex.t = nowMs(); save(); toast('Сохранено'); go('words'); return; }
+    const dup = alive(S.words).find(x => x.fr.toLowerCase() === f.toLowerCase());
+    if(dup){ toast('Это слово уже в словаре'); go('word', { id: dup.id }); return; }
+    addWord({ fr: f, ru: ru.value.trim(), note: note.value.trim(), ex: pre.ex || '' });
+    toast('Добавлено'); go('words');
+  } }, 'Сохранить');
+  return h('div', {},
+    h('div', { class: 'hdr2' }, h('button', { class: 'back', onclick: () => go('words') }, '←'), h('h1', { style: 'font-size:26px;flex:1' }, ex ? 'Слово' : 'Новое слово')),
+    fr, findBtn, alts, ru, note,
+    ex && ex.ex ? h('p', { class: 'sub' }, 'Из теста: ' + ex.ex) : null,
+    saveBtn,
+    ex ? h('button', { class: 'btn danger', onclick: () => { if(confirm('Удалить слово «' + ex.fr + '»?')){ ex.del = true; ex.t = nowMs(); save(); go('words'); } } }, 'Удалить') : null);
+};
+
+/* =====================================================================
+   Синхронизация (Firebase: вход по почте, данные видишь только ты)
+   ===================================================================== */
+const FBV = '10.14.1';
+const SYNC = { status: 'off', msg: '', email: '', last: 0 };
+let fb = null, unsub = null, pushTimer = null;
+// Сюда можно вставить свой firebaseConfig как объект: { apiKey: '...', projectId: '...', appId: '...', ... }
+const FB_CONFIG = null;
+const getCfg = () => { try{ return JSON.parse(localStorage.getItem('fr_fbcfg') || 'null') || FB_CONFIG; }catch(e){ return FB_CONFIG; } };
+function refreshMore(){ if(route.name === 'more') render(); }
+function errText(e){
+  const c = (e && (e.code || '')) + '';
+  if(c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found')) return 'Неверная почта или пароль.';
+  if(c.includes('email-already-in-use')) return 'Такая почта уже зарегистрирована: нажми «Войти».';
+  if(c.includes('weak-password')) return 'Пароль слишком короткий (нужно минимум 6 символов).';
+  if(c.includes('invalid-email')) return 'Почта написана некорректно.';
+  if(c.includes('network')) return 'Нет связи с интернетом.';
+if(c.includes('invalid-argument')) return 'Данные стали слишком большими для синхронизации (лимит около 1 МБ). Удали старые тесты или материалы практики.';
+  if(c.includes('operation-not-allowed')) return 'В Firebase не включён вход по почте и паролю (Authentication → Sign-in method).';
+  if(c.includes('permission-denied')) return 'Firestore не пускает: проверь правила (шаг 4 в инструкции).';
+  return (e && e.message) ? e.message : 'Что-то пошло не так.';
+}
+async function initSync(){
+  const cfg = getCfg(); if(!cfg){ SYNC.status = 'off'; return; }
+  SYNC.status = 'loading'; refreshMore();
+  try{
+    const base = 'https://www.gstatic.com/firebasejs/' + FBV + '/';
+    const [A, Au, F] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
+    const fapp = A.initializeApp(cfg);
+    const auth = Au.getAuth(fapp), db = F.getFirestore(fapp);
+    fb = { A, Au, F, auth, db, user: null, ref: null };
+    Au.onAuthStateChanged(auth, user => {
+      fb.user = user;
+      if(user){ SYNC.email = user.email || ''; SYNC.status = 'on'; listen(); }
+      else{ stopListen(); SYNC.status = 'signedout'; }
+      refreshMore();
+    });
+  }catch(e){ SYNC.status = 'error'; SYNC.msg = 'Не удалось загрузить Firebase. Нужен интернет. ' + (e.message || ''); refreshMore(); }
+}
+function stopListen(){ if(unsub){ unsub(); unsub = null; } }
+function listen(){
+  stopListen();
+  const { F, db, user } = fb; fb.ref = F.doc(db, 'users', user.uid);
+  unsub = F.onSnapshot(fb.ref, snap => {
+    if(snap.metadata.hasPendingWrites) return;
+    if(snap.exists()){
+      let remote; try{ remote = normalize(JSON.parse(snap.data().json)); }catch(e){ return; }
+      const merged = mergeState(S, remote);
+      const changed = stable(merged) !== stable(S);
+      const diff = stable(merged) !== stable(remote);
+      if(changed){ S = merged; persist(); onRemote(); }
+      if(diff) schedulePush(true);
+    }else schedulePush(true);
+    SYNC.last = nowMs(); SYNC.status = 'on'; SYNC.msg = ''; refreshMore();
+  }, err => { SYNC.status = 'error'; SYNC.msg = errText(err); refreshMore(); });
+}
+function schedulePush(fast){
+  if(!fb || !fb.user) return;
+  clearTimeout(pushTimer); pushTimer = setTimeout(push, fast ? 200 : 1500);
+}
+async function push(){
+  if(!fb || !fb.user || !fb.ref) return;
+  try{ compactState(S); await fb.F.setDoc(fb.ref, { json: JSON.stringify(S), t: nowMs() }); SYNC.last = nowMs(); SYNC.msg = ''; }
+  catch(e){ SYNC.status = 'error'; SYNC.msg = errText(e); }
+  refreshMore();
+}
+async function doAuth(mode, email, pass){
+  try{
+    if(!email || !pass){ SYNC.msg = 'Впиши почту и пароль.'; return refreshMore(); }
+    const { Au, auth } = fb;
+    if(mode === 'in') await Au.signInWithEmailAndPassword(auth, email, pass);
+    else await Au.createUserWithEmailAndPassword(auth, email, pass);
+    SYNC.msg = '';
+  }catch(e){ SYNC.msg = errText(e); refreshMore(); }
+}
+function parseCfg(text){
+  const cfg = {}; const re = /(\w+)\s*:\s*["']([^"']+)["']/g; let m;
+  while((m = re.exec(text))) cfg[m[1]] = m[2];
+  if(!cfg.apiKey || !cfg.projectId || !cfg.appId) throw new Error('Не нашла apiKey, projectId и appId. Вставь блок firebaseConfig целиком.');
+  return cfg;
+}
+const RULES = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}`;
+function syncCard(){
+  const cfg = getCfg();
+  if(!cfg){
+    const ta = h('textarea', { style: 'min-height:130px', placeholder: 'Сюда вставь блок firebaseConfig' });
+    const msg = h('p', { class: 'msg bad' }, '');
+    return h('div', { class: 'card' },
+      h('h3', {}, 'Синхронизация между устройствами'),
+      h('p', { class: 'sub' }, 'Тесты, прогресс, словарь и незаконченное занятие будут одинаковыми на телефоне и компьютере. Важно: на каждом устройстве нужно открыть этот раздел, подключить один и тот же проект Firebase и войти в один и тот же аккаунт. Одна только общая ссылка Netlify данные между устройствами не переносит.'),
+      h('details', {}, h('summary', {}, 'Пошаговая инструкция'),
+        h('ol', { style: 'padding-left:20px;line-height:1.5' },
+          h('li', {}, 'Зайди на console.firebase.google.com и нажми «Create a project» (имя любое, аналитику можно отключить).'),
+          h('li', {}, 'Слева Build → Authentication → Get started → Sign-in method → Email/Password → включи и сохрани.'),
+          h('li', {}, 'Слева Build → Firestore Database → Create database → выбери регион (например europe-west) и режим Production.'),
+          h('li', {}, 'В Firestore открой вкладку Rules, замени текст на правила ниже и нажми Publish:'),
+          h('li', {}, 'Шестерёнка → Project settings → внизу «Your apps» → значок </> (Web) → зарегистрируй приложение → скопируй блок firebaseConfig и вставь сюда.')),
+        h('pre', {}, RULES)),
+      ta, msg,
+      h('button', { class: 'btn dark', onclick: () => {
+        try{ const c = parseCfg(ta.value); localStorage.setItem('fr_fbcfg', JSON.stringify(c)); location.reload(); }
+        catch(e){ msg.textContent = e.message; }
+      } }, 'Подключить'));
+  }
+  const reset = h('button', { class: 'btn danger small', onclick: () => { if(confirm('Отключить синхронизацию на этом устройстве? Данные останутся.')){ localStorage.removeItem('fr_fbcfg'); location.reload(); } } }, 'Отключить синхронизацию');
+  const err = SYNC.msg ? h('p', { class: 'msg bad' }, SYNC.msg) : null;
+  if(SYNC.status === 'loading') return h('div', { class: 'card' }, h('h3', {}, 'Синхронизация'), h('p', { class: 'sub' }, 'Подключаюсь…'));
+  if(SYNC.status === 'signedout'){
+    const em = h('input', { class: 'inp', type: 'email', placeholder: 'Почта', autocomplete: 'email', autocapitalize: 'off' });
+    const pw = h('input', { class: 'inp', type: 'password', placeholder: 'Пароль (минимум 6 символов)', autocomplete: 'current-password' });
+    return h('div', { class: 'card' },
+      h('h3', {}, 'Синхронизация: вход'),
+      h('p', { class: 'sub' }, 'На обоих устройствах должен быть один и тот же Firebase-проект. На первом нажми «Создать аккаунт», на втором — «Войти» с той же почтой и паролем. Блок firebaseConfig также нужно добавить на каждом устройстве.'),
+      em, pw, err,
+      h('button', { class: 'btn dark', onclick: () => doAuth('in', em.value.trim(), pw.value) }, 'Войти'),
+      h('button', { class: 'btn ghost', onclick: () => doAuth('up', em.value.trim(), pw.value) }, 'Создать аккаунт'),
+      reset);
+  }
+  if(SYNC.status === 'on'){
+    const lastTxt = SYNC.last ? new Date(SYNC.last).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '—';
+    return h('div', { class: 'card' },
+      h('h3', {}, 'Синхронизация включена'),
+      h('p', { class: 'sub' }, SYNC.email + ' · последняя синхронизация в ' + lastTxt), err,
+      h('button', { class: 'btn dark small', onclick: async () => { await push(); toast('Отправлено'); } }, 'Синхронизировать сейчас'),
+      h('button', { class: 'btn ghost small', onclick: () => fb.Au.signOut(fb.auth) }, 'Выйти из аккаунта'),
+      reset);
+  }
+  return h('div', { class: 'card' }, h('h3', {}, 'Синхронизация'), err || h('p', { class: 'sub' }, 'Не подключена.'), reset);
+}
+
+/* =====================================================================
+   Ещё: синхронизация, настройки, копия данных
+   ===================================================================== */
+SCREENS.more = function(){
+  const file = h('input', { type: 'file', accept: 'application/json,.json', style: 'display:none', onchange: e => {
+    const f = e.target.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{ S = mergeState(S, normalize(JSON.parse(rd.result))); save(); toast('Копия загружена'); render(); }
+      catch(x){ toast('Не получилось прочитать файл'); }
+    };
+    rd.readAsText(f);
+  } });
+  return h('div', {},
+    h('div', { class: 'hd' }, h('h1', {}, 'Ещё')),
+    syncCard(),
+    h('div', { class: 'card' },
+      h('h3', {}, 'Настройки'),
+      h('label', { class: 'togl' }, h('span', {}, 'Показывать перевод предложения сразу, до ответа'),
+        h('input', { type: 'checkbox', checked: !!S.settings.showTr, onchange: e => setSetting({ showTr: e.target.checked }) })),
+      h('label', { class: 'togl' }, h('span', {}, 'Выученное просить вписать самой, без вариантов'),
+        h('input', { type: 'checkbox', checked: !!S.settings.typing, onchange: e => setSetting({ typing: e.target.checked }) })),
+      h('label', { class: 'togl' }, h('span', {}, 'Цель на день, ответов'), goalSelect()),
+      h('label', { class: 'togl' }, h('span', {}, 'Уровень французского'), levelSelect())),
+    h('div', { class: 'card' },
+      h('h3', {}, 'Копия данных'),
+      h('p', { class: 'sub' }, 'Файл со всем прогрессом и словарём. Хранить на всякий случай.'),
+      h('p', { class: 'cap', style: 'margin:0 0 8px' }, 'Объём данных: ' + Math.round(new Blob([JSON.stringify(S)]).size / 1024) + ' КБ (лимит синхронизации около 1000 КБ)'),
+      h('button', { class: 'btn soft small', onclick: () => {
+        const blob = new Blob([JSON.stringify(S)], { type: 'application/json' });
+        const a = h('a', { href: URL.createObjectURL(blob), download: 'francais-' + today() + '.json' });
+        document.body.append(a); a.click(); a.remove();
+      } }, 'Скачать копию'),
+      h('button', { class: 'btn ghost small', onclick: () => file.click() }, 'Загрузить копию'),
+      file),
+    h('p', { class: 'cap', style: 'text-align:center' }, 'Словарь слов дня: FLELex / CEFRLex, CC BY-NC-SA 4.0. · Род существительных: French-Dictionary / Wiktionary, MIT. · Версия ' + APP_VERSION));
+};
+
+/* =====================================================================
+   Запуск
+   ===================================================================== */
+document.addEventListener('visibilitychange', () => { if(document.hidden) push(); });
+try{ if('speechSynthesis' in window) speechSynthesis.getVoices(); }catch(e){}
+function startSplash(){
+  try{
+    if(route.name !== 'home') return;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const gr = greeting();
+    const sg = h('h1', { class: 'sg' }, gr.fr + ',', h('em', {}, 'p’tit loup' + gr.tail));
+    const sp = h('div', { id: 'splash' }, h('div', { class: 'sp-in' }, sg));
+    document.body.append(sp);
+    document.body.classList.add('splashing');
+    let finished = false;
+    const finish = () => {
+      if(finished) return; finished = true;
+      document.body.classList.remove('splashing', 'fly');
+      sp.remove();
+    };
+    sp.addEventListener('click', finish);           // тап по заставке пропускает её
+    setTimeout(finish, 6000);                       // страховка: заставка не зависнет
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const fonts = (document.fonts && document.fonts.ready) ? Promise.race([document.fonts.ready, wait(1200)]) : Promise.resolve();
+    fonts.then(async () => {
+      if(finished) return;
+      sp.classList.add('show');                     // 1. приветствие проявляется в центре
+      await wait(1300);
+      if(finished) return;
+      const target = document.querySelector('#app .hd0 h1');
+      if(target){
+        const a = sg.getBoundingClientRect(), b = target.getBoundingClientRect();
+        const fromSize = parseFloat(getComputedStyle(sg).fontSize) || 56;
+        const toSize = parseFloat(getComputedStyle(target).fontSize) || 40;
+        sg.style.setProperty('--fly-x', (b.left - a.left) + 'px');
+        sg.style.setProperty('--fly-y', (b.top - a.top) + 'px');
+        sg.style.setProperty('--fly-scale', toSize / fromSize);
+      }
+      document.body.classList.remove('splashing');  // 2. страница проявляется
+      document.body.classList.add('fly');           //    настоящий заголовок пока скрыт
+      sp.classList.add('go');                       //    приветствие летит в левый верхний угол
+      await wait(1250);
+      finish();                                     // 3. копия исчезает, настоящий заголовок уже на месте
+    });
+  }catch(e){
+    document.body.classList.remove('splashing', 'fly');
+    const x = document.getElementById('splash'); if(x) x.remove();
+  }
+}
+try{ history.replaceState({ root: true }, ''); history.pushState({ name: 'home', arg: null }, ''); }catch(e){}
+window.addEventListener('online', () => schedulePush(true));
+if('serviceWorker' in navigator) window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+render();
+startSplash();
+initSync();
+</script>
+</body>
+</html>
