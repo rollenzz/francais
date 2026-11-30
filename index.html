@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1713" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -30,6 +32,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
+:root{color-scheme:light dark}
 body{
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   font-size:16px;line-height:1.4;min-height:100dvh;
@@ -191,6 +194,7 @@ h3{font-size:23px;font-weight:600}
 .btn.small{font-size:17px}
 .sentence{font-size:33px;font-weight:600;line-height:1.22;letter-spacing:0}
 .tr{font-style:italic;font-size:19px}
+.ctx{font-style:italic;color:var(--mute);font-size:17px;margin:0 0 10px;line-height:1.3}
 .hint{font-size:14.5px;font-style:italic}
 .lab{font-size:13px;letter-spacing:.14em}
 .opt{font-size:22px}
@@ -340,16 +344,38 @@ function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.classList.add('on');
   clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('on'), 2300);
 }
-function speak(text){
+function pickVoice(){
+  try{
+    const fr = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith('fr'));
+    return fr.find(v => v.localService) || fr[0] || null;     // сначала голос, который работает без интернета
+  }catch(e){ return null; }
+}
+// auto = озвучка сама, без нажатия (после ответа); force = кнопка проверки в настройках
+function speak(text, auto, force){
+  const mode = (S.settings && S.settings.speech) || 'all';
+  if(!force && (mode === 'off' || (auto && mode !== 'all'))) return;
   try{
     if(!('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'fr-FR'; u.rate = 0.9;
-    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
-    if(v) u.voice = v;
-    speechSynthesis.speak(u);
+    const say = voice => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'fr-FR'; u.rate = 0.9;
+      if(voice) u.voice = voice;
+      u.onerror = ev => {
+        if(ev && (ev.error === 'canceled' || ev.error === 'interrupted')) return;
+        if(voice) say(null);                                    // голос не сработал: пробуем голос по умолчанию
+        else toast('Не получилось озвучить. Проверь, что на телефоне стоит французский голос.');
+      };
+      speechSynthesis.speak(u);
+    };
+    setTimeout(() => say(pickVoice()), 60);                     // пауза после cancel: иначе Chrome на Android иногда проглатывает фразу
   }catch(e){}
+}
+function testSpeech(){
+  if(!('speechSynthesis' in window)){ toast('Этот браузер не умеет озвучивать'); return; }
+  const v = pickVoice();
+  toast(v ? 'Голос: ' + v.name + (v.localService ? '' : ' (нужен интернет)') : 'Французского голоса в списке нет, система выберет сама');
+  speak('Bonjour, p’tit loup', false, true);
 }
 
 /* =====================================================================
@@ -593,13 +619,13 @@ GLOSS_RAW.split('\n').forEach(l => {
    Состояние (хранится в телефоне/на компе и синхронизируется через Firebase)
    ===================================================================== */
 const KEY = 'fr_state_v2';
-const APP_VERSION = '3.16 · 26.11';
+const APP_VERSION = '3.17 · 30.11';
 const MAPS = ['prog', 'words', 'topics', 'days', 'folders', 'tmeta', 'runs', 'known', 'practice', 'pstats', 'wodSeen', 'gstats'];
 const SINGLES = ['sel', 'session', 'settings'];
 const emptyState = () => ({
   v: 2, prog: {}, words: {}, topics: {}, days: {}, folders: {}, tmeta: {}, runs: {}, known: {}, practice: {}, pstats: {}, wodSeen: {}, gstats: {},
   sel: { ids: null, t: 0 }, session: { t: 0, data: null },
-  settings: { showTr: false, typing: true, goal: 20, level: 'A1', t: 0 }
+  settings: { showTr: false, typing: true, goal: 20, level: 'A1', speech: 'all', t: 0 }
 });
 function normalize(o){
   const e = emptyState();
@@ -704,6 +730,18 @@ const visibleFolders = () => { const used = new Set(allTopics().map(t => t.folde
 const selTests = sel => allTopics().filter(t => sel.has(t.folder));
 
 const qkey = (tid, q) => tid + '|' + q.q;
+// Предложение и подсказка отдельно. Старые вопросы, где русская подсказка стоит в скобках прямо в тексте, разбираются на лету
+// (сам вопрос и ключ прогресса не меняются).
+function qParts(q){
+  let text = String(q.q || ''), ctx = q.ctx ? String(q.ctx).trim() : '';
+  if(!ctx){
+    const found = [];
+    const cut = text.replace(/\s*\(([^()]*[А-Яа-яЁё][^()]*)\)\s*/g, (m, g) => { found.push(g.trim()); return ' '; }).replace(/\s+/g, ' ').trim();
+    if(cut.includes('___')){ text = cut; ctx = found.join(' · '); }
+  }
+  return { text, ctx };
+}
+const qFull = q => qParts(q).text.replace('___', q.options[q.a]);
 function qIndex(){
   const m = new Map();
   for(const t of allTopics()) for(const q of t.questions) m.set(qkey(t.id, q), { t, q });
@@ -720,6 +758,11 @@ function goalSelect(){
   const s = h('select', { class: 'inp', style: 'width:auto;margin:0;padding:8px 12px', onchange: e => setSetting({ goal: +e.target.value }) },
     [10, 20, 30, 50].map(n => h('option', { value: String(n) }, String(n))));
   s.value = String(S.settings.goal || 20); return s;
+}
+function speechSelect(){
+  const s = h('select', { class: 'inp', style: 'width:auto;margin:0;padding:8px 12px', onchange: e => setSetting({ speech: e.target.value }) },
+    [['all', 'Везде'], ['tap', 'Только по нажатию'], ['off', 'Выключена']].map(([v, t]) => h('option', { value: v }, t)));
+  s.value = ['all', 'tap', 'off'].includes(S.settings.speech) ? S.settings.speech : 'all'; return s;
 }
 function levelSelect(){
   const levels = ['A1','A2','B1','B2','C1','C2'];
@@ -878,6 +921,7 @@ async function openSheet(word, example){
     h('button', { class: 'btn ghost small', onclick: closeSheet }, 'Закрыть')
   );
   sheet.classList.add('on'); scrim.classList.add('on');
+  speak(w);
   res = await lookup(w);
   if(res){
     ru.textContent = res.ru;
@@ -1609,14 +1653,16 @@ function quizQ(s, item, r){
   const { t, q } = r; const correct = q.options[q.a]; let answered = false;
   const e0 = S.prog[item.key];
   const typed = !!(S.settings.typing && e0 && e0.box >= 3);
-  const ex = () => answered ? q.q.replace('___', correct) : q.q;
-  const parts = q.q.split('___');
+  const qp = qParts(q);
+  const ex = () => answered ? qp.text.replace('___', correct) : qp.text;
+  const parts = qp.text.split('___');
+  const ctxLine = qp.ctx ? h('p', { class: 'ctx' }, qp.ctx) : null;
   const blank = h('span', { class: 'blank' }, '   ');
   const sentence = h('p', { class: 'sentence' }, [...wordNodes(parts[0], ex), blank, ...wordNodes(parts.slice(1).join('___'), ex)]);
   const tr = h('p', { class: 'tr' }, S.settings.showTr ? (q.tr || '') : '');
   const why = h('p', { class: 'why' }, '');
   const given = h('p', { class: 'hint', style: 'display:none' }, '');
-  const speakBtn = h('button', { class: 'speak', style: 'visibility:hidden', onclick: () => speak(q.q.replace('___', correct)) }, '▶ Послушать');
+  const speakBtn = h('button', { class: 'speak', style: 'visibility:hidden', onclick: () => speak(qp.text.replace('___', correct)) }, '▶ Послушать');
   const nextBtn = h('button', { class: 'btn dark', style: 'display:none', onclick: () => { s.i++; commit(); render(); } }, 'Дальше  →');
   const area = h('div', { class: 'opts' });
 
@@ -1627,7 +1673,7 @@ function quizQ(s, item, r){
     tr.textContent = q.tr || '';
     if(q.why){ why.textContent = q.why; why.style.display = 'block'; }
     if(!ok && typed && g){ given.textContent = 'Ты написала: ' + g; given.style.display = 'block'; }
-    speakBtn.style.visibility = 'visible'; speak(q.q.replace('___', correct));
+    speakBtn.style.visibility = 'visible'; speak(qp.text.replace('___', correct), true);
     if(item.first){
       const e = S.prog[item.key] || (S.prog[item.key] = { box: 0, due: 0, seen: 0, wrong: 0 });
       gradeEntry(e, ok); if(!ok && g) e.lastWrong = g;
@@ -1675,7 +1721,7 @@ function quizQ(s, item, r){
     quizHeader(s, t.folder),
     h('div', { class: 'qcard' },
       h('div', { class: 'lab' }, t.name),
-      sentence, tr, why, given,
+      sentence, ctxLine, tr, why, given,
       h('p', { class: 'hint' }, 'Нажми на любое слово, чтобы увидеть перевод'),
       speakBtn),
     area, nextBtn);
@@ -1690,7 +1736,7 @@ function quizW(s, item, w){
   const ans = h('div', { class: 'grid2', style: 'display:none' },
     h('button', { class: 'btn soft', onclick: () => done(false) }, 'Не помню'),
     h('button', { class: 'btn dark', onclick: () => done(true) }, 'Помню'));
-  const showBtn = h('button', { class: 'btn dark', onclick: () => { reveal.style.display = 'block'; showBtn.style.display = 'none'; ans.style.display = 'grid'; speak(w.fr); } }, 'Показать перевод');
+  const showBtn = h('button', { class: 'btn dark', onclick: () => { reveal.style.display = 'block'; showBtn.style.display = 'none'; ans.style.display = 'grid'; speak(w.fr, true); } }, 'Показать перевод');
   function done(ok){
     if(item.first){
       gradeEntry(w, ok); bump(ok); s.done++; if(ok) s.correct++; else noteMistake(s, item);
@@ -1741,11 +1787,12 @@ function summary(s, qi){
         const r = qi.get(m.key); if(!r) return null;
         const ans = r.q.options[r.q.a];
         return h('div', { class: 'err' },
-          h('span', {}, r.q.q.replace('___', ans)),
+          h('span', {}, qFull(r.q)),
+          qParts(r.q).ctx ? h('span', { class: 'meta', style: 'font-style:italic' }, qParts(r.q).ctx) : null,
           h('span', { class: 'meta' }, r.q.tr || ''),
           r.q.why ? h('span', { class: 'meta', style: 'font-style:italic' }, r.q.why) : null,
           h('button', { class: 'link', style: 'align-self:flex-start;padding:2px 0', onclick: e => {
-            addWord({ fr: ans, ru: GLOSS[clean(ans)] || '', ex: r.q.q.replace('___', ans) });
+            addWord({ fr: ans, ru: GLOSS[clean(ans)] || '', ex: qFull(r.q) });
             e.target.textContent = 'В словаре ✓'; e.target.disabled = true;
           } }, '+ слово «' + ans + '» в словарь'));
       }
@@ -1814,7 +1861,8 @@ SCREENS.mistakes = function(){
       h('button', { class: 'btn dark', disabled: n === 0, onclick: () => startSession('errors') }, 'Отработать ошибки  →')),
     errs.length ? h('h2', {}, 'Вопросы') : null,
     errs.length ? h('div', { class: 'card' }, errs.map(x => h('div', { class: 'res x' }, h('b', {}, '✗'), h('div', {},
-      h('div', {}, x.q.q.replace('___', x.q.options[x.q.a])),
+      h('div', {}, qFull(x.q)),
+      qParts(x.q).ctx ? h('div', { class: 'sm', style: 'font-style:italic' }, qParts(x.q).ctx) : null,
       h('div', { class: 'sm' }, x.q.tr || ''),
       h('div', { class: 'sm' }, (x.e.lastWrong ? 'Ты выбрала: ' + x.e.lastWrong + ' · ' : '') + 'ошибок: ' + x.e.wrong + ' · ' + x.t.name),
       x.q.why ? h('div', { class: 'sm', style: 'font-style:italic' }, x.q.why) : null)))) : null,
@@ -1887,7 +1935,7 @@ SCREENS.topic = function(id){
     const last = run.last; const miss = new Map(last.miss.map(m => [m.key, m]));
     const when = new Date(last.t).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
     const rows = t.questions.map(q => {
-      const key = qkey(t.id, q); const m = miss.get(key); const full = q.q.replace('___', q.options[q.a]);
+      const key = qkey(t.id, q); const m = miss.get(key); const full = qFull(q);
       if(!m) return h('div', { class: 'res ok' }, h('b', {}, '✓'), h('div', {}, full));
       return h('div', { class: 'res x' }, h('b', {}, '✗'), h('div', {},
         h('div', {}, full), h('div', { class: 'sm' }, q.tr || ''),
@@ -1920,7 +1968,8 @@ const EXAMPLE = `{
   "note": "Un — м. р., une — ж. р., des — мн. ч. (необязательно)",
   "questions": [
     { "q": "J'ai ___ chat.", "options": ["un","une","des","le"], "a": 0, "tr": "У меня есть кот.", "why": "Chat — мужского рода, поэтому un." },
-    { "q": "Elle a ___ sœur.", "options": ["un","une","du","les"], "a": 1, "tr": "У неё есть сестра.", "why": "Sœur — женского рода, поэтому une." }
+    { "q": "Elle a ___ sœur.", "options": ["un","une","du","les"], "a": 1, "tr": "У неё есть сестра.", "why": "Sœur — женского рода, поэтому une." },
+    { "q": "Elle a ___ enfants.", "options": ["trois","treize","trente","quatre"], "a": 0, "ctx": "у неё трое детей", "tr": "У неё трое детей.", "why": "Trois — три. Поле ctx нужно только там, где без подсказки не угадать." }
   ]
 }`;
 function extractJsonBlock(input){
@@ -2002,7 +2051,7 @@ function parseTopics(text){
       let a = x.a;
       if(typeof a === 'string') a = options.indexOf(a);
       if(!Number.isInteger(a) || a < 0 || a >= options.length) throw new Error('Вопрос ' + n + ': поле a должно быть номером верного варианта (с нуля) или точным текстом ответа.');
-      return { q: x.q.trim(), options, a, tr: x.tr ? String(x.tr) : '', why: x.why ? String(x.why) : '' };
+      return { q: x.q.trim(), options, a, ctx: x.ctx ? String(x.ctx).trim() : '', tr: x.tr ? String(x.tr) : '', why: x.why ? String(x.why) : '' };
     });
     return { name: t.name.trim(), note: t.note ? String(t.note) : (t.description ? String(t.description) : ''), questions: qs };
   });
@@ -2071,9 +2120,9 @@ function buildPrompt(opt){
     if(ws.length){ L.push('', 'Слова из моего словаря, которые мне нужно закрепить:'); ws.forEach(w => L.push('- ' + w.fr + (w.ru ? ' — ' + w.ru : ''))); }
   }
   L.push('', 'Что нужно: 20 новых вопросов с пропуском по указанной теме. Если ниже приведены мои ошибки и слова, используй их для дополнительного закрепления. Не повторяй мои предложения дословно: придумай новые формулировки и контексты. В поле name всегда укажи ровно «Тест», независимо от темы.');
-  L.push('', 'ФОРМАТ ОТВЕТА — ОБЯЗАТЕЛЕН. Верни один JSON-объект ровно с тремя полями верхнего уровня: name (строка), note (строка или пустая строка), questions (массив объектов). Не добавляй обёртки tests/data/result, не возвращай массив тестов, не переименовывай поля и не добавляй текст до или после JSON. Каждый вопрос содержит q, options, a, tr, why. Пример точной структуры:', EXAMPLE);
-  L.push('', 'КРИТИЧЕСКОЕ ПРАВИЛО ДЛЯ ЧИСЛИТЕЛЬНЫХ (НЕ НАРУШАТЬ): ученица не должна угадывать неизвестное число. Если пропуск проверяет КАКОЕ ИМЕННО число (например, количество детей, евро, возраст, время, дата, цена), обязательно помести ПЕРЕД вариантами ответа в самом поле q явную русскую подсказку в скобках с точным числом: «Elle avait ___ enfants. (У неё было ТРОЕ детей.)». Не прячь эту подсказку только в tr или why: tr показывается после ответа и не помогает выбрать. Поле tr тоже должно содержать полный перевод с тем же точным числом. Варианты должны включать ровно одно французское числительное, соответствующее русской подсказке; остальные три — другие числа. Если нельзя дать точную подсказку до ответа, НЕ создавай такой вопрос. Для числительных проверяется только перевод числа, а не случайное знание факта.');
-  L.push('', 'ПЕРЕД ОТПРАВКОЙ ПРОВЕРЬ КАЖДЫЙ ВОПРОС: для каждого числительного русская подсказка с точным числом находится прямо в q до ответа; если её нет — перепиши или удали вопрос. Правила: ровно 4 варианта ответа; в q ровно один пропуск ___ (три подчёркивания); a — номер верного варианта, считая с нуля; верный вариант только один; tr — перевод всего предложения на русский, и он должен быть однозначным (если по-русски неясно, «ты» это или «вы», мужской или женский род, уточни в скобках); why — одно-два предложения по-русски: правило, почему верен именно этот вариант; note — короткая памятка по теме или пустая строка; французский безупречный, уровень A1. Верни только валидный JSON, который можно сразу разобрать через JSON.parse.');
+  L.push('', 'ФОРМАТ ОТВЕТА — ОБЯЗАТЕЛЕН. Верни один JSON-объект ровно с тремя полями верхнего уровня: name (строка), note (строка или пустая строка), questions (массив объектов). Не добавляй обёртки tests/data/result, не возвращай массив тестов, не переименовывай поля и не добавляй текст до или после JSON. Каждый вопрос содержит q, options, a, tr, why и, только при необходимости, ctx. Пример точной структуры:', EXAMPLE);
+  L.push('', 'ПОЛЕ ctx (необязательное, по умолчанию его НЕТ): короткая русская подсказка, которая показывается мелким курсивом под предложением ДО ответа. Добавляй ctx ТОЛЬКО если без неё невозможно понять, какой вариант верный. Типичные случаи: числительные, время, даты, цены, возраст, количество (например, «у неё трое детей», «18:30», «25 декабря»). Если смысл и грамматика однозначны и без подсказки, поле ctx не пиши вовсе. НИКОГДА не вставляй русские слова и скобки в поле q: в q только французское предложение с одним пропуском ___ (озвучка читает q вслух, и русский текст в нём звучит с нелепым акцентом). В ctx указывай точное число, время или дату, но не французский ответ.');
+  L.push('', 'ПЕРЕД ОТПРАВКОЙ ПРОВЕРЬ КАЖДЫЙ ВОПРОС: если верный вариант нельзя определить без точных данных (какое именно число, час, дата), в ctx обязательно есть эти данные, а среди вариантов ровно одно французское выражение, которое им соответствует; в q нет русских слов и скобок. Правила: ровно 4 варианта ответа; в q ровно один пропуск ___ (три подчёркивания); a — номер верного варианта, считая с нуля; верный вариант только один; tr — перевод всего предложения на русский, и он должен быть однозначным (если по-русски неясно, «ты» это или «вы», мужской или женский род, уточни в скобках); why — одно-два предложения по-русски: правило, почему верен именно этот вариант; note — короткая памятка по теме или пустая строка; французский безупречный, уровень A1. Верни только валидный JSON, который можно сразу разобрать через JSON.parse.');
   return L.join('\n');
 }
 SCREENS.prompt = function(arg){
@@ -2105,7 +2154,7 @@ function sentencePool(){
   for(const t of allTopics()) for(let i = 0; i < (t.questions || []).length; i++){
     const q = t.questions[i];
     if(typeof q.q !== 'string' || !q.q.includes('___') || !q.options || !q.options[q.a]) continue;
-    const sentence = q.q.replace('___', q.options[q.a]).replace(/\s+/g, ' ').trim();
+    const sentence = qFull(q).replace(/\s+/g, ' ').trim();
     const key = sentence.toLowerCase(); if(seen.has(key)) continue; seen.add(key);
     const id = 's:' + key;
     out.push({ id, sentence, tokens: sentence.split(' '), tr: q.tr || '', topic: t.name });
@@ -2561,7 +2610,10 @@ SCREENS.more = function(){
       h('label', { class: 'togl' }, h('span', {}, 'Выученное просить вписать самой, без вариантов'),
         h('input', { type: 'checkbox', checked: !!S.settings.typing, onchange: e => setSetting({ typing: e.target.checked }) })),
       h('label', { class: 'togl' }, h('span', {}, 'Цель на день, ответов'), goalSelect()),
-      h('label', { class: 'togl' }, h('span', {}, 'Уровень французского'), levelSelect())),
+      h('label', { class: 'togl' }, h('span', {}, 'Уровень французского'), levelSelect()),
+      h('label', { class: 'togl' }, h('span', {}, 'Озвучка'), speechSelect()),
+      h('p', { class: 'cap', style: 'margin:0 0 6px' }, 'Везде: слово читается после ответа и при нажатии. Только по нажатию: читается, когда ты сама нажала на слово или на кнопку ▶. Выключена: тишина.'),
+      h('button', { class: 'btn soft small', onclick: testSpeech }, 'Проверить озвучку')),
     h('div', { class: 'card' },
       h('h3', {}, 'Копия данных'),
       h('p', { class: 'sub' }, 'Файл со всем прогрессом и словарём. Хранить на всякий случай.'),
