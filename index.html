@@ -631,7 +631,7 @@ GLOSS_RAW.split('\n').forEach(l => {
    Состояние (хранится в телефоне/на компе и синхронизируется через Firebase)
    ===================================================================== */
 const KEY = 'fr_state_v2';
-const APP_VERSION = '3.18 · 02.12';
+const APP_VERSION = '3.19 · 02.12';
 const MAPS = ['prog', 'words', 'topics', 'days', 'folders', 'tmeta', 'runs', 'known', 'practice', 'pstats', 'wodSeen', 'gstats'];
 const SINGLES = ['sel', 'session', 'settings'];
 const emptyState = () => ({
@@ -2199,51 +2199,47 @@ function practiceLabel(k){
   if(k.startsWith('match:')){ const w = pairPool().find(x => 'match:' + x.id === k); return w ? w.fr + ' — ' + w.ru : null; }
   return null;
 }
-function buildPracticePrompt(){
-  // Снимок всей актуальной базы на момент формирования запроса; без искусственных лимитов.
-  const words = alive(S.words).filter(w => w.fr).slice();
-  const sentences = sentencePool();
-  const pairSource = [...words.filter(x => x.ru), ...alive(S.practice).filter(x => x.kind === 'pair'), ...WORDS];
-  const pairMap = new Map();
-  for(const x of pairSource){
-    if(!x || !x.fr || !x.ru) continue;
-    const key = String(x.fr).trim().toLocaleLowerCase() + '|' + String(x.ru).trim().toLocaleLowerCase();
-    if(!pairMap.has(key)) pairMap.set(key, String(x.fr).trim() + ' — ' + String(x.ru).trim());
+const PRACTICE_THEMES = ['дом и комната', 'еда и кафе', 'семья и друзья', 'город и транспорт', 'работа и учёба', 'погода и природа', 'одежда и покупки', 'хобби и музыка', 'тело и здоровье', 'путешествие', 'животные', 'распорядок дня', 'магазин и деньги', 'праздники'];
+const LEVEL_SCALE = 'Шкала сложности (поле lvl): 1 — 3–5 слов, одно простое действие, настоящее время, самая частая лексика, без отрицания; 2 — 5–7 слов, отрицание, простой вопрос или предлог места; 3 — 6–9 слов, passé composé или futur proche, два простых действия через et / mais; 4 — 8–12 слов, придаточные (que, qui, parce que), возвратные глаголы, местоимения-дополнения; 5 — свободно.';
+const PRACTICE_FMT = 'ФОРМАТ ОТВЕТА: только один блок кода с JSON. Без текста до и после блока, без списков, таблиц и пояснений.';
+function buildPracticePrompt(kind){
+  kind = kind || 'build';
+  const level = S.settings.level || 'A1', L = buildLvl();
+  const themes = shuffle(PRACTICE_THEMES).slice(0, 3).join(', ');
+  const recent = alive(S.practice).filter(x => x.kind === 'sentence').sort((a, b) => (b.c || 0) - (a.c || 0)).slice(0, 12).map(x => x.fr);
+  const dict = alive(S.words).filter(w => w.fr && (w.box || 0) < 3).sort((a, b) => (b.wrong || 0) - (a.wrong || 0)).slice(0, 8)
+    .map(w => w.fr + (w.ru ? ' (' + w.ru + ')' : ''));
+  const lvlRule = 'Сейчас нужен уровень ' + L + ' из 5: почти все предложения строго этого уровня' + (L < 5 ? ', не больше двух предложений уровня ' + (L + 1) + ', выше не надо' : '') + '. Не усложняй: короткие бытовые фразы с самой частой лексикой.';
+  const tail = ['', 'Ещё раз: ответь только блоком кода с JSON.'];
+  if(kind === 'pairs'){
+    const have = [...new Set([...alive(S.words).map(w => w.fr), ...alive(S.practice).filter(x => x.kind === 'pair').map(x => x.fr)].filter(Boolean))].slice(-60);
+    return [
+      'Составь материал для игры «Пары» в приложении для изучения французского: французское слово и его русский перевод. Ученица: родной язык русский, уровень ' + level + '.',
+      PRACTICE_FMT, '',
+      'ЗАДАЧА: 15 новых полезных слов уровня ' + level + ' (самые частые, бытовые), по темам: ' + themes + '.',
+      'Правила: базовая форма (существительные с артиклем: la plage, le riz; глаголы в инфинитиве; прилагательные в м. р.); перевод короткий, одно-два русских слова; слова не должны быть редкими или похожими друг на друга по значению.',
+      have.length ? 'Эти слова уже есть, не повторяй их: ' + have.join(', ') + '.' : '',
+      '', 'Структура ответа:',
+      '{ "pairs": [ { "fr": "la plage", "ru": "пляж", "tag": "ж. р." } ] }',
+      ...tail
+    ].filter(x => x !== null).join('\n');
   }
-  const existingPairs = [...pairMap.values()];
-  const lexical = new Set();
-  const addTokens = value => String(value || '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-zà-ÿœæ'-]+/gi)?.forEach(w => { if(w.length > 1) lexical.add(w); });
-  sentences.forEach(x => addTokens(x.sentence));
-  existingPairs.forEach(x => addTokens(x.split(' — ')[0]));
-  words.forEach(x => addTokens(x.fr));
-  // Добавляем лексику из формулировок и вариантов всех тестов: эти слова тоже уже встречались.
-  for(const t of allTopics()) for(const q of (t.questions || [])){
-    addTokens(q.q); (q.options || []).forEach(addTokens);
-  }
-  const errors = Object.entries(S.pstats).filter(([,x]) => x.wrong > 0).sort((a,b) => b[1].wrong - a[1].wrong)
-    .map(([k,x]) => ({ label: practiceLabel(k), n: x.wrong })).filter(x => x.label);
-  const qi = qIndex();
-  const testErrors = Object.entries(S.prog).filter(([k,v]) => v.wrong > 0 && qi.has(k)).sort((a,b) => b[1].wrong - a[1].wrong).map(([k,v]) => { const q = qi.get(k).q; return '- ' + q.q + ' → ' + q.options[q.a] + ' (ошибок: ' + v.wrong + ')'; });
-  const L = [
-    'Создай новую порцию учебного материала по французскому для моего приложения. Мой текущий уровень ' + (S.settings.level || 'A1') + ', родной язык русский.',
-    'Нужны материалы для двух игровых режимов: составление французских предложений из перемешанных слов и пары «французское слово — русский перевод».',
-    'Сгенерируй 12 естественных, грамматически правильных коротких предложений уровня ' + (S.settings.level || 'A1') + ' и 12 полезных слов того же уровня с точными русскими переводами.',
-    'Предложения должны быть разнообразными и не шаблонными. Для каждого дай точный перевод на русский.',
-    'ШКАЛА СЛОЖНОСТИ ПРЕДЛОЖЕНИЙ (поле lvl у каждого предложения, число от 1 до 5): 1 — 3–5 слов, одно простое действие, настоящее время, самая базовая лексика, без отрицания; 2 — 5–7 слов, отрицание, простой вопрос или предлог места; 3 — 6–9 слов, passé composé или futur proche, два простых действия через et / mais; 4 — 8–12 слов, придаточные (que, qui, parce que), возвратные глаголы, местоимения-дополнения; 5 — свободно, любые конструкции уровня ' + (S.settings.level || 'A1') + ' и выше.',
-    'СЕЙЧАС МНЕ НУЖНЫ ПРЕДЛОЖЕНИЯ УРОВНЯ ' + buildLvl() + ': основная часть строго этого уровня' + (buildLvl() < 5 ? ', не больше двух предложений уровня ' + (buildLvl() + 1) + ', выше не надо' : '') + '. Не усложняй предложения без необходимости, особенно на низких уровнях: короткие, бытовые, с самой частой лексикой.',
-    'В личном словаре бывают сложные слова. Не усложняй из-за них предложения: используй слово из словаря только если оно естественно ложится в предложение нужного уровня, иначе просто пропусти его.',
-    'КРИТИЧЕСКОЕ ПРАВИЛО НОВИЗНЫ: не повторяй ни одного предложения, словосочетания или словарной пары из списков ниже. Не делай поверхностную замену одного слова или перестановку уже существующего предложения. Старайся выбирать лексику, которой ещё нет в моей базе. Слова из списка уже встречавшихся используй только если без них невозможно построить естественную фразу (служебные слова).',
-    '', 'Слова из моего личного словаря для закрепления:', ...(words.length ? words.map(w => '- ' + w.fr + (w.ru ? ' — ' + w.ru : '')) : ['- Пока нет слов в личном словаре.']),
-    '', 'ВСЯ уже использованная лексика (не предлагать как новые словарные пары):', ...(lexical.size ? [...lexical].sort().map(x => '- ' + x) : ['- Пока нет']),
-    '', 'Все предложения, которые уже есть в приложении (не повторять):', ...(sentences.length ? sentences.map(x => '- ' + x.sentence) : ['- Нет']),
-    '', 'Все пары, которые уже есть в приложении (не повторять):', ...(existingPairs.length ? existingPairs.map(x => '- ' + x) : ['- Нет']),
-    '', 'Ошибки в предыдущей практике:', ...(errors.length ? errors.map(x => '- ' + x.label + ': ошибок ' + x.n) : ['- Пока нет']),
-    '', 'Ошибки в тестах, которые тоже нужно закрепить:', ...(testErrors.length ? testErrors : ['- Пока нет']),
-    '', 'Ответь ТОЛЬКО валидным JSON, без Markdown и пояснений, по такой структуре:',
-    '{', '  "sentences": [', '    { "fr": "Je vais au marché.", "ru": "Я иду на рынок.", "topic": "Présent", "lvl": 1 }', '  ],', '  "pairs": [', '    { "fr": "la boulangerie", "ru": "булочная", "tag": "ж. р." }', '  ]', '}',
-    '', 'Требования: французский должен быть естественным и без ошибок; переводы точными; в sentences длина и сложность строго по шкале уровней выше, поле lvl обязательно (число от 1 до 5); пары должны содержать базовую словарную форму и краткий перевод; верни ровно 12 предложений и 12 пар; не добавляй пояснения вне JSON.'
-  ];
-  return L.join('\n');
+  const head = kind === 'order'
+    ? ['Составь материал для упражнения «Собери предложение»: ученица собирает французское предложение из перемешанных слов. Ученица: родной язык русский, уровень ' + level + '.',
+       'Нужны предложения, где порядок слов однозначен: без свободно перемещаемых наречий. Хороши вопросы, отрицания, предложения с местоимениями-дополнениями.']
+    : ['Составь материал для упражнения «Составь фразу»: ученица видит русское предложение и собирает французское из банка слов. Ученица: родной язык русский, уровень ' + level + '.',
+       'Русский перевод (ru) должен вести к одному французскому варианту. Если по-русски неясно, «ты» это или «вы», какой род или время, допиши пометку в скобках в конце ru, например «(ты)».'];
+  return [
+    ...head, PRACTICE_FMT, '',
+    'ЗАДАЧА: 12 новых естественных французских предложений с точным русским переводом и числом lvl.',
+    LEVEL_SCALE, lvlRule,
+    'Темы для разнообразия: ' + themes + '.',
+    dict.length ? 'Слова из моего словаря (по желанию, только если естественно вписываются в предложение этого уровня, иначе пропусти): ' + dict.join(', ') + '.' : '',
+    recent.length ? 'Недавние предложения (не повторяй их и не меняй в них одно слово): ' + recent.join(' | ') : '',
+    '', 'Структура ответа:',
+    '{ "sentences": [ { "fr": "Je vais au marché.", "ru": "Я иду на рынок.", "topic": "Магазин", "lvl": 1 } ] }',
+    ...tail
+  ].join('\n').replace(/\n{3,}/g, '\n\n');
 }
 function parsePracticePayload(input){
   const data = extractJsonBlock(input);
@@ -2306,10 +2302,9 @@ SCREENS.practice = function(){
   return h('div', {},
     h('div', { class: 'hd' }, h('h1', {}, 'Практика')),
     h('p', { class: 'game-intro' }, 'Упражнения используют тесты, личный словарь и отдельную библиотеку материалов.'),
-    (() => { const st = sentenceProgress(sentences); const pct = st.total ? Math.round(st.practiced / st.total * 100) : 0; return h('div', { class: 'card' }, h('h3', {}, 'Собери предложение'), h('div', { class:'grid2', style:'margin:8px 0 12px' }, h('div', {}, h('div',{style:'font-size:27px;font-weight:700'},st.practiced+' / '+st.total), h('div',{class:'sub'},'предложений пройдено')), h('div', {}, h('div',{style:'font-size:27px;font-weight:700'},String(st.mastered)), h('div',{class:'sub'},'освоено'))), h('div',{style:'height:8px;background:var(--card2);border-radius:99px;overflow:hidden'},h('div',{style:'height:100%;width:'+pct+'%;background:var(--acc);border-radius:99px'})), h('p',{class:'sub',style:'margin:8px 0 4px'},st.attempts+' попыток · '+st.accuracy+'% правильных · '+st.wrong+' ошибок'), h('button', { class: 'btn dark', onclick: () => go('order') }, 'Начать упражнение  →')); })(),
-    (() => { const ps=pairProgress(pairs); const pct=ps.total?Math.round(ps.practiced/ps.total*100):0; return h('div', { class: 'card' }, h('h3', {}, 'Пары'), h('div',{style:'font-size:25px;font-weight:700;margin:6px 0'},ps.practiced+' / '+ps.total), h('div',{class:'sub'},'пар проработано хотя бы раз'), h('div',{style:'height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:10px 0'},h('div',{style:'height:100%;width:'+pct+'%;background:var(--acc);border-radius:99px'})), h('p', { class: 'sub' }, ps.attempts+' попыток · '+ps.correct+' совпадений · '+ps.wrong+' ошибок'), h('button', { class: 'btn dark', onclick: () => go('pairs') }, 'Начать игру  →')); })(),
+    withRefill('order', (() => { const st = sentenceProgress(sentences); const pct = st.total ? Math.round(st.practiced / st.total * 100) : 0; return h('div', { class: 'card' }, h('h3', {}, 'Собери предложение'), h('div', { class:'grid2', style:'margin:8px 0 12px' }, h('div', {}, h('div',{style:'font-size:27px;font-weight:700'},st.practiced+' / '+st.total), h('div',{class:'sub'},'предложений пройдено')), h('div', {}, h('div',{style:'font-size:27px;font-weight:700'},String(st.mastered)), h('div',{class:'sub'},'освоено'))), h('div',{style:'height:8px;background:var(--card2);border-radius:99px;overflow:hidden'},h('div',{style:'height:100%;width:'+pct+'%;background:var(--acc);border-radius:99px'})), h('p',{class:'sub',style:'margin:8px 0 4px'},st.attempts+' попыток · '+st.accuracy+'% правильных · '+st.wrong+' ошибок'), h('button', { class: 'btn dark', onclick: () => go('order') }, 'Начать упражнение  →')); })()),
+    withRefill('pairs', (() => { const ps=pairProgress(pairs); const pct=ps.total?Math.round(ps.practiced/ps.total*100):0; return h('div', { class: 'card' }, h('h3', {}, 'Пары'), h('div',{style:'font-size:25px;font-weight:700;margin:6px 0'},ps.practiced+' / '+ps.total), h('div',{class:'sub'},'пар проработано хотя бы раз'), h('div',{style:'height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:10px 0'},h('div',{style:'height:100%;width:'+pct+'%;background:var(--acc);border-radius:99px'})), h('p', { class: 'sub' }, ps.attempts+' попыток · '+ps.correct+' совпадений · '+ps.wrong+' ошибок'), h('button', { class: 'btn dark', onclick: () => go('pairs') }, 'Начать игру  →')); })()),
     buildCard(),
-    h('div', { class: 'card' }, h('h3', {}, 'Пополнить практику'), h('p', { class: 'sub' }, 'ИИ создаст новые предложения и пары с учётом твоего словаря и уже имеющегося контента.'), h('button', { class: 'btn dark', onclick: () => go('practicePrompt') }, 'Сформировать запрос для ИИ'), h('button', { class: 'btn ghost', onclick: () => go('practiceImport') }, 'Вставить ответ ИИ')),
     practiceBankSummary(sentences,pairs));
 };
 /* =====================================================================
@@ -2458,6 +2453,11 @@ function bankFor(item, pool){
   need.filter(w => FW_CAT[w]).forEach(put);
   const extra = [];
   for(const x of pool) for(const w of x.tk) if(!FW_CAT[w] && !need.includes(w) && !extra.includes(w)) extra.push(w);
+  for(const x of alive(S.practice)){
+    if(x.kind !== 'pair') continue;
+    const t = tokenizeFr(x.fr).filter(w => !['le', 'la', "l'", 'les', 'un', 'une'].includes(w));
+    if(t.length === 1 && !FW_CAT[t[0]] && !need.includes(t[0]) && !extra.includes(t[0])) extra.push(t[0]);
+  }
   const nExtra = buildLvl() >= 3 ? 6 : 4;
   shuffle(rest.concat(shuffle(extra).slice(0, nExtra))).forEach(put);
   return tabs;
@@ -2478,7 +2478,8 @@ function buildCard(){
       buildLvlRow(paint),
       h('div', { style: 'height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:8px 0' }, h('div', { style: 'height:100%;width:' + pc2 + '%;background:var(--acc);border-radius:99px' })),
       h('p', { class: 'sub', style: 'margin:0 0 4px' }, 'Пройдено ' + s2.practiced + ' из ' + s2.total + ' · освоено ' + s2.mastered),
-      h('button', { class: 'btn dark', disabled: !p2.length, onclick: () => go('build') }, 'Начать  →'));
+      h('button', { class: 'btn dark', disabled: !p2.length, onclick: () => go('build') }, 'Начать  →'),
+      h('button', { class: 'link', style: 'padding:10px 0 0', onclick: () => go('practicePrompt', { kind: 'build' }) }, 'Пополнить с ИИ'));
   };
   paint(); return card;
 }
@@ -2558,37 +2559,53 @@ SCREENS.build = function(){
   draw(); return root;
 };
 
-SCREENS.practicePrompt = function(){
-  const ta = h('textarea', { readonly: true, style: 'min-height:390px' });
-  const stamp = h('p',{class:'sub'},'');
-  const regen = () => { ta.value = buildPracticePrompt(); const p=sentencePool(); const pairs=[...alive(S.words).filter(x=>x.fr&&x.ru),...alive(S.practice).filter(x=>x.kind==='pair'),...WORDS]; stamp.textContent='Снимок базы: '+p.length+' предложений · '+pairs.length+' пар/слов · сформировано сейчас.'; };
+const PRACTICE_KINDS = {
+  build: 'Составь фразу', order: 'Собери предложение', pairs: 'Пары'
+};
+SCREENS.practicePrompt = function(arg){
+  const kind = (arg && arg.kind) || 'build';
+  const ta = h('textarea', { readonly: true, style: 'min-height:300px' });
+  const regen = () => { ta.value = buildPracticePrompt(kind); };
   regen();
-  return h('div', {}, h('div', { class:'hdr2' }, h('button', { class:'back', onclick:() => go('practice') }, '←'), h('h1', {style:'font-size:27px;flex:1'}, 'Запрос для ИИ')),
-    h('p', {class:'sub'}, 'Запрос собирает актуальную базу приложения при каждом открытии. Если ты добавила материалы, нажми «Обновить запрос» перед копированием.'), stamp, ta,
-    h('button', {class:'btn soft', onclick:regen}, 'Обновить запрос из текущей базы'),
-    h('button', {class:'btn dark', onclick:async()=>{ try{ await navigator.clipboard.writeText(ta.value); toast('Скопировано'); }catch(e){ ta.select(); try{ document.execCommand('copy'); toast('Скопировано'); }catch(x){ toast('Выдели и скопируй вручную'); } } }}, 'Скопировать запрос'));
+  return h('div', {}, h('div', { class: 'hdr2' }, h('button', { class: 'back', onclick: () => go('practice') }, '←'), h('h1', { style: 'font-size:27px;flex:1' }, 'Запрос: ' + PRACTICE_KINDS[kind])),
+    h('p', { class: 'sub' }, 'Скопируй запрос, отправь ИИ и вставь его ответ кнопкой ниже. Всё, что принесёт ИИ, попадёт в общий банк и будет доступно в упражнениях. Повторы приложение отсеет само.'),
+    ta,
+    h('button', { class: 'btn dark', onclick: async () => { try{ await navigator.clipboard.writeText(ta.value); toast('Скопировано'); }catch(e){ ta.select(); try{ document.execCommand('copy'); toast('Скопировано'); }catch(x){ toast('Выдели и скопируй вручную'); } } } }, 'Скопировать запрос'),
+    h('button', { class: 'btn ghost', onclick: () => go('practiceImport', { kind }) }, 'Вставить ответ ИИ'),
+    h('button', { class: 'btn soft small', onclick: regen }, 'Другие темы'));
 };
-SCREENS.practiceImport = function(){
-  const ta = h('textarea', { placeholder:'Вставь JSON с массивами sentences и pairs', style:'min-height:320px' });
-  const msg = h('p', {class:'msg'}, '');
-  return h('div', {}, h('div', {class:'hdr2'}, h('button',{class:'back',onclick:()=>go('practice')},'←'),h('h1',{style:'font-size:27px;flex:1'},'Импорт практики')),
-    h('p',{class:'sub'},'Можно вставить ответ целиком, даже если ИИ добавил Markdown-ограждение. Дубликаты не добавляются.'), ta, msg,
-    h('button',{class:'btn dark',onclick:()=>{
+SCREENS.practiceImport = function(arg){
+  const kind = (arg && arg.kind) || 'build';
+  const ta = h('textarea', { placeholder: 'Вставь сюда ответ ИИ', style: 'min-height:300px' });
+  const msg = h('p', { class: 'msg' }, '');
+  return h('div', {}, h('div', { class: 'hdr2' }, h('button', { class: 'back', onclick: () => go('practicePrompt', { kind }) }, '←'), h('h1', { style: 'font-size:27px;flex:1' }, 'Ответ ИИ')),
+    h('p', { class: 'sub' }, 'Можно вставить ответ целиком, даже если ИИ добавил рамку из кода. Дубликаты не добавятся.'), ta, msg,
+    h('button', { class: 'btn dark', onclick: () => {
       try{
-        const items = parsePracticePayload(ta.value); let added=0, skipped=0;
-        const existingSentenceSet = new Set(sentencePool().map(y => y.sentence.toLocaleLowerCase()));
-        const existingPairSet = new Set([...alive(S.words).filter(y=>y.fr&&y.ru), ...alive(S.practice).filter(y=>y.kind==='pair'), ...WORDS].map(y=>y.fr.toLocaleLowerCase()+'|'+y.ru.toLocaleLowerCase()));
+        const items = parsePracticePayload(ta.value); let sa = 0, pa = 0, skipped = 0;
+        const sentSet = new Set(sentencePool().map(y => y.sentence.toLocaleLowerCase()));
+        const pairSet = new Set([...alive(S.words).filter(y => y.fr && y.ru), ...alive(S.practice).filter(y => y.kind === 'pair'), ...WORDS].map(y => y.fr.toLocaleLowerCase() + '|' + y.ru.toLocaleLowerCase()));
         for(const x of items){
-          const key = x.kind === 'sentence' ? x.fr.toLocaleLowerCase() : x.fr.toLocaleLowerCase()+'|'+x.ru.toLocaleLowerCase();
-          const duplicate = x.kind === 'sentence' ? existingSentenceSet.has(key) : existingPairSet.has(key);
-          if(duplicate){ skipped++; continue; }
-          const id = uid('pr'); S.practice[id] = { id, ...x, c:nowMs(), t:nowMs() }; added++;
-          if(x.kind === 'sentence') existingSentenceSet.add(key); else existingPairSet.add(key);
+          const key = x.kind === 'sentence' ? x.fr.toLocaleLowerCase() : x.fr.toLocaleLowerCase() + '|' + x.ru.toLocaleLowerCase();
+          const dup = x.kind === 'sentence' ? sentSet.has(key) : pairSet.has(key);
+          if(dup){ skipped++; continue; }
+          const id = uid('pr'); S.practice[id] = { id, ...x, c: nowMs(), t: nowMs() };
+          if(x.kind === 'sentence'){ sa++; sentSet.add(key); } else { pa++; pairSet.add(key); }
         }
-        save(); msg.className='msg ok'; msg.textContent='Добавлено: '+added+'. Пропущено дубликатов: '+skipped+'.';
-      }catch(e){ msg.className='msg bad'; msg.textContent=e.message; }
-    }},'Проверить и добавить'));
+        save(); msg.className = 'msg ok';
+        msg.textContent = 'Добавлено: предложений ' + sa + ', пар ' + pa + '. Повторов пропущено: ' + skipped + '.';
+      }catch(e){
+        msg.className = 'msg bad';
+        msg.textContent = e instanceof SyntaxError
+          ? 'Не нашла в ответе JSON. Скорее всего, ИИ ответил обычным текстом. Напиши ему: «Выдай то же самое одним блоком кода JSON, без пояснений» и вставь новый ответ.'
+          : e.message;
+      }
+    } }, 'Проверить и добавить'));
 };
+function withRefill(kind, card){
+  card.append(h('button', { class: 'link', style: 'padding:10px 0 0', onclick: () => go('practicePrompt', { kind }) }, 'Пополнить с ИИ'));
+  return card;
+}
 SCREENS.order = function(){
   const pool = sentencePool();
   if(!pool.length) return h('div', {}, h('div', { class:'hdr2' }, h('button',{class:'back',onclick:()=>go('practice')},'←'), h('h1',{},'Собери предложение')), h('p',{class:'sub'},'Пока нет подходящих предложений. Пополни практику через ИИ или добавь тесты с предложениями.'));

@@ -1,5 +1,5 @@
 // Офлайн-режим: файлы приложения хранятся в кэше браузера.
-const VER = 'fr-3.18';
+const VER = 'fr-3.19';
 const RUNTIME = 'fr-runtime';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const CDN = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
