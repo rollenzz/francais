@@ -200,8 +200,9 @@ h3{font-size:23px;font-weight:600}
 .wchip:active{transform:scale(.97)}
 .wchip.ok{border-color:var(--ok);background:var(--okbg);cursor:default}
 .wchip.bad{border-color:var(--bad);background:var(--badbg);cursor:default}
-.btabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 10px;padding-bottom:2px}
-.btab{flex:none;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:99px;padding:7px 13px;font:inherit;font-size:16px;cursor:pointer}
+.btabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.btab{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:99px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+.wchip.sm{font-size:17px;padding:6px 10px;border-radius:10px}
 .btab.on{background:var(--dark);color:var(--dark-ink);border-color:var(--dark)}
 .bhint{min-height:1.5em;font-style:italic;color:var(--acc);margin:8px 0 0;font-size:17px}
 .glossary{font-size:16px;color:var(--mute);margin-top:8px;line-height:1.5}
@@ -631,7 +632,7 @@ GLOSS_RAW.split('\n').forEach(l => {
    Состояние (хранится в телефоне/на компе и синхронизируется через Firebase)
    ===================================================================== */
 const KEY = 'fr_state_v2';
-const APP_VERSION = '3.19 · 02.12';
+const APP_VERSION = '3.20 · 02.12';
 const MAPS = ['prog', 'words', 'topics', 'days', 'folders', 'tmeta', 'runs', 'known', 'practice', 'pstats', 'wodSeen', 'gstats'];
 const SINGLES = ['sel', 'session', 'settings'];
 const emptyState = () => ({
@@ -2228,7 +2229,7 @@ function buildPracticePrompt(kind){
     ? ['Составь материал для упражнения «Собери предложение»: ученица собирает французское предложение из перемешанных слов. Ученица: родной язык русский, уровень ' + level + '.',
        'Нужны предложения, где порядок слов однозначен: без свободно перемещаемых наречий. Хороши вопросы, отрицания, предложения с местоимениями-дополнениями.']
     : ['Составь материал для упражнения «Составь фразу»: ученица видит русское предложение и собирает французское из банка слов. Ученица: родной язык русский, уровень ' + level + '.',
-       'Русский перевод (ru) должен вести к одному французскому варианту. Если по-русски неясно, «ты» это или «вы», какой род или время, допиши пометку в скобках в конце ru, например «(ты)».'];
+       'Русский перевод (ru) должен вести к одному французскому варианту. Если по-русски неясно, «ты» это или «вы», какой род или время, допиши пометку в скобках в конце ru, например «(ты)». Для «они» всегда указывай «(м. р.)» для ils или «(ж. р.)» для elles, для «мы» при on пиши «(с on)».'];
   return [
     ...head, PRACTICE_FMT, '',
     'ЗАДАЧА: 12 новых естественных французских предложений с точным русским переводом и числом lvl.',
@@ -2410,7 +2411,26 @@ Q|y|там; в il y a`;
 const FW = FW_RAW.split('\n').map(l => { const p = l.split('|'); return { cat: p[0], w: p[1], ru: p[2] }; });
 const FW_CAT = {}, FW_RU = {};
 FW.forEach(x => { FW_CAT[x.w] = x.cat; FW_RU[x.w] = x.ru; });
-const BANK_TABS = [['P', 'Местоимения, артикли'], ['G', 'Предлоги'], ['Q', 'Вопросы, связки'], ['R', 'Остальное']];
+// пять небольших групп вместо трёх огромных
+const FW_SPLIT = {
+  W: "je tu il elle on nous vous ils elles me te se moi toi lui j' m' t' s' c' ça",
+  A: "le la les l' un une des du au aux mon ma mes ton ta tes son sa ses notre votre leur ce cet cette ces",
+  Q: "que qu' qui quoi quel quelle quels quelles où quand comment pourquoi combien est-ce",
+  C: "et mais ou si parce donc ne n' pas jamais très aussi beaucoup peu y"
+};
+for(const [g, list] of Object.entries(FW_SPLIT)) list.split(' ').forEach(w => { FW_CAT[w] = g; });
+const BANK_TABS = [['W', 'Я, ты, он…'], ['A', 'Артикли, мой, этот'], ['G', 'Предлоги'], ['Q', 'Вопросы'], ['C', 'Связки, не']];
+// «они» и «мы» по-русски не говорят, про кого речь: дописываем пометку, чтобы ответ был однозначным
+function annotateRu(ru, tk){
+  const has = re => re.test(ru);
+  const they = /(^|[^\p{L}])[Оо]ни([^\p{L}]|$)/u, we = /(^|[^\p{L}])[Мм]ы([^\p{L}]|$)/u;
+  if(/\(/.test(ru)) return ru;
+  if(has(they) && tk.includes('elles')) return ru + ' (ж. р.)';
+  if(has(they) && tk.includes('ils')) return ru + ' (м. р.)';
+  if(has(we) && tk.includes('on') && !tk.includes('nous')) return ru + ' (с on)';
+  if(has(we) && tk.includes('nous')) return ru + ' (с nous)';
+  return ru;
+}
 const BUILD_LEVELS = [[1, 'самые простые'], [2, 'простые'], [3, 'средние'], [4, 'сложнее'], [5, 'свободно']];
 
 // «J'ai un chat.» -> ["j'", "ai", "un", "chat"]; апостроф остаётся у левой части
@@ -2430,7 +2450,7 @@ const buildLvl = () => Math.min(5, Math.max(1, +S.settings.buildLvl || 1));
 function buildPool(){
   const L = buildLvl();
   return sentencePool().filter(x => x.tr && (x.lvl || guessLvl(x.sentence)) <= L)
-    .map(x => ({ ...x, tk: tokenizeFr(x.sentence) })).filter(x => x.tk.length >= 3);
+    .map(x => { const tk = tokenizeFr(x.sentence); return { ...x, tk, tr: annotateRu(x.tr, tk) }; }).filter(x => x.tk.length >= 3);
 }
 function buildProgress(pool){
   const st = pool.map(x => S.pstats['b:' + x.id] || {});
@@ -2446,11 +2466,9 @@ function recordBuild(id, ok, hinted){
 }
 function bankFor(item, pool){
   const need = [...new Set(item.tk)];
-  const tabs = { P: [], G: [], Q: [], R: [] }; const seen = new Set();
-  const put = w => { if(seen.has(w)) return; seen.add(w); tabs[FW_CAT[w] || 'R'].push(w); };
-  FW.forEach(x => put(x.w));
-  const rest = need.filter(w => !FW_CAT[w]);
-  need.filter(w => FW_CAT[w]).forEach(put);
+  const tabs = { W: [], A: [], G: [], Q: [], C: [] }; const seen = new Set();
+  FW.forEach(x => { if(!seen.has(x.w) && tabs[FW_CAT[x.w]]){ seen.add(x.w); tabs[FW_CAT[x.w]].push(x.w); } });
+  const own = need.filter(w => !FW_CAT[w]);               // слова самой фразы, которых нет в группах
   const extra = [];
   for(const x of pool) for(const w of x.tk) if(!FW_CAT[w] && !need.includes(w) && !extra.includes(w)) extra.push(w);
   for(const x of alive(S.practice)){
@@ -2459,8 +2477,8 @@ function bankFor(item, pool){
     if(t.length === 1 && !FW_CAT[t[0]] && !need.includes(t[0]) && !extra.includes(t[0])) extra.push(t[0]);
   }
   const nExtra = buildLvl() >= 3 ? 6 : 4;
-  shuffle(rest.concat(shuffle(extra).slice(0, nExtra))).forEach(put);
-  return tabs;
+  const words = shuffle(own.concat(shuffle(extra).slice(0, nExtra)));
+  return { words, tabs };
 }
 function buildLvlRow(onChange){
   const s = h('select', { class: 'inp', style: 'width:auto;margin:0;padding:8px 12px', onchange: e => { setSetting({ buildLvl: +e.target.value }); onChange && onChange(); } },
@@ -2478,13 +2496,12 @@ function buildCard(){
       buildLvlRow(paint),
       h('div', { style: 'height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:8px 0' }, h('div', { style: 'height:100%;width:' + pc2 + '%;background:var(--acc);border-radius:99px' })),
       h('p', { class: 'sub', style: 'margin:0 0 4px' }, 'Пройдено ' + s2.practiced + ' из ' + s2.total + ' · освоено ' + s2.mastered),
-      h('button', { class: 'btn dark', disabled: !p2.length, onclick: () => go('build') }, 'Начать  →'),
-      h('button', { class: 'link', style: 'padding:10px 0 0', onclick: () => go('practicePrompt', { kind: 'build' }) }, 'Пополнить с ИИ'));
+      h('button', { class: 'btn dark', disabled: !p2.length, onclick: () => go('build') }, 'Начать  →'));
   };
   paint(); return card;
 }
 SCREENS.build = function(){
-  const root = h('div', {}); let round = 0, lastId = null, tab = 'P';
+  const root = h('div', {}); let round = 0, lastId = null, tab = null;
   const draw = () => {
     stopSpeak();
     const pool = buildPool();
@@ -2495,10 +2512,12 @@ SCREENS.build = function(){
     }
     const cand = pool.length > 1 ? pool.filter(x => x.id !== lastId) : pool;
     const item = practicePick(cand, x => 'b:' + x.id) || cand[0]; lastId = item.id;
-    const tabsData = bankFor(item, pool);
+    const bankData = bankFor(item, pool);
     let chosen = [], checked = false, hints = new Set();
     const answer = h('div', { class: 'chipbank answer' });
     const hint = h('div', { class: 'bhint' }, 'Нажми слово, чтобы добавить. Зажми, чтобы увидеть перевод.');
+    const wordsBox = h('div', { class: 'chipbank' });
+    const fwLab = h('div', { class: 'lab', style: 'margin:16px 0 8px' }, 'Служебные слова');
     const tabsRow = h('div', { class: 'btabs' });
     const bank = h('div', { class: 'chipbank' });
     const feedback = h('div', {});
@@ -2513,8 +2532,8 @@ SCREENS.build = function(){
       if(!ru){ try{ const r = await lookup(w.replace(/'$/, '')); ru = r && r.ru; }catch(e){} }
       hint.textContent = w + ' — ' + (ru || 'перевод не нашёлся');
     };
-    function chip(w, onTap, onHold){
-      const b = h('button', { class: 'wchip', type: 'button' }, w);
+    function chip(w, onTap, onHold, small){
+      const b = h('button', { class: 'wchip' + (small ? ' sm' : ''), type: 'button' }, w);
       let tm = null, held = false;
       b.addEventListener('pointerdown', () => { held = false; clearTimeout(tm); tm = setTimeout(() => { held = true; onHold && onHold(w); try{ navigator.vibrate && navigator.vibrate(15); }catch(e){} }, 450); });
       ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => clearTimeout(tm)));
@@ -2523,8 +2542,10 @@ SCREENS.build = function(){
       return b;
     }
     const paintBank = () => {
-      tabsRow.replaceChildren(...BANK_TABS.map(([k, name]) => h('button', { class: 'btab' + (tab === k ? ' on' : ''), type: 'button', onclick: () => { tab = k; paintBank(); } }, name)));
-      bank.replaceChildren(...(tabsData[tab] || []).map(w => chip(w, () => { if(checked) return; chosen.push(w); speak(w); paintAnswer(); }, showHint)));
+      const add = w => { if(checked) return; chosen.push(w); speak(w); paintAnswer(); };
+      wordsBox.replaceChildren(...bankData.words.map(w => chip(w, add, showHint)));
+      tabsRow.replaceChildren(...BANK_TABS.map(([k, name]) => h('button', { class: 'btab' + (tab === k ? ' on' : ''), type: 'button', onclick: () => { tab = tab === k ? null : k; paintBank(); } }, name)));
+      bank.replaceChildren(...((tab && bankData.tabs[tab]) || []).map(w => chip(w, add, showHint, true)));
     };
     const paintAnswer = () => {
       answer.replaceChildren(...chosen.map((w, i) => chip(w, () => { if(checked) return; chosen.splice(i, 1); paintAnswer(); }, showHint)));
@@ -2545,7 +2566,7 @@ SCREENS.build = function(){
         h('p', { class: 'tr' }, item.tr),
         gl.length ? h('div', { class: 'glossary' }, gl.map(w => h('div', {}, h('b', {}, w), ' — ' + FW_RU[w]))) : null);
       speak(item.sentence, true);
-      tabsRow.style.display = 'none'; bank.style.display = 'none'; hint.style.display = 'none'; check.style.display = 'none'; clear.style.display = 'none'; next.style.display = 'block';
+      wordsBox.style.display = 'none'; fwLab.style.display = 'none'; tabsRow.style.display = 'none'; bank.style.display = 'none'; hint.style.display = 'none'; check.style.display = 'none'; clear.style.display = 'none'; next.style.display = 'block';
     });
     next.addEventListener('click', () => { round++; draw(); });
     paintBank(); paintAnswer();
@@ -2553,7 +2574,7 @@ SCREENS.build = function(){
       h('p', { class: 'sub', style: 'margin:0 0 8px' }, 'Фраза ' + (round + 1) + ' · уровень ' + buildLvl()),
       h('div', { class: 'card' }, h('div', { class: 'lab' }, 'Скажи по-французски'), h('p', { class: 'sentence', style: 'font-size:28px;margin:0 0 14px' }, item.tr),
         answer, hint, feedback),
-      tabsRow, bank, check, clear, next,
+      h('div', { class: 'lab', style: 'margin:4px 0 8px' }, 'Слова фразы'), wordsBox, fwLab, tabsRow, bank, check, clear, next,
       h('div', { style: 'margin-top:14px' }, buildLvlRow(draw)));
   };
   draw(); return root;
