@@ -632,7 +632,7 @@ GLOSS_RAW.split('\n').forEach(l => {
    Состояние (хранится в телефоне/на компе и синхронизируется через Firebase)
    ===================================================================== */
 const KEY = 'fr_state_v2';
-const APP_VERSION = '3.20 · 02.12';
+const APP_VERSION = '3.20.1 · 03.12';
 const MAPS = ['prog', 'words', 'topics', 'days', 'folders', 'tmeta', 'runs', 'known', 'practice', 'pstats', 'wodSeen', 'gstats'];
 const SINGLES = ['sel', 'session', 'settings'];
 const emptyState = () => ({
@@ -2496,7 +2496,8 @@ function buildCard(){
       buildLvlRow(paint),
       h('div', { style: 'height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:8px 0' }, h('div', { style: 'height:100%;width:' + pc2 + '%;background:var(--acc);border-radius:99px' })),
       h('p', { class: 'sub', style: 'margin:0 0 4px' }, 'Пройдено ' + s2.practiced + ' из ' + s2.total + ' · освоено ' + s2.mastered),
-      h('button', { class: 'btn dark', disabled: !p2.length, onclick: () => go('build') }, 'Начать  →'));
+      h('button', { class: 'btn dark', disabled: !p2.length, onclick: () => go('build') }, 'Начать  →'),
+      h('button', { class: 'link', style: 'padding:10px 0 0', onclick: () => go('practicePrompt', { kind: 'build' }) }, 'Пополнить с ИИ'));
   };
   paint(); return card;
 }
